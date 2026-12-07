@@ -1,0 +1,62 @@
+using System.Collections;
+using UnityEngine;
+using TheLastGuest.Evidence;
+
+namespace TheLastGuest.Interaction
+{
+    // Menteşe (pivot) objesine eklenir. E ile açılır/kapanır.
+    // requiredEvidenceId doluysa o kanıt toplanana kadar kilitli kalır.
+    public class Door : MonoBehaviour, IInteractable
+    {
+        [SerializeField] private float openAngle = 95f;
+        [SerializeField] private float openDuration = 0.6f;
+
+        [Header("Kilit (boş bırakılırsa kilitsiz)")]
+        [SerializeField] private string requiredEvidenceId = "";
+        [SerializeField] private string lockedMessage = "Kilitli";
+
+        private bool isOpen;
+        private bool isMoving;
+        private Quaternion closedRotation;
+
+        private bool IsLocked =>
+            !string.IsNullOrEmpty(requiredEvidenceId) &&
+            (EvidenceManager.Instance == null || !EvidenceManager.Instance.HasEvidence(requiredEvidenceId));
+
+        private void Awake()
+        {
+            closedRotation = transform.localRotation;
+        }
+
+        public string GetPromptText()
+        {
+            if (IsLocked) return lockedMessage;
+            return isOpen ? "E – Kapat" : "E – Aç";
+        }
+
+        public void Interact(GameObject interactor)
+        {
+            if (isMoving || IsLocked) return;
+            StartCoroutine(Rotate(!isOpen));
+        }
+
+        private IEnumerator Rotate(bool open)
+        {
+            isMoving = true;
+            Quaternion from = transform.localRotation;
+            Quaternion to = open ? closedRotation * Quaternion.Euler(0f, openAngle, 0f) : closedRotation;
+
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / openDuration;
+                transform.localRotation = Quaternion.Slerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+                yield return null;
+            }
+
+            isOpen = open;
+            isMoving = false;
+            // İleride: Sinem'in NoiseSystem'i hazır olunca burada ses yayacağız
+        }
+    }
+}
