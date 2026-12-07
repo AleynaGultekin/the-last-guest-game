@@ -144,3 +144,4 @@ backend/.env
 backend/.venv/
 __pycache__/
 .env
+backend/logs/
