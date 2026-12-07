@@ -21,3 +21,11 @@ MonoBehaviour:
   arriveDistance: 0.5
   stuckCheckInterval: 3
   stuckMinProgress: 0.3
+  viewDistance: 10
+  viewAngle: 100
+  eyeHeight: 0.6
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 512
+  turnSpeed: 5
+  loseSightTime: 2

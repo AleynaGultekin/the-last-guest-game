@@ -15,12 +15,23 @@ namespace TheLastGuest.NPC
         public float idleMaxTime = 5f;
 
         [Header("Wander")]
-        public float wanderRadius = 8f;        // Başlangıç noktası etrafında kaç metre dolaşsın
-        public int wanderPointAttempts = 10;   // Geçerli nokta bulmak için kaç deneme
-        public float arriveDistance = 0.5f;    // Hedefe bu kadar yaklaşınca "vardı" say
+        public float wanderRadius = 8f;
+        public int wanderPointAttempts = 10;
+        public float arriveDistance = 0.5f;
 
         [Header("Takılma dedektörü")]
-        public float stuckCheckInterval = 3f;  // Kaç saniyede bir kontrol edilsin
-        public float stuckMinProgress = 0.3f;  // Bu sürede en az kaç metre ilerlemeli
+        public float stuckCheckInterval = 3f;
+        public float stuckMinProgress = 0.3f;
+
+        // ---- S2: YENİ ----
+        [Header("Görüş")]
+        public float viewDistance = 10f;                  // Kaç metreye kadar görür
+        [Range(1f, 360f)] public float viewAngle = 100f;  // Koninin toplam açısı (derece)
+        public float eyeHeight = 0.6f;                    // Göz, NPC'nin merkezinden kaç metre yukarıda
+        public LayerMask obstacleMask;                    // Görüşü kesen katmanlar → Environment
+
+        [Header("Observe")]
+        public float turnSpeed = 5f;                      // Oyuncuya dönme hızı
+        public float loseSightTime = 2f;                  // Oyuncuyu kaç sn görmezse vazgeçsin
     }
 }

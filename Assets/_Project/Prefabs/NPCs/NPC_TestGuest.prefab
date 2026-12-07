@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3353530861459247429}
   - component: {fileID: 7578534490749836577}
   - component: {fileID: 1211833377762962415}
+  - component: {fileID: 8214932816864859357}
   m_Layer: 7
   m_Name: NPC_TestGuest
   m_TagString: Untagged
@@ -153,3 +154,17 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: b7f4f98460852420fb0beca3b3d7697a, type: 2}
   logStateChanges: 1
   currentStateName: 
+--- !u!114 &8214932816864859357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3283439508854568897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f64a165ad4d49088b1f9270dd5cc27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.VisionSensor
+  targetTag: Player
+  showGizmo: 1
