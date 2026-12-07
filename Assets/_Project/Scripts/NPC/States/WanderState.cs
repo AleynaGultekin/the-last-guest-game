@@ -22,7 +22,13 @@ namespace TheLastGuest.NPC
 
         public override void Tick()
         {
-            // Geçişi Enter'da değil Tick'te yapıyoruz; Enter içinden durum değiştirmek karışıklık yaratır.
+            // S2: YENİ – oyuncuyu görürsem her şeyi bırak, izle
+            if (npc.CanSeePlayer)
+            {
+                npc.StateMachine.ChangeState(npc.Observe);
+                return;
+            }
+
             if (!hasTarget || HasArrived())
             {
                 npc.StateMachine.ChangeState(npc.Idle);
@@ -40,7 +46,6 @@ namespace TheLastGuest.NPC
 
         private bool HasArrived()
         {
-            // Y eksenini yok sayıyoruz; sadece yatay mesafe önemli
             Vector3 a = npc.transform.position;
             Vector3 b = targetPoint;
             a.y = 0f;
@@ -54,11 +59,9 @@ namespace TheLastGuest.NPC
             {
                 Vector3 randomPoint = npc.HomePosition + Random.insideUnitSphere * npc.Settings.wanderRadius;
 
-                // 1) Rastgele noktaya en yakın NavMesh noktasını bul
                 if (!NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 2f, NavMesh.AllAreas))
                     continue;
 
-                // 2) Oraya gerçekten tam bir yol var mı? (Kapalı odalara hedef seçmeyi engeller)
                 NavMeshPath path = new NavMeshPath();
                 if (npc.Agent.CalculatePath(hit.position, path) && path.status == NavMeshPathStatus.PathComplete)
                 {
@@ -67,7 +70,7 @@ namespace TheLastGuest.NPC
                     return true;
                 }
             }
-            return false;   // Bulunamazsa Tick bizi Idle'a geri gönderir, Idle sonra tekrar dener
+            return false;
         }
     }
 }

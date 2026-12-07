@@ -11,17 +11,22 @@ namespace TheLastGuest.NPC
         [SerializeField] private string currentStateName;   // Sadece Inspector'da izlemek için
 
         public NavMeshAgent Agent { get; private set; }
+        public VisionSensor Vision { get; private set; }     // S2: YENİ
         public NPCBehaviourSettings Settings => settings;
         public Vector3 HomePosition { get; private set; }
         public NPCStateMachine StateMachine { get; private set; }
 
-        // Durumlar bir kez oluşturulur ve tekrar tekrar kullanılır
+        // S2: YENİ – durumlar tek satırla "oyuncuyu görüyor muyum?" diye sorabilsin
+        public bool CanSeePlayer => Vision != null && Vision.CanSeeTarget;
+
         public IdleState Idle { get; private set; }
         public WanderState Wander { get; private set; }
+        public ObserveState Observe { get; private set; }   // S2: YENİ
 
         private void Awake()
         {
             Agent = GetComponent<NavMeshAgent>();
+            Vision = GetComponent<VisionSensor>();            // S2: YENİ
             HomePosition = transform.position;
 
             StateMachine = new NPCStateMachine();
@@ -29,6 +34,7 @@ namespace TheLastGuest.NPC
 
             Idle = new IdleState(this);
             Wander = new WanderState(this);
+            Observe = new ObserveState(this);                 // S2: YENİ
         }
 
         private void Start()
@@ -39,6 +45,8 @@ namespace TheLastGuest.NPC
                 enabled = false;
                 return;
             }
+            if (Vision == null)                               // S2: YENİ
+                Debug.LogWarning($"[{name}] VisionSensor yok, NPC oyuncuyu göremez.", this);
 
             StateMachine.ChangeState(Idle);
         }
