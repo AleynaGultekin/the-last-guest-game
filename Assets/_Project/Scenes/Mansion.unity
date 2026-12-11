@@ -2851,6 +2851,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7905017531879916389, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
       insertIndex: -1
       addedObject: {fileID: 286570667}
+    - targetCorrespondingSourceObject: {fileID: 7905017531879916389, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 286570670}
   m_SourcePrefab: {fileID: 100100000, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
 --- !u!114 &286570663 stripped
 MonoBehaviour:
@@ -2908,6 +2911,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8327194359598347231, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
   m_PrefabInstance: {fileID: 286570662}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &286570670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286570666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa4bd64419f4c5aaf31393baff0e001, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Player.PlayerNoiseEmitter
+  sprintNoiseRadius: 6
+  emitInterval: 0.5
+  minSpeed: 1
 --- !u!1 &349723780
 GameObject:
   m_ObjectHideFlags: 0
@@ -13581,6 +13599,204 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1445978799
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 3283439508854568897, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1445978806}
+  - component: {fileID: 1445978805}
+  - component: {fileID: 1445978804}
+  - component: {fileID: 1445978803}
+  - component: {fileID: 1445978802}
+  - component: {fileID: 1445978801}
+  - component: {fileID: 1445978800}
+  - component: {fileID: 1445978807}
+  m_Layer: 7
+  m_Name: NPC_TestGuest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1445978800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 8214932816864859357, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f64a165ad4d49088b1f9270dd5cc27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.VisionSensor
+  targetTag: Player
+  showGizmo: 1
+--- !u!114 &1445978801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 1211833377762962415, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ead47a3452f6540fc9556fc5e741cb92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.NPCController
+  settings: {fileID: 11400000, guid: b7f4f98460852420fb0beca3b3d7697a, type: 2}
+  logStateChanges: 1
+  currentStateName: 
+--- !u!195 &1445978802
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 7578534490749836577, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!136 &1445978803
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 3353530861459247429, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1445978804
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 2126004539536178725, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1445978805
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 1467163395513743456, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1445978806
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 8195040928677668382, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1445978807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: -4690020336725912350, guid: bb057d91e0ecc446881314f4ed7e725b, type: 3}
+  m_PrefabInstance: {fileID: 1786764467}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445978799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c9c926eed6e4112a21dd614f39d2ab4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueNPC
+  profile: {fileID: 11400000, guid: 705d9fb2d9904599aad006e107f43df9, type: 2}
+  questions:
+  - {fileID: 11400000, guid: f0881c6ea542400abb200e6ee810359f, type: 2}
+  - {fileID: 11400000, guid: 49fb35bbbd0149069fe7d24ffc6c9d01, type: 2}
+  - {fileID: 11400000, guid: 9a85033f227d44dbac91424ab2652db8, type: 2}
+  - {fileID: 11400000, guid: e6d8ef0434174cbb91b84a56ae1bc7f5, type: 2}
+  - {fileID: 11400000, guid: 2c935f1352b14d8b8136a129cd73a919, type: 2}
+  - {fileID: 11400000, guid: afeab9b634ba463d947e1c1e5d0ffa20, type: 2}
+  encounters: []
+  talkCondition:
+    minChapter: 3
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
 --- !u!43 &1461932857
 Mesh:
   m_ObjectHideFlags: 0
