@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEngine.AI;
-using TheLastGuest.Core;   // S4a: IResettable için
+using TheLastGuest.Core;
 
 namespace TheLastGuest.NPC
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class NPCController : MonoBehaviour, IResettable   // S4a: IResettable
+    public class NPCController : MonoBehaviour, IResettable
     {
         [SerializeField] private NPCBehaviourSettings settings;
         [SerializeField] private bool logStateChanges = true;
-        [SerializeField] private string currentStateName;
+        [SerializeField] private string currentStateName;   // Inspector'da görmek için
 
         public NavMeshAgent Agent { get; private set; }
         public VisionSensor Vision { get; private set; }
+        public HearingSensor Hearing { get; private set; }   // S4b
         public NPCBehaviourSettings Settings => settings;
         public Vector3 HomePosition { get; private set; }
         public NPCStateMachine StateMachine { get; private set; }
@@ -23,13 +24,14 @@ namespace TheLastGuest.NPC
         public WanderState Wander { get; private set; }
         public ObserveState Observe { get; private set; }
 
-        private Quaternion homeRotation;   // S4a: başlangıçta hangi yöne baktığı
-        private NPCState initialState;     // S4a: checkpoint'te dönülecek ilk durum
+        private Quaternion homeRotation;
+        private NPCState initialState;
 
         private void Awake()
         {
             Agent = GetComponent<NavMeshAgent>();
             Vision = GetComponent<VisionSensor>();
+            Hearing = GetComponent<HearingSensor>();   // S4b: yoksa null kalır, sorun değil
             HomePosition = transform.position;
             homeRotation = transform.rotation;
 
@@ -49,8 +51,7 @@ namespace TheLastGuest.NPC
                 enabled = false;
                 return;
             }
-            if (Vision == null)
-                Debug.LogWarning($"[{name}] VisionSensor yok, NPC oyuncuyu göremez.", this);
+            if (Vision == null) Debug.LogWarning($"[{name}] VisionSensor yok, NPC göremeyecek.", this);
 
             initialState = Idle;
             StateMachine.ChangeState(initialState);
@@ -66,16 +67,16 @@ namespace TheLastGuest.NPC
             StateMachine.OnStateChanged -= HandleStateChanged;
         }
 
-        // S4a: YENİ – Game Over → "Bölüm başından tekrar" denince CheckpointManager çağırır.
-        // ContextMenu sayesinde Inspector'dan elle de test edilebilir.
+        // CheckpointManager oyuncu yakalanınca bunu çağırır
         [ContextMenu("Test: Checkpoint'e sıfırla")]
         public void ResetToCheckpoint()
         {
-            if (StateMachine == null || initialState == null) return;   // Henüz Start çalışmadıysa
+            if (StateMachine == null || initialState == null) return;
 
-            Agent.Warp(HomePosition);          // NavMesh'te ışınlan (transform.position yerine Warp!)
+            Agent.Warp(HomePosition);
             transform.rotation = homeRotation;
-            Agent.ResetPath();                 // Eski hedefi unut
+            Agent.ResetPath();
+            if (Hearing != null) Hearing.ClearNoise();   // S4b: eski gürültüyü unut
             StateMachine.Restart(initialState);
         }
 
