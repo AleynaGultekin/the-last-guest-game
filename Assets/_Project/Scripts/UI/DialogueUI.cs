@@ -89,6 +89,11 @@ namespace TheLastGuest.UI
         public void ShowOptions(List<string> labels, Action<int> onChosen)
         {
             ClearOptions();
+            if (optionPrefab == null || optionsContainer == null)
+            {
+                Debug.LogError("[DialogueUI] Option Prefab veya Options Container atanmamış! DialogueCanvas → DialogueUI bileşenini kontrol et.", this);
+                return;
+            }
             onOptionChosen = onChosen;
 
             for (int i = 0; i < labels.Count; i++)
