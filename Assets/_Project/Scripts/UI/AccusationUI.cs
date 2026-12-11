@@ -117,6 +117,9 @@ namespace TheLastGuest.UI
         // Doğru suçlamadan sonra. Yüzleşme (M5-3) gelince bu ekranın yerini o alacak.
         private void ShowCorrect()
         {
+            // Yüzleşme kuruluysa ekranı ona bırak
+            if (ConfrontationController.Instance != null) { Clear(); panel.SetActive(false); return; }
+
             step = Step.Result;
             Clear();
             titleLabel.text = $"{suspect.displayName} bir an sustu. Salondaki herkes ona döndü.";
