@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7578534490749836577}
   - component: {fileID: 1211833377762962415}
   - component: {fileID: 8214932816864859357}
+  - component: {fileID: -4690020336725912350}
   m_Layer: 7
   m_Name: NPC_TestGuest
   m_TagString: Untagged
@@ -168,3 +169,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.VisionSensor
   targetTag: Player
   showGizmo: 1
+--- !u!114 &-4690020336725912350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3283439508854568897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c9c926eed6e4112a21dd614f39d2ab4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueNPC
+  profile: {fileID: 11400000, guid: 705d9fb2d9904599aad006e107f43df9, type: 2}
+  questions:
+  - {fileID: 11400000, guid: f0881c6ea542400abb200e6ee810359f, type: 2}
+  - {fileID: 11400000, guid: 49fb35bbbd0149069fe7d24ffc6c9d01, type: 2}
+  - {fileID: 11400000, guid: 9a85033f227d44dbac91424ab2652db8, type: 2}
+  - {fileID: 11400000, guid: e6d8ef0434174cbb91b84a56ae1bc7f5, type: 2}
+  - {fileID: 11400000, guid: 2c935f1352b14d8b8136a129cd73a919, type: 2}
+  - {fileID: 11400000, guid: afeab9b634ba463d947e1c1e5d0ffa20, type: 2}
+  encounters: []
+  talkCondition:
+    minChapter: 3
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
