@@ -32,7 +32,8 @@ namespace TheLastGuest.NPC
         [Header("Observe / PlayerDetected")]
         public float turnSpeed = 5f;
         public float loseSightTime = 2f;
-
+        public float detectReactionTime = 1f;          // S4c: "?" sonrası şüphelenmeden önceki tepki süresi
+       
         [Header("Personel – Patrol")]
         public float patrolWaitMin = 2f;
         public float patrolWaitMax = 4f;
@@ -45,12 +46,14 @@ namespace TheLastGuest.NPC
         public float suspicionFillRate = 0.25f;
         public float restrictedAreaMultiplier = 3f;
         public float runningMultiplier = 2f;
+        public float playerRunSpeedThreshold = 3f;     // S4c: oyuncu bundan hızlıysa "koşuyor" sayılır (m/sn)
 
         [Header("Duyma")]
         public float hearingMultiplier = 1f;
 
         [Header("Alarm")]
         public float alertRadius = 15f;
+        public float alertDuration = 2f;              // S4c: "!" gösterip bekleme süresi
 
         [Header("Güvenlik – Search")]
         public int searchPointCount = 3;

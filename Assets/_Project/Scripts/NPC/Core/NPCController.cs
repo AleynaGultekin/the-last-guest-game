@@ -92,7 +92,15 @@ namespace TheLastGuest.NPC
             toTarget.y = 0f;
             return toTarget.magnitude <= settings.arriveDistance;
         }
-
+        // S4c: Yerinde durup bir noktaya yumuşakça dön (oyuncuya bakmak için)
+        public void FaceTowards(Vector3 point)
+        {
+            Vector3 direction = point - transform.position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.01f) return;
+            Quaternion look = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, look, settings.turnSpeed * Time.deltaTime);
+        }
         // CheckpointManager oyuncu yakalanınca bunu çağırır
         [ContextMenu("Test: Checkpoint'e sıfırla")]
         public virtual void ResetToCheckpoint()

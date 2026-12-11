@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TheLastGuest.NPC
 {
     // Personel: waypoint'leri sırayla dolaşır, her noktada 2–4 sn bekler.
-    // Ses duyarsa → Investigate. (S4c-2: oyuncuyu görürse → PlayerDetected)
+    // Oyuncuyu görürse → PlayerDetected. Ses duyarsa → Investigate.
     public class PatrolState : NPCState
     {
         private readonly StaffController staff;
@@ -22,11 +22,19 @@ namespace TheLastGuest.NPC
         public override void Enter()
         {
             npc.Agent.speed = npc.Settings.walkSpeed;
-            GoToCurrentPoint();   // Investigate'ten dönünce rotaya kaldığı yerden devam
+            staff.Suspicion = 0f;   // S4c-2: devriyeye dönünce şüphe sıfırlanır
+            GoToCurrentPoint();     // rotaya kaldığı yerden devam
         }
 
         public override void Tick()
         {
+            // 0) S4c-2: Oyuncuyu gördüysem dur ve ona dön (görme, duymadan önemli)
+            if (npc.CanSeePlayer)
+            {
+                npc.StateMachine.ChangeState(staff.PlayerDetected);
+                return;
+            }
+
             // 1) Ses duyduysam her şeyi bırak, bakmaya git
             if (npc.Hearing != null && npc.Hearing.HasHeardNoise)
             {

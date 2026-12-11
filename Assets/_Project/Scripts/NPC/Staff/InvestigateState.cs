@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace TheLastGuest.NPC
 {
-    // Personel: sesin geldiği yere gider, orada 5 sn dönerek etrafa bakar, sonra → Patrol.
-    // Yolda yeni ses duyarsa o sese yönelir. (S4c-2: oyuncuyu görürse → PlayerDetected)
+    // Personel: hedefe (ses / oyuncunun son görüldüğü yer) gider, 5 sn etrafa bakar, sonra → Patrol.
+    // Oyuncuyu görürse → PlayerDetected. Yolda yeni ses duyarsa o sese yönelir.
     public class InvestigateState : NPCState
     {
         private readonly StaffController staff;
@@ -11,7 +11,7 @@ namespace TheLastGuest.NPC
         private bool arrived;
         private float lookTimer;
 
-        // Nereye bakılacak? Bu duruma geçmeden önce ayarlanır (ses konumu / son görülen yer)
+        // Nereye bakılacak? Bu duruma geçmeden önce ayarlanır
         public Vector3 Target { get; set; }
 
         public InvestigateState(StaffController staff) : base(staff)
@@ -29,6 +29,13 @@ namespace TheLastGuest.NPC
 
         public override void Tick()
         {
+            // S4c-2: Oyuncuyu gördüm
+            if (npc.CanSeePlayer)
+            {
+                npc.StateMachine.ChangeState(staff.PlayerDetected);
+                return;
+            }
+
             // Yeni ses: hedefi güncelle
             if (npc.Hearing != null && npc.Hearing.HasHeardNoise)
             {
