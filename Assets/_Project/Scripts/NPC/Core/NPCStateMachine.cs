@@ -20,5 +20,14 @@ namespace TheLastGuest.NPC
         {
             Current?.Tick();
         }
+
+        // S4a: YENİ – Checkpoint'te kullanılır. Zaten o durumdaysak bile
+        // Exit + Enter yaparak durumu baştan başlatır (sayaçlar sıfırlanır).
+        public void Restart(NPCState start)
+        {
+            Current?.Exit();
+            Current = null;          // "Aynı durum" kontrolüne takılmasın diye
+            ChangeState(start);
+        }
     }
 }
