@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cb816ffba2b44b3bc7b9777281e7e93, type: 3}
+  m_Name: FO_WrongAccusation
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Core.FailOutcome
+  outcomeId: wrongAccusation
+  title: "Yanl\u0131\u015F su\u00E7lama"
+  message: "Su\u00E7lad\u0131\u011F\u0131n ki\u015Fi \u00F6fkeyle ba\u011F\u0131rd\u0131. Murat sakince g\u00FCvenli\u011Fi \u00E7a\u011F\u0131rd\u0131: \"Bu gen\u00E7 arkada\u015F\u0131 d\u0131\u015Far\u0131 \u00E7\u0131kar\u0131n.\""

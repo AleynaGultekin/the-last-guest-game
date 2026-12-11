@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d597c8676394839acafbd04b16b1d7b, type: 3}
+  m_Name: ENC_MURAT_STUDY
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueEncounter
+  encounterId: ENC_MURAT_STUDY
+  npcLine: "Burada ne ar\u0131yorsunuz?"
+  startCondition:
+    minChapter: 4
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  options:
+  - {fileID: 11400000, guid: 36bda8c015db4688945c4af44e96eeee, type: 2}
+  - {fileID: 11400000, guid: 482c0ec958f24d30bcc5f72bbd6cb4ab, type: 2}
+  - {fileID: 11400000, guid: afcc60e3e96a428895754ffe09696397, type: 2}
+  - {fileID: 11400000, guid: 39ca8274487a4cabb7412b947a81216a, type: 2}
+  completedFlag: ""

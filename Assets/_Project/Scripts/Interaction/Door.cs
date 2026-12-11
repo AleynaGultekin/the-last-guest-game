@@ -1,11 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using TheLastGuest.Core;
 using TheLastGuest.Evidence;
 
 namespace TheLastGuest.Interaction
 {
     // Menteşe (pivot) objesine eklenir. E ile açılır/kapanır.
-    // requiredEvidenceId doluysa o kanıt toplanana kadar kilitli kalır.
+    // requiredEvidenceId veya requiredFlag doluysa o şart sağlanana kadar kilitli kalır.
     public class Door : MonoBehaviour, IInteractable
     {
         [SerializeField] private float openAngle = 95f;
@@ -13,15 +14,23 @@ namespace TheLastGuest.Interaction
 
         [Header("Kilit (boş bırakılırsa kilitsiz)")]
         [SerializeField] private string requiredEvidenceId = "";
+        [Tooltip("Doluysa bu hikâye bayrağı olana kadar kilitli (örn. hasStudyKey)")]
+        [SerializeField] private string requiredFlag = "";
         [SerializeField] private string lockedMessage = "Kilitli";
 
         private bool isOpen;
         private bool isMoving;
         private Quaternion closedRotation;
 
-        private bool IsLocked =>
+        private bool IsLocked => IsLockedByEvidence || IsLockedByFlag;
+
+        private bool IsLockedByEvidence =>
             !string.IsNullOrEmpty(requiredEvidenceId) &&
             (EvidenceManager.Instance == null || !EvidenceManager.Instance.HasEvidence(requiredEvidenceId));
+
+        private bool IsLockedByFlag =>
+            !string.IsNullOrEmpty(requiredFlag) &&
+            (StoryFlags.Instance == null || !StoryFlags.Instance.Has(requiredFlag));
 
         private void Awake()
         {

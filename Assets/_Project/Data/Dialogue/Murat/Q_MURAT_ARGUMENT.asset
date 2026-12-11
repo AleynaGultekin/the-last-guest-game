@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d29fd80b0a450386ed9e7d27f3f4ea, type: 3}
+  m_Name: Q_MURAT_ARGUMENT
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
+  questionId: Q_MURAT_ARGUMENT
+  questionText: "Leyla Han\u0131m'la tart\u0131\u015Ft\u0131\u011F\u0131n\u0131z\u0131 g\u00F6rd\u00FCm."
+  showCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags:
+    - "sawLeylaMuratArgument"
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  priority: 4
+  hideAfterAsked: 1
+  answerText: "Tart\u0131\u015Fma demek a\u011F\u0131r olur. Hukuki riskleri anlatmaya \u00E7al\u0131\u015F\u0131yordum."
+  llmMode: 1
+  requiredKeywords: []
+  grantsEvidence: {fileID: 0}
+  setsFlags: []
+  advanceToChapter: 0
+  nextEncounter: {fileID: 0}
+  successCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  alwaysFails: 0
+  failAnswerText: ""
+  failMode: 0
+  failOutcome: {fileID: 0}

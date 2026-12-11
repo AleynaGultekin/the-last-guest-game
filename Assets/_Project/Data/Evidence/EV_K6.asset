@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecdf871fc83ee45f39f40013a36b00e9, type: 3}
+  m_Name: EV_K6
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
+  evidenceId: K6
+  displayName: "1998 Yang\u0131n Foto\u011Fraf\u0131"
+  description: "Malikanedeki 1998 yang\u0131n\u0131ndan kalma eski bir foto\u011Fraf."
+  location: "K\u00FCt\u00FCphane, foto\u011Fraf dolab\u0131"
+  storyRelevance: 4
+  relatedNpcIds:
+  - "kemal"

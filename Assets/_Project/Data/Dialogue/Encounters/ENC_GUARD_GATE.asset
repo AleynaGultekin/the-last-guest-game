@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d597c8676394839acafbd04b16b1d7b, type: 3}
+  m_Name: ENC_GUARD_GATE
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueEncounter
+  encounterId: ENC_GUARD_GATE
+  npcLine: "\u0130sminiz listede yok. Kimin davetlisisiniz?"
+  startCondition:
+    minChapter: 0
+    maxChapter: 1
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags:
+    - "enteredMansion"
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  options:
+  - {fileID: 11400000, guid: e69fdacfa3b74b0fa1ab03ec239024a5, type: 2}
+  - {fileID: 11400000, guid: 47a17765b90e42bebc459cba2e03b1f2, type: 2}
+  - {fileID: 11400000, guid: b4217507a46d4da7a1149e6327992ac3, type: 2}
+  - {fileID: 11400000, guid: 5a7ec3a86f934deb9a47865ff506f9e6, type: 2}
+  completedFlag: ""
