@@ -13,13 +13,14 @@ namespace TheLastGuest.NPC
 
         public NavMeshAgent Agent { get; private set; }
         public VisionSensor Vision { get; private set; }
-        public HearingSensor Hearing { get; private set; }   // S4b
+        public HearingSensor Hearing { get; private set; }
         public NPCBehaviourSettings Settings => settings;
         public Vector3 HomePosition { get; private set; }
         public NPCStateMachine StateMachine { get; private set; }
 
         public bool CanSeePlayer => Vision != null && Vision.CanSeeTarget;
 
+        // Konuk durumları (sadece konuk NPC'de dolu, personelde null)
         public IdleState Idle { get; private set; }
         public WanderState Wander { get; private set; }
         public ObserveState Observe { get; private set; }
@@ -31,16 +32,24 @@ namespace TheLastGuest.NPC
         {
             Agent = GetComponent<NavMeshAgent>();
             Vision = GetComponent<VisionSensor>();
-            Hearing = GetComponent<HearingSensor>();   // S4b: yoksa null kalır, sorun değil
+            Hearing = GetComponent<HearingSensor>();
             HomePosition = transform.position;
             homeRotation = transform.rotation;
 
             StateMachine = new NPCStateMachine();
             StateMachine.OnStateChanged += HandleStateChanged;
 
+            initialState = CreateStates();   // S4c: her NPC tipi kendi durumlarını kurar
+        }
+
+        // S4c: Konuk NPC'nin durumları. Personel/Güvenlik bunu override eder.
+        // Geri dönen durum = NPC'nin başlangıç durumu.
+        protected virtual NPCState CreateStates()
+        {
             Idle = new IdleState(this);
             Wander = new WanderState(this);
             Observe = new ObserveState(this);
+            return Idle;
         }
 
         private void Start()
@@ -53,7 +62,6 @@ namespace TheLastGuest.NPC
             }
             if (Vision == null) Debug.LogWarning($"[{name}] VisionSensor yok, NPC göremeyecek.", this);
 
-            initialState = Idle;
             StateMachine.ChangeState(initialState);
         }
 
@@ -67,16 +75,34 @@ namespace TheLastGuest.NPC
             StateMachine.OnStateChanged -= HandleStateChanged;
         }
 
+        // S4c: NavMesh'te hedefe en yakın noktayı bul ve oraya yürü.
+        // Hedef NavMesh dışındaysa (duvarın içi vb.) 2 m içindeki en yakın noktaya gider.
+        public bool MoveTo(Vector3 target)
+        {
+            if (!NavMesh.SamplePosition(target, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                return false;
+            return Agent.SetDestination(hit.position);
+        }
+
+        // S4c: Hedefe vardım mı? (yükseklik farkını yok sayar)
+        public bool HasReachedDestination()
+        {
+            if (Agent.pathPending) return false;
+            Vector3 toTarget = Agent.destination - transform.position;
+            toTarget.y = 0f;
+            return toTarget.magnitude <= settings.arriveDistance;
+        }
+
         // CheckpointManager oyuncu yakalanınca bunu çağırır
         [ContextMenu("Test: Checkpoint'e sıfırla")]
-        public void ResetToCheckpoint()
+        public virtual void ResetToCheckpoint()
         {
             if (StateMachine == null || initialState == null) return;
 
             Agent.Warp(HomePosition);
             transform.rotation = homeRotation;
             Agent.ResetPath();
-            if (Hearing != null) Hearing.ClearNoise();   // S4b: eski gürültüyü unut
+            if (Hearing != null) Hearing.ClearNoise();
             StateMachine.Restart(initialState);
         }
 
