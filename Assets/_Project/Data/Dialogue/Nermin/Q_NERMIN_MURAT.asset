@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d29fd80b0a450386ed9e7d27f3f4ea, type: 3}
+  m_Name: Q_NERMIN_MURAT
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
+  questionId: Q_NERMIN_MURAT
+  questionText: "Bu gece Murat Bey'i nerelerde g\u00F6rd\u00FCn\u00FCz?"
+  showCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  priority: 5
+  hideAfterAsked: 1
+  answerText: "(\u00E7ekingen) Saat 21:55'te Murat Bey'i \u00E7al\u0131\u015Fma odas\u0131ndan \u00E7\u0131karken g\u00F6rd\u00FCm. Sonra salonda 'dokuzu \u00E7eyrek ge\u00E7eden beri buraday\u0131m' dedi\u011Fini duydum."
+  llmMode: 1
+  requiredKeywords:
+  - "21:55|ona be\u015F kala"
+  - "Murat"
+  - "\u00E7al\u0131\u015Fma oda"
+  - "21:15|dokuzu \u00E7eyrek"
+  grantsEvidence: {fileID: 11400000, guid: b430639cef154bba95a024fab6083615, type: 2}
+  setsFlags: []
+  advanceToChapter: 0
+  nextEncounter: {fileID: 0}
+  successCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  alwaysFails: 0
+  failAnswerText: ""
+  failMode: 0
+  failOutcome: {fileID: 0}

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d29fd80b0a450386ed9e7d27f3f4ea, type: 3}
+  m_Name: OPT_MSTUDY_SELIM
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
+  questionId: OPT_MSTUDY_SELIM
+  questionText: "Selim'i ar\u0131yorum."
+  showCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags:
+    - "muratSuspicious"
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  priority: 0
+  hideAfterAsked: 0
+  answerText: "Selim Bey burada de\u011Fil, g\u00F6rd\u00FC\u011F\u00FCn\u00FCz gibi. Salona d\u00F6nseniz iyi olur."
+  llmMode: 0
+  requiredKeywords: []
+  grantsEvidence: {fileID: 0}
+  setsFlags:
+  - "muratSuspicious"
+  advanceToChapter: 0
+  nextEncounter: {fileID: 0}
+  successCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  alwaysFails: 0
+  failAnswerText: ""
+  failMode: 0
+  failOutcome: {fileID: 0}

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5d29fd80b0a450386ed9e7d27f3f4ea, type: 3}
+  m_Name: Q_AYSE_DIFFERENT
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
+  questionId: Q_AYSE_DIFFERENT
+  questionText: "Selim'in davran\u0131\u015Flar\u0131nda farkl\u0131 bir \u015Fey fark ettiniz mi?"
+  showCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  priority: 5
+  hideAfterAsked: 1
+  answerText: "Saat 21:10'da Murat Bey'le konu\u015Fuyordu, \u00E7ok gergindi. Murat sakin g\u00F6r\u00FCnmeye \u00E7al\u0131\u015F\u0131yordu. On dakika sonra, 21:20'de Selim \u00E7al\u0131\u015Fma odas\u0131na gitti."
+  llmMode: 1
+  requiredKeywords:
+  - "21:10|dokuzu on ge\u00E7e"
+  - "21:20|dokuzu yirmi ge\u00E7e|on dakika sonra"
+  - "Murat"
+  - "\u00E7al\u0131\u015Fma oda"
+  grantsEvidence: {fileID: 11400000, guid: 33fabb84ee494b8fae63545f1a3d28b4, type: 2}
+  setsFlags: []
+  advanceToChapter: 0
+  nextEncounter: {fileID: 0}
+  successCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  alwaysFails: 0
+  failAnswerText: ""
+  failMode: 0
+  failOutcome: {fileID: 0}

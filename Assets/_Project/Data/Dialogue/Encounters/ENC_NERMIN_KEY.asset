@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d597c8676394839acafbd04b16b1d7b, type: 3}
+  m_Name: ENC_NERMIN_KEY
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueEncounter
+  encounterId: ENC_NERMIN_KEY
+  npcLine: "Size neden \u00E7al\u0131\u015Fma odas\u0131n\u0131n anahtar\u0131n\u0131 vereyim?"
+  startCondition:
+    minChapter: 3
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags:
+    - "hasStudyKey"
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  options:
+  - {fileID: 11400000, guid: 3d8dcc2085894c7fb77f1006a01e976c, type: 2}
+  - {fileID: 11400000, guid: 923480df9dc3428c8f5279bdb1084187, type: 2}
+  - {fileID: 11400000, guid: c6a4704f078448c8956dc752f77782a2, type: 2}
+  - {fileID: 11400000, guid: 1886c1dd8b2840b298eca5767fd9da03, type: 2}
+  completedFlag: ""

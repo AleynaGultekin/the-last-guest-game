@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f74c75bc9bf40df9e3e99c731c7a487, type: 3}
+  m_Name: NPC_guest
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.NPCProfile
+  npcId: guest
+  displayName: "Konuk"
+  portrait: {fileID: 0}
+  personality: "Kibar ama merakl\u0131."
+  background: "Partideki konuklardan biri."
+  speakingStyle: "K\u0131sa."
+  extraRules: ""
+  knownFacts:
+  - "Selim Bey'i bir s\u00FCredir g\u00F6rmedin."
+  unlockableFacts: []
+  forbiddenKeywords: []
+  closingLine: "M\u00FCsaadenizle."
+  busyLine: "M\u00FCsaadenizle."
+  deflectLines:
+  - "Bilmiyorum, kusura bakmay\u0131n."
+  barks:
+  - "Selim Bey bu gece biraz gergin g\u00F6r\u00FCn\u00FCyordu."
+  - "Avukat Murat Bey'le uzun s\u00FCre konu\u015Ftu\u011Funu g\u00F6rd\u00FCm."
+  - "Baran'\u0131n buraya gelmesi beni \u015Fa\u015F\u0131rtt\u0131."
+  - "Selim Bey'i bir s\u00FCredir g\u00F6remiyorum. Belki \u00E7al\u0131\u015Fma odas\u0131ndad\u0131r."

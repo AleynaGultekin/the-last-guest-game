@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecdf871fc83ee45f39f40013a36b00e9, type: 3}
+  m_Name: EV_K2
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
+  evidenceId: K2
+  displayName: "Randevu Defteri"
+  description: "Selim'in randevu defteri: \"21:30 \u2013 Murat\". Aras\u0131nda k\u00FC\u00E7\u00FCk bir \u00E7ekmece anahtar\u0131 var."
+  location: "\u00C7al\u0131\u015Fma odas\u0131, yan masa"
+  storyRelevance: 10
+  relatedNpcIds:
+  - "murat"
