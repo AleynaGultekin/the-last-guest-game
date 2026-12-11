@@ -66,7 +66,7 @@ namespace TheLastGuest.UI
             foreach (ChainDefinition chain in chains)
             {
                 bool done = StoryFlags.Instance.Has(chain.completedFlag);
-                list.AppendLine(done ? $"<b>{chain.displayName}</b>  <color=#E8C46A>✓ tamamlandı</color>"
+                list.AppendLine(done ? $"<b>{chain.displayName}</b>  <color=#E8C46A>(tamamlandı)</color>"
                                      : $"<b>{chain.displayName}</b>");
 
                 foreach (string id in chain.evidenceIds)
