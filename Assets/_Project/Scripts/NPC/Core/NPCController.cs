@@ -1,40 +1,46 @@
 using UnityEngine;
 using UnityEngine.AI;
+using TheLastGuest.Core;
 
 namespace TheLastGuest.NPC
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class NPCController : MonoBehaviour
+    public class NPCController : MonoBehaviour, IResettable
     {
         [SerializeField] private NPCBehaviourSettings settings;
         [SerializeField] private bool logStateChanges = true;
-        [SerializeField] private string currentStateName;   // Sadece Inspector'da izlemek için
+        [SerializeField] private string currentStateName;   // Inspector'da görmek için
 
         public NavMeshAgent Agent { get; private set; }
-        public VisionSensor Vision { get; private set; }     // S2: YENİ
+        public VisionSensor Vision { get; private set; }
+        public HearingSensor Hearing { get; private set; }   // S4b
         public NPCBehaviourSettings Settings => settings;
         public Vector3 HomePosition { get; private set; }
         public NPCStateMachine StateMachine { get; private set; }
 
-        // S2: YENİ – durumlar tek satırla "oyuncuyu görüyor muyum?" diye sorabilsin
         public bool CanSeePlayer => Vision != null && Vision.CanSeeTarget;
 
         public IdleState Idle { get; private set; }
         public WanderState Wander { get; private set; }
-        public ObserveState Observe { get; private set; }   // S2: YENİ
+        public ObserveState Observe { get; private set; }
+
+        private Quaternion homeRotation;
+        private NPCState initialState;
 
         private void Awake()
         {
             Agent = GetComponent<NavMeshAgent>();
-            Vision = GetComponent<VisionSensor>();            // S2: YENİ
+            Vision = GetComponent<VisionSensor>();
+            Hearing = GetComponent<HearingSensor>();   // S4b: yoksa null kalır, sorun değil
             HomePosition = transform.position;
+            homeRotation = transform.rotation;
 
             StateMachine = new NPCStateMachine();
             StateMachine.OnStateChanged += HandleStateChanged;
 
             Idle = new IdleState(this);
             Wander = new WanderState(this);
-            Observe = new ObserveState(this);                 // S2: YENİ
+            Observe = new ObserveState(this);
         }
 
         private void Start()
@@ -45,10 +51,10 @@ namespace TheLastGuest.NPC
                 enabled = false;
                 return;
             }
-            if (Vision == null)                               // S2: YENİ
-                Debug.LogWarning($"[{name}] VisionSensor yok, NPC oyuncuyu göremez.", this);
+            if (Vision == null) Debug.LogWarning($"[{name}] VisionSensor yok, NPC göremeyecek.", this);
 
-            StateMachine.ChangeState(Idle);
+            initialState = Idle;
+            StateMachine.ChangeState(initialState);
         }
 
         private void Update()
@@ -59,6 +65,19 @@ namespace TheLastGuest.NPC
         private void OnDestroy()
         {
             StateMachine.OnStateChanged -= HandleStateChanged;
+        }
+
+        // CheckpointManager oyuncu yakalanınca bunu çağırır
+        [ContextMenu("Test: Checkpoint'e sıfırla")]
+        public void ResetToCheckpoint()
+        {
+            if (StateMachine == null || initialState == null) return;
+
+            Agent.Warp(HomePosition);
+            transform.rotation = homeRotation;
+            Agent.ResetPath();
+            if (Hearing != null) Hearing.ClearNoise();   // S4b: eski gürültüyü unut
+            StateMachine.Restart(initialState);
         }
 
         private void HandleStateChanged(NPCState newState)

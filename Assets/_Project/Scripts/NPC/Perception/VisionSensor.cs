@@ -1,4 +1,5 @@
 using UnityEngine;
+using TheLastGuest.Core;   // S4a: CaptureSystem için
 
 namespace TheLastGuest.NPC
 {
@@ -40,8 +41,21 @@ namespace TheLastGuest.NPC
                 return;
             }
 
+            // S4a: YENİ – Oyuncu saklanıyorsa (dolap, perde arkası…) kimse göremez
+            if (IsTargetHidden())
+            {
+                CanSeeTarget = false;
+                return;
+            }
+
             CanSeeTarget = CanSee(GetTargetPoint());
             if (CanSeeTarget) LastSeenPosition = target.position;
+        }
+
+        // S4a: YENİ – Sahnede CaptureSystem yoksa (ör. test sahnesi) saklanma yok sayılır
+        private bool IsTargetHidden()
+        {
+            return CaptureSystem.Instance != null && CaptureSystem.Instance.IsPlayerHidden;
         }
 
         private Vector3 GetEyePosition(NPCBehaviourSettings s)
@@ -51,7 +65,6 @@ namespace TheLastGuest.NPC
 
         private Vector3 GetTargetPoint()
         {
-            // Oyuncunun collider'ı varsa gövdesinin ortasına bakarız
             return targetCollider != null ? targetCollider.bounds.center : target.position;
         }
 
@@ -77,7 +90,6 @@ namespace TheLastGuest.NPC
             return !blocked;
         }
 
-        // Scene görünümünde koniyi çizer: sarı = görmüyor, kırmızı = görüyor
         private void OnDrawGizmos()
         {
             if (!showGizmo) return;
