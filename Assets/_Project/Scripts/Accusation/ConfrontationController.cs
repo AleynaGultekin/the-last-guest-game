@@ -13,6 +13,7 @@ namespace TheLastGuest.Accusation
     {
         public string speaker;
         [TextArea(2, 4)] public string text;
+        public ConfrontationLine() { }
         public ConfrontationLine(string speaker, string text) { this.speaker = speaker; this.text = text; }
     }
 
@@ -21,6 +22,7 @@ namespace TheLastGuest.Accusation
     {
         public string evidenceId;
         [TextArea(1, 3)] public string reply;
+        public WrongReply() { }
         public WrongReply(string id, string reply) { evidenceId = id; this.reply = reply; }
     }
 
