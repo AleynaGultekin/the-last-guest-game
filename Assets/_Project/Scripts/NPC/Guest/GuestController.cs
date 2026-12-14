@@ -14,6 +14,9 @@ namespace TheLastGuest.NPC
         public PlayerLeavingState Leaving { get; private set; }
         public LookAtNoiseState LookAtNoise { get; private set; }   // S6-2a
 
+        // S6-2b: Grup sesi bu konuğa bakarak açılır/kısılır
+        public bool IsChatting => StateMachine.Current == Talking;
+
         protected override NPCState CreateStates()
         {
             // Üstteki (ebeveyn) objelerde GuestGroup ara
