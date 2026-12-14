@@ -30,7 +30,7 @@ namespace TheLastGuest.NPC
         public override void Tick()
         {
             // S4c-2: Oyuncuyu gördüm
-            if (npc.CanSeePlayer)
+            if (staff.NoticesPlayer)
             {
                 npc.StateMachine.ChangeState(staff.PlayerDetected);
                 return;

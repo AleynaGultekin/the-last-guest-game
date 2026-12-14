@@ -1,4 +1,5 @@
 using UnityEngine;
+using TheLastGuest.Core;
 
 namespace TheLastGuest.NPC
 {
@@ -12,9 +13,11 @@ namespace TheLastGuest.NPC
         [Header("Şüphe (Inspector'da izlemek için)")]
         [SerializeField, Range(0f, 1f)] private float suspicion;
 
-        [Header("GEÇİCİ TEST – S5'te gerçek kontrolle değişecek")]
+        [Header("Davetsiz oyuncu (GDD 4.5)")]
+        [Tooltip("Bu bölümden itibaren oyuncu davetli sayılır (Bölüm 3: Kemal kefil olur, ortak alanlar serbest)")]
+        [SerializeField, Range(1, 5)] private int invitedFromChapter = 3;
+        [Tooltip("SADECE sahnede ChapterManager yoksa kullanılır (sandbox testi)")]
         [SerializeField] private bool testPlayerUninvited = false;
-        [SerializeField] private bool testPlayerInRestrictedArea = false;
 
         public Transform[] PatrolPoints => patrolPoints;
 
@@ -25,9 +28,35 @@ namespace TheLastGuest.NPC
             set => suspicion = Mathf.Clamp01(value);
         }
 
-        public bool IsPlayerInRestrictedArea => testPlayerInRestrictedArea;
-        public bool IsPlayerSuspect => testPlayerUninvited || IsPlayerInRestrictedArea;
+        // S5: Gerçek kontrol – oyuncu herhangi bir yasak alanın içinde mi?
+        public bool IsPlayerInRestrictedArea => RestrictedArea.PlayerInside;
 
+        // S5: Bölüm 3'ten önce oyuncu davetsiz, ortak alanda görülmesi de şüpheli
+        public bool IsPlayerUninvited
+        {
+            get
+            {
+                if (ChapterManager.Instance == null) return testPlayerUninvited;   // sandbox
+                return ChapterManager.Instance.CurrentChapter < invitedFromChapter;
+            }
+        }
+
+        public bool IsPlayerSuspect => IsPlayerUninvited || IsPlayerInRestrictedArea;
+
+        // S5: Masum oyuncuya baktıktan sonra bir süre onu tekrar "fark etmesin".
+        // Yoksa Patrol'a döner dönmez yine görür ve durup bakma döngüsüne girer.
+        // Şüpheli olursa (yasak alana girerse) bu süre beklenmez.
+        private float ignoreInnocentUntil;
+
+        public void IgnoreInnocentPlayer() => ignoreInnocentUntil = Time.time + Settings.ignoreInnocentTime;
+
+        public bool NoticesPlayer => CanSeePlayer && (IsPlayerSuspect || Time.time >= ignoreInnocentUntil);
+
+        public override void ResetToCheckpoint()
+        {
+            ignoreInnocentUntil = 0f;
+            base.ResetToCheckpoint();
+        }
         public PatrolState Patrol { get; private set; }
         public InvestigateState Investigate { get; private set; }
         public PlayerDetectedState PlayerDetected { get; private set; }
