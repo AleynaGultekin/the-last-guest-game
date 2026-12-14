@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TheLastGuest.Core;
 
 namespace TheLastGuest.Player
 {
@@ -32,7 +33,7 @@ namespace TheLastGuest.Player
                 return;
             }
 
-            Vector2 lookDelta = lookAction.action.ReadValue<Vector2>() * mouseSensitivity;
+            Vector2 lookDelta = lookAction.action.ReadValue<Vector2>() * mouseSensitivity * GameSettings.MouseSensitivity;
 
             transform.Rotate(Vector3.up * lookDelta.x);                     // gövde sağa-sola
             pitch = Mathf.Clamp(pitch - lookDelta.y, minPitch, maxPitch);  // kafa yukarı-aşağı
