@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using TheLastGuest.Core;
 using TheLastGuest.Evidence;
+using TheLastGuest.NPC;
 
 namespace TheLastGuest.Interaction
 {
@@ -11,6 +12,8 @@ namespace TheLastGuest.Interaction
     {
         [SerializeField] private float openAngle = 95f;
         [SerializeField] private float openDuration = 0.6f;
+        [Tooltip("Kapı açılıp kapanırken kaç metreden duyulur (0 = sessiz)")]
+        [SerializeField] private float noiseRadius = 4f;
 
         [Header("Kilit (boş bırakılırsa kilitsiz)")]
         [SerializeField] private string requiredEvidenceId = "";
@@ -46,6 +49,7 @@ namespace TheLastGuest.Interaction
         public void Interact(GameObject interactor)
         {
             if (isMoving || IsLocked) return;
+            NoiseSystem.Emit(transform.position, noiseRadius);   // Yakındaki NPC'ler kapı sesini duyar
             StartCoroutine(Rotate(!isOpen));
         }
 
@@ -65,7 +69,6 @@ namespace TheLastGuest.Interaction
 
             isOpen = open;
             isMoving = false;
-            // İleride: Sinem'in NoiseSystem'i hazır olunca burada ses yayacağız
         }
     }
 }
