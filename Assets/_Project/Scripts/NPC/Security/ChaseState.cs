@@ -5,7 +5,8 @@ namespace TheLastGuest.NPC
 {
     // Güvenlik: oyuncuyu KOŞARAK kovalar. 1,2 m'ye girerse → Escort.
     // 4 sn göremezse son gördüğü yerde → Search.
-    // Kovalama başlarken alarm yoksa alarm verir → diğer güvenlikler de gelir.
+    // Kovalama başlarken alarm yoksa alarm verir, diğer güvenlikler de gelir.
+    // S4e: Oyuncuyu gördükçe 2 sn'de bir yakındakilere güncel konumu yayar.
     public class ChaseState : NPCState
     {
         private const float RepathInterval = 0.2f;   // hedefi saniyede 5 kez güncelle (her karede değil)
@@ -13,6 +14,7 @@ namespace TheLastGuest.NPC
         private readonly SecurityController security;
         private float lostTimer;
         private float repathTimer;
+        private float broadcastTimer;   // S4e
 
         public ChaseState(SecurityController security) : base(security)
         {
@@ -30,10 +32,13 @@ namespace TheLastGuest.NPC
             Vector3 lastSeen = npc.Vision.LastSeenPosition;
             npc.MoveTo(lastSeen);
 
-            // Diğer güvenliği uyar (S4e'de NPCAlertBroadcaster ile de yapılacak).
-            // Not: Bu alarm bize de gelir ama Chase'teyken HandleAlarm görmezden gelir.
+            // Alarm yoksa alarm ver. Not: Bu alarm bize de gelir ama Chase'teyken GoRespond görmezden gelir.
             if (CaptureSystem.Instance != null && !CaptureSystem.Instance.AlarmActive)
                 CaptureSystem.Instance.RaiseAlarm(lastSeen, null);
+
+            // S4e: YENİ – yakındaki güvenliğe hemen haber ver, sonra aralıklarla tekrarla
+            NPCAlertBroadcaster.Broadcast(npc, lastSeen);
+            broadcastTimer = npc.Settings.alertRepeatInterval;
         }
 
         public override void Tick()
@@ -59,6 +64,14 @@ namespace TheLastGuest.NPC
                 {
                     npc.MoveTo(lastSeen);
                     repathTimer = RepathInterval;
+                }
+
+                // S4e: YENİ – görmeye devam ettikçe güncel konumu yay
+                broadcastTimer -= Time.deltaTime;
+                if (broadcastTimer <= 0f)
+                {
+                    NPCAlertBroadcaster.Broadcast(npc, lastSeen);
+                    broadcastTimer = npc.Settings.alertRepeatInterval;
                 }
                 return;
             }

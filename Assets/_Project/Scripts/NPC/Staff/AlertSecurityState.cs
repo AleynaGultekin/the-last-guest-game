@@ -23,7 +23,6 @@ namespace TheLastGuest.NPC
             timer = npc.Settings.alertDuration;
             Vector3 lastSeen = npc.Vision.LastSeenPosition;
 
-            // S4e: NPCAlertBroadcaster ile yakındaki güvenliğe de doğrudan haber verilecek
             if (CaptureSystem.Instance == null)
             {
                 Debug.LogWarning($"[{npc.name}] Sahnede CaptureSystem yok, alarm verilemedi.", npc);
@@ -37,6 +36,10 @@ namespace TheLastGuest.NPC
                 CaptureSystem.Instance.RaiseAlarm(lastSeen, null);
                 Debug.Log($"[{npc.name}] GÜVENLİĞE HABER VERDİ! Son görülen yer: {lastSeen}", npc);
             }
+
+            // S4e: YENİ – Yakındaki güvenliğe en güncel konumu doğrudan söyle.
+            // Alarm zaten açık olsa bile çalışır (alarm tekrar verilmiyor ama konum güncelleniyor).
+            NPCAlertBroadcaster.Broadcast(npc, lastSeen);
         }
 
         public override void Tick()

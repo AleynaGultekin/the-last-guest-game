@@ -53,7 +53,9 @@ namespace TheLastGuest.NPC
 
         [Header("Alarm")]
         public float alertRadius = 15f;
-        public float alertDuration = 2f;              // S4c: "!" gösterip bekleme süresi
+        public float alertDuration = 2f;
+        [Tooltip("S4e: Kovalarken oyuncu görüldükçe kaç saniyede bir yakındakilere konum yayılsın")]
+        public float alertRepeatInterval = 2f;              // S4c: "!" gösterip bekleme süresi
        
         [Header("Güvenlik – Guard")]
         public float guardScanAngle = 45f;   // S4d: sağa-sola tarama açısı (derece)
