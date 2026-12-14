@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace TheLastGuest.NPC
 {
-    // Tüm NPC davranış değerleri burada. Personel, Güvenlik ve Murat için ayrı .asset dosyaları olacak.
     [CreateAssetMenu(fileName = "NPCBehaviour_", menuName = "The Last Guest/NPC Behaviour Settings")]
     public class NPCBehaviourSettings : ScriptableObject
     {
@@ -27,39 +26,42 @@ namespace TheLastGuest.NPC
         public float viewDistance = 10f;
         [Range(1f, 360f)] public float viewAngle = 100f;
         public float eyeHeight = 0.6f;
-        public LayerMask obstacleMask;                    // Environment
-        [Range(0f, 1f)] public float crouchViewMultiplier = 0.5f;   // Oyuncu eğilince görüş mesafesi çarpanı
+        public LayerMask obstacleMask;
+        [Range(0f, 1f)] public float crouchViewMultiplier = 0.5f;
 
         [Header("Observe / PlayerDetected")]
         public float turnSpeed = 5f;
         public float loseSightTime = 2f;
-
-        // ---- S4a: YENİ ----
+        public float detectReactionTime = 1f;          // S4c: "?" sonrası şüphelenmeden önceki tepki süresi
+       
         [Header("Personel – Patrol")]
-        public float patrolWaitMin = 2f;                  // Waypoint'te en az bekleme (sn)
-        public float patrolWaitMax = 4f;                  // Waypoint'te en çok bekleme (sn)
+        public float patrolWaitMin = 2f;
+        public float patrolWaitMax = 4f;
 
         [Header("Personel – Investigate")]
-        public float investigateTime = 5f;                // Ses noktasında etrafa bakma süresi (sn)
+        public float investigateTime = 5f;
+        public float investigateTurnSpeed = 60f;   // S4c: etrafa bakarken dönüş hızı (derece/sn)
 
         [Header("Personel – Suspicious")]
-        public float suspicionFillRate = 0.25f;           // Saniyede dolma (1 = dolu). 0.25 → 4 sn
-        public float restrictedAreaMultiplier = 3f;       // Oyuncu yasak alandaysa çubuk kaç kat hızlı dolar
-        public float runningMultiplier = 2f;              // Oyuncu koşuyorsa çubuk kaç kat hızlı dolar
+        public float suspicionFillRate = 0.25f;
+        public float restrictedAreaMultiplier = 3f;
+        public float runningMultiplier = 2f;
+        public float playerRunSpeedThreshold = 3f;     // S4c: oyuncu bundan hızlıysa "koşuyor" sayılır (m/sn)
 
         [Header("Duyma")]
-        public float hearingMultiplier = 1f;              // Ses yarıçapı çarpanı (1 = olduğu gibi duyar)
+        public float hearingMultiplier = 1f;
 
         [Header("Alarm")]
-        public float alertRadius = 15f;                   // NPCAlertBroadcaster bu yarıçaptaki NPC'lere haber verir
+        public float alertRadius = 15f;
+        public float alertDuration = 2f;              // S4c: "!" gösterip bekleme süresi
 
         [Header("Güvenlik – Search")]
-        public int searchPointCount = 3;                  // Kontrol edilecek rastgele nokta sayısı
-        public float searchRadius = 6f;                   // Bu noktalar alarm konumuna ne kadar uzak olabilir
-        public float searchDuration = 15f;                // Arama toplam süresi (sn), sonra ClearAlarm
+        public int searchPointCount = 3;
+        public float searchRadius = 6f;
+        public float searchDuration = 15f;
 
         [Header("Güvenlik – Chase / Escort")]
-        public float chaseLoseSightTime = 4f;             // Bu kadar sn görmezse Search'e döner
-        public float catchDistance = 1.2f;                // Bu mesafeye girince CatchPlayer
+        public float chaseLoseSightTime = 4f;
+        public float catchDistance = 1.2f;
     }
 }
