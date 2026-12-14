@@ -1,0 +1,65 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+namespace TheLastGuest.UI
+{
+    // Ekranın altında altyazı: iç ses ve kulak misafiri olunan konuşmalar (GDD 4.3, 4.4).
+    // Satırlar sıraya girer; her biri kendi süresi kadar kalır. Unscaled time kullanır.
+    public class SubtitleUI : MonoBehaviour
+    {
+        public static SubtitleUI Instance { get; private set; }
+
+        [SerializeField] private CanvasGroup panel;
+        [SerializeField] private TMP_Text label;
+        [SerializeField] private float fadeSeconds = 0.25f;
+
+        private readonly Queue<(string speaker, string text, float seconds)> queue = new Queue<(string, string, float)>();
+        private Coroutine running;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+            Instance = this;
+            panel.alpha = 0f;
+        }
+
+        public void Show(string speaker, string text, float seconds)
+        {
+            queue.Enqueue((speaker, text, seconds));
+            if (running == null) running = StartCoroutine(Play());
+        }
+
+        public void ClearAll()
+        {
+            queue.Clear();
+            if (running != null) StopCoroutine(running);
+            running = null;
+            panel.alpha = 0f;
+        }
+
+        private IEnumerator Play()
+        {
+            while (queue.Count > 0)
+            {
+                var (speaker, text, seconds) = queue.Dequeue();
+                label.text = string.IsNullOrEmpty(speaker) ? text : $"<color=#E8C46A>{speaker}:</color> {text}";
+                yield return Fade(0f, 1f);
+                yield return new WaitForSecondsRealtime(seconds);
+                yield return Fade(1f, 0f);
+            }
+            running = null;
+        }
+
+        private IEnumerator Fade(float from, float to)
+        {
+            for (float t = 0f; t < fadeSeconds; t += Time.unscaledDeltaTime)
+            {
+                panel.alpha = Mathf.Lerp(from, to, t / fadeSeconds);
+                yield return null;
+            }
+            panel.alpha = to;
+        }
+    }
+}
