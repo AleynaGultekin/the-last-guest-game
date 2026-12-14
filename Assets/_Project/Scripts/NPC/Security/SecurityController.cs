@@ -48,14 +48,31 @@ namespace TheLastGuest.NPC
         // Biri alarm verdi → oraya koş
         private void HandleAlarm(Vector3 position)
         {
-            if (!enabled) return;   // ayar eksikse NPC kapalıdır
+            GoRespond(position, "alarm");
+        }
 
-            // S4d-2: Zaten kovalıyor ya da yakalıyorsam alarmı umursama
+        // S4e: YENİ – yakındaki bir NPC oyuncunun konumunu bildirdi
+        public override void ReceiveAlert(Vector3 playerPosition, NPCController sender)
+        {
+            GoRespond(playerPosition, sender.name);
+        }
+
+        // Alarm da uyarı da aynı şeyi yapar: o konuma koş.
+        private void GoRespond(Vector3 position, string source)
+        {
+            if (!enabled) return;
+
             NPCState current = StateMachine.Current;
-            if (current == Chase || current == Escort) return;
+            if (current == Chase || current == Escort) return;   // zaten oyuncunun peşindeyim
+
+            // Zaten aynı yere koşuyorsam tekrar başlatma (alarm + uyarı aynı anda gelebilir)
+            if (current == Respond && Vector3.Distance(Respond.Target, position) < 1f) return;
 
             Respond.Target = position;
-            StateMachine.ChangeState(Respond);
+            // ChangeState aynı duruma geçmez (next == Current → return).
+            // Restart, Respond'dayken bile Exit + Enter yapar, yani yeni hedefe yol çizer.
+            StateMachine.Restart(Respond);
+            Debug.Log($"[{name}] Uyarı aldı ({source}) → {position}", this);
         }
 
         [ContextMenu("Test: Alarm ver")]
@@ -67,6 +84,13 @@ namespace TheLastGuest.NPC
                 return;
             }
             CaptureSystem.Instance.RaiseAlarm(testAlarmPosition, null);
+        }
+        // S4e: Görme olmadan uyarı yaymayı test etmek için
+        [ContextMenu("Test: Uyarı yay (S4e)")]
+        private void TestBroadcast()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("Önce Play'e bas."); return; }
+            NPCAlertBroadcaster.Broadcast(this, testAlarmPosition);
         }
     }
 }
