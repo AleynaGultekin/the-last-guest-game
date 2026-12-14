@@ -101,6 +101,9 @@ namespace TheLastGuest.NPC
             Quaternion look = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, look, settings.turnSpeed * Time.deltaTime);
         }
+        // S4e: YENİ – Başka bir NPC "oyuncuyu şurada gördüm" dediğinde çağrılır.
+        // Varsayılan: bir şey yapma (konuk). Güvenlik bunu override eder.
+        public virtual void ReceiveAlert(Vector3 playerPosition, NPCController sender) { }
         // CheckpointManager oyuncu yakalanınca bunu çağırır
         [ContextMenu("Test: Checkpoint'e sıfırla")]
         public virtual void ResetToCheckpoint()
