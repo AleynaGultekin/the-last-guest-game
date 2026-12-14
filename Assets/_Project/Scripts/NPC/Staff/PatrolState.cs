@@ -29,7 +29,7 @@ namespace TheLastGuest.NPC
         public override void Tick()
         {
             // 0) S4c-2: Oyuncuyu gördüysem dur ve ona dön (görme, duymadan önemli)
-            if (npc.CanSeePlayer)
+            if (staff.NoticesPlayer)   // S5: masum oyuncuyu bir süre görmezden gelir
             {
                 npc.StateMachine.ChangeState(staff.PlayerDetected);
                 return;

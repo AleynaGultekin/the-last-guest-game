@@ -33,7 +33,8 @@ namespace TheLastGuest.NPC
         public float turnSpeed = 5f;
         public float loseSightTime = 2f;
         public float detectReactionTime = 1f;          // S4c: "?" sonrası şüphelenmeden önceki tepki süresi
-       
+        public float glanceTime = 3f;            // S5: masum (davetli) oyuncuya kaç sn bakıp işine döner
+        public float ignoreInnocentTime = 10f;   // S5: baktıktan sonra masum oyuncuyu kaç sn görmezden gelir
         [Header("Personel – Patrol")]
         public float patrolWaitMin = 2f;
         public float patrolWaitMax = 4f;

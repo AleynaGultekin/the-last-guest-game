@@ -7,11 +7,11 @@ namespace TheLastGuest.NPC
     // alarmı dinler ve kendi durumlarını kurar.
     public class SecurityController : NPCController
     {
-        [Header("GEÇİCİ TEST – S5'te gerçek kontrolle değişecek")]
-        [SerializeField] private bool testPlayerInRestrictedArea = false;
+        [Header("Test")]
         [SerializeField] private Vector3 testAlarmPosition = new Vector3(2f, 1f, -8f);
 
-        public bool IsPlayerInRestrictedArea => testPlayerInRestrictedArea;
+        // S5: Gerçek kontrol – oyuncu herhangi bir yasak alanın içinde mi?
+        public bool IsPlayerInRestrictedArea => RestrictedArea.PlayerInside;
 
         // S4d-2: Şu an alarm var mı?
         public bool IsAlarmActive => CaptureSystem.Instance != null && CaptureSystem.Instance.AlarmActive;
