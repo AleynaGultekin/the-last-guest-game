@@ -28,7 +28,6 @@ namespace TheLastGuest.Story
         [SerializeField] private AudioSource voice;   // İsteğe bağlı: mırıltı / konuşma sesi (3D)
 
         private bool done;
-        private bool playerInside;
         private Coroutine running;
 
         private void Start()
@@ -39,14 +38,12 @@ namespace TheLastGuest.Story
         private void OnTriggerEnter(Collider other)
         {
             if (!other.CompareTag("Player")) return;
-            playerInside = true;
             Begin();
         }
 
         private void OnTriggerExit(Collider other)
         {
             if (!other.CompareTag("Player")) return;
-            playerInside = false;
             if (mustStayInZone && running != null)
             {
                 StopCoroutine(running);
