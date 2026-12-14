@@ -12,6 +12,7 @@ namespace TheLastGuest.NPC
         public PlayerApproachingState Approaching { get; private set; }
         public SilentState Silent { get; private set; }
         public PlayerLeavingState Leaving { get; private set; }
+        public LookAtNoiseState LookAtNoise { get; private set; }   // S6-2a
 
         protected override NPCState CreateStates()
         {
@@ -24,6 +25,7 @@ namespace TheLastGuest.NPC
             Approaching = new PlayerApproachingState(this);
             Silent = new SilentState(this);
             Leaving = new PlayerLeavingState(this);
+            LookAtNoise = new LookAtNoiseState(this);   // S6-2a
             return Talking;   // Konuklar sohbetle başlar
         }
     }
