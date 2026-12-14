@@ -65,7 +65,8 @@ namespace TheLastGuest.Core
         {
             FailOutcome result = outcome != null ? outcome : (pendingOutcome != null ? pendingOutcome : defaultCaughtOutcome);
             StopAlarm();
-            GameOverController.Instance.TriggerGameOver(result);
+            if (GameOverController.Instance != null) GameOverController.Instance.TriggerGameOver(result);
+            else Debug.Log($"[Capture] Yakalandı ({(result != null ? result.title : "?")}). Sahnede GameOverController yok (test sahnesi).");
         }
 
         public void ClearAlarm()
