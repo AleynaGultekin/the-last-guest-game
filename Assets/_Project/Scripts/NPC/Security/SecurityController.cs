@@ -13,15 +13,22 @@ namespace TheLastGuest.NPC
 
         public bool IsPlayerInRestrictedArea => testPlayerInRestrictedArea;
 
+        // S4d-2: Şu an alarm var mı?
+        public bool IsAlarmActive => CaptureSystem.Instance != null && CaptureSystem.Instance.AlarmActive;
+
         public GuardState Guard { get; private set; }
         public RespondState Respond { get; private set; }
         public SearchState Search { get; private set; }
+        public ChaseState Chase { get; private set; }     // S4d-2
+        public EscortState Escort { get; private set; }   // S4d-2
 
         protected override NPCState CreateStates()
         {
             Guard = new GuardState(this);
             Respond = new RespondState(this);
             Search = new SearchState(this);
+            Chase = new ChaseState(this);       // S4d-2
+            Escort = new EscortState(this);     // S4d-2
             return Guard;   // Güvenlik nöbetle başlar
         }
 
@@ -38,11 +45,15 @@ namespace TheLastGuest.NPC
             CaptureSystem.OnAlarmRaised -= HandleAlarm;
         }
 
-        // Biri (personel) alarm verdi → oraya koş
+        // Biri alarm verdi → oraya koş
         private void HandleAlarm(Vector3 position)
         {
             if (!enabled) return;   // ayar eksikse NPC kapalıdır
-            // S4d-2: kovalarken / yakalarken alarmı umursamayacak
+
+            // S4d-2: Zaten kovalıyor ya da yakalıyorsam alarmı umursama
+            NPCState current = StateMachine.Current;
+            if (current == Chase || current == Escort) return;
+
             Respond.Target = position;
             StateMachine.ChangeState(Respond);
         }

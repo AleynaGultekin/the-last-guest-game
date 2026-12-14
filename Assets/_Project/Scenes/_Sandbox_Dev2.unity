@@ -508,7 +508,7 @@ Transform:
   m_GameObject: {fileID: 336326309}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: 1, z: 4}
+  m_LocalPosition: {x: 0, y: 1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1084,6 +1084,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8261468802495079274, guid: ef3ccef11a15a4deab0fc3763d85568c, type: 3}
+      propertyPath: testAlarmPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8261468802495079274, guid: ef3ccef11a15a4deab0fc3763d85568c, type: 3}
+      propertyPath: testAlarmPosition.z
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2126004539536178725, guid: ef3ccef11a15a4deab0fc3763d85568c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1355,7 +1363,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5671eb229a6b4278ade5215163f56bc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Core.CaptureSystem
-  defaultCaughtOutcome: {fileID: 0}
+  defaultCaughtOutcome: {fileID: 11400000, guid: 28265ce9e6a54485af15dff8cdf30c98, type: 2}
   useFallbackSecurity: 0
   fallbackSearchSeconds: 12
 --- !u!4 &1663929066
@@ -1629,6 +1637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae4b3d92af04f04a17f03f01e8bbe63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Core.HidingSpot
+  playerCenterHeight: 0.9
 --- !u!65 &2028116020
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1717,7 +1726,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

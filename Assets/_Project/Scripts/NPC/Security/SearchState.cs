@@ -33,7 +33,12 @@ namespace TheLastGuest.NPC
 
         public override void Tick()
         {
-            // S4d-2: oyuncuyu görürse → Chase
+            // S4d-2: Oyuncuyu gördüm → kovala
+            if (npc.CanSeePlayer)
+            {
+                npc.StateMachine.ChangeState(security.Chase);
+                return;
+            }
 
             timer -= Time.deltaTime;
             if (timer <= 0f)

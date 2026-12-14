@@ -29,7 +29,12 @@ namespace TheLastGuest.NPC
 
         public override void Tick()
         {
-            // S4d-2: oyuncuyu görürse → Chase
+            // S4d-2: Oyuncuyu gördüm → kovala
+            if (npc.CanSeePlayer)
+            {
+                npc.StateMachine.ChangeState(security.Chase);
+                return;
+            }
 
             bool stuckNow = stuck.IsStuck(npc.transform.position, npc.Settings.stuckCheckInterval, npc.Settings.stuckMinProgress);
             if (!canReach || npc.HasReachedDestination() || stuckNow)

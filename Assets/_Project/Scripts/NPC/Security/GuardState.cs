@@ -29,7 +29,12 @@ namespace TheLastGuest.NPC
 
         public override void Tick()
         {
-            // S4d-2: yasak alanda oyuncuyu görürse → Chase
+            // S4d-2: Oyuncuyu yasak alanda (ya da alarm varken) görürsem kovala
+            if (npc.CanSeePlayer && (security.IsPlayerInRestrictedArea || security.IsAlarmActive))
+            {
+                npc.StateMachine.ChangeState(security.Chase);
+                return;
+            }
 
             if (!atPost)
             {
