@@ -20,17 +20,24 @@ MonoBehaviour:
     requiredFlags: []
     requiredAnyFlags: []
     forbiddenFlags:
-    - "muratAlerted"
+    - muratAlerted
     requiredEvidence: []
-    requiredAnyEvidence: []
+    requiredAnyEvidence:
+    - K1
+    - K2
+    - K3
+    - D1
+    - D2
+    - D3
   priority: -10
   hideAfterAsked: 1
-  answerText: "(bir an duraksar, sonra g\u00FCl\u00FCmser) \u00C7ok a\u011F\u0131r bir iddia bu. Elinizdekileri iyi saklay\u0131n derim."
+  answerText: "(bir an duraksar, sonra g\xFCl\xFCmser) \xC7ok a\u011F\u0131r bir
+    iddia bu. Elinizdekileri iyi saklay\u0131n derim."
   llmMode: 0
   requiredKeywords: []
   grantsEvidence: {fileID: 0}
   setsFlags:
-  - "muratAlerted"
+  - muratAlerted
   advanceToChapter: 0
   nextEncounter: {fileID: 0}
   successCondition:
@@ -38,12 +45,13 @@ MonoBehaviour:
     maxChapter: 0
     requiredFlags: []
     requiredAnyFlags:
-    - "motiveChainCompleted"
-    - "timelineChainCompleted"
+    - motiveChainCompleted
+    - timelineChainCompleted
     forbiddenFlags: []
     requiredEvidence: []
     requiredAnyEvidence: []
   alwaysFails: 0
-  failAnswerText: "(sakin bir sesle g\u00F6revliye d\u00F6ner) Bu ki\u015Fi konuklar\u0131 rahats\u0131z ediyor. L\u00FCtfen ilgilenin."
+  failAnswerText: "(sakin bir sesle g\xF6revliye d\xF6ner) Bu ki\u015Fi konuklar\u0131
+    rahats\u0131z ediyor. L\xFCtfen ilgilenin."
   failMode: 0
   failOutcome: {fileID: 11400000, guid: 28265ce9e6a54485af15dff8cdf30c98, type: 2}
