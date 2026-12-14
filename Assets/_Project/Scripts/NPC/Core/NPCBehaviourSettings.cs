@@ -54,7 +54,11 @@ namespace TheLastGuest.NPC
         [Header("Alarm")]
         public float alertRadius = 15f;
         public float alertDuration = 2f;              // S4c: "!" gösterip bekleme süresi
-
+       
+        [Header("Güvenlik – Guard")]
+        public float guardScanAngle = 45f;   // S4d: sağa-sola tarama açısı (derece)
+        public float guardScanSpeed = 1f;    // S4d: tarama hızı
+       
         [Header("Güvenlik – Search")]
         public int searchPointCount = 3;
         public float searchRadius = 6f;
