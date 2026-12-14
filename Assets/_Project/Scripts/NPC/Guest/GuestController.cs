@@ -1,0 +1,30 @@
+using UnityEngine;
+
+namespace TheLastGuest.NPC
+{
+    // S6: Konuk NPC'si. Bir GuestGroup'un çocuğu olmalı.
+    // NPCController'ın her şeyini miras alır (Agent, görüş, duyma, FSM, checkpoint).
+    public class GuestController : NPCController
+    {
+        public GuestGroup Group { get; private set; }
+
+        public TalkingState Talking { get; private set; }
+        public PlayerApproachingState Approaching { get; private set; }
+        public SilentState Silent { get; private set; }
+        public PlayerLeavingState Leaving { get; private set; }
+
+        protected override NPCState CreateStates()
+        {
+            // Üstteki (ebeveyn) objelerde GuestGroup ara
+            Group = GetComponentInParent<GuestGroup>();
+            if (Group == null)
+                Debug.LogError($"[{name}] GuestGroup bulunamadı! Konuk bir GuestGroup objesinin çocuğu olmalı.", this);
+
+            Talking = new TalkingState(this);
+            Approaching = new PlayerApproachingState(this);
+            Silent = new SilentState(this);
+            Leaving = new PlayerLeavingState(this);
+            return Talking;   // Konuklar sohbetle başlar
+        }
+    }
+}
