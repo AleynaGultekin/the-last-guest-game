@@ -29,14 +29,16 @@ namespace TheLastGuest.EditorTools
             public bool fab;          // Fab modeli: Art/Models/Fab/<model>/<model>.glb, kendi malzemeleriyle
             public bool longAxisX;    // en uzun yatay kenarı X eksenine çevir
             public float offsetX;     // uzun kenar boyunca kaydırma (kendi uzunluğu cinsinden, 0.5 = yarım boy)
+            public float maxDim;      // > 0 ise: en büyük boyutu bu değeri (m) geçerse model küçültülür
         }
 
         private static Item F(string name, string model, float x, float y, float z, float rotY, float h, bool col = true) =>
             new Item { name = name, model = model, pos = new Vector3(x, y, z), rotY = rotY, height = h, collider = col };
 
         // Fab GLB: h <= 0 ise modelin kendi (gerçek) boyu korunur.
-        private static Item Fab(string name, string model, float x, float y, float z, float rotY, float h, bool col = true, bool longX = false, float offX = 0f) =>
-            new Item { name = name, model = model, pos = new Vector3(x, y, z), rotY = rotY, height = h, collider = col, fab = true, longAxisX = longX, offsetX = offX };
+        // maxDim: modelin en büyük boyutu (en, boy ya da yükseklik) bunu geçerse orantılı küçültülür.
+        private static Item Fab(string name, string model, float x, float y, float z, float rotY, float h, bool col = true, bool longX = false, float offX = 0f, float maxDim = 0f) =>
+            new Item { name = name, model = model, pos = new Vector3(x, y, z), rotY = rotY, height = h, collider = col, fab = true, longAxisX = longX, offsetX = offX, maxDim = maxDim };
 
         private static Item Hang(string name, string model, float x, float top, float z, float h) =>
             new Item { name = name, model = model, pos = new Vector3(x, top, z), height = h, anchor = Anchor.Ceiling, collider = false };
@@ -86,8 +88,8 @@ namespace TheLastGuest.EditorTools
             Hang("DN_Chandelier_1", "Chandelier_02", -15.5f, 3.95f, 16f, 0.9f),
             Hang("DN_Chandelier_2", "Chandelier_02", -12.5f, 3.95f, 16f, 0.9f),
             // İki colonial masa uç uca, uzun kenar X boyunca (kendi gerçek boyunda)
-            Fab("DN_Table_1", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, -0.5f),
-            Fab("DN_Table_2", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, 0.5f),
+            Fab("DN_Table_1", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, -0.5f, 2.6f),
+            Fab("DN_Table_2", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, 0.5f, 2.6f),
             F("DN_Chair_S1", "dining_chair_02", -15.7f, 0f, 14.95f, 0f, 0.97f),
             F("DN_Chair_S2", "dining_chair_02", -14.6f, 0f, 14.95f, 0f, 0.97f),
             F("DN_Chair_S3", "dining_chair_02", -13.4f, 0f, 14.95f, 0f, 0.97f),
@@ -122,8 +124,8 @@ namespace TheLastGuest.EditorTools
             // --- Çalışma odası
             F("SD_Shelf", "wooden_bookshelf_worn", 8.56f, 0f, 15.5f, -90f, 2.06f),
             F("SD_Chair", "dining_chair_02", 5f, 0f, 18.3f, 180f, 0.97f),
-            Fab("SD_BankerLamp", "BankerLamp", 5.75f, 0.8f, 17.65f, 180f, 0f, false),
-            Fab("SD_AntiqueSet", "AntiqueTableSet", 2.3f, 0f, 17.6f, 90f, 0f),
+            Fab("SD_BankerLamp", "BankerLamp", 5.75f, 0.8f, 17.65f, 180f, 0f, false, false, 0f, 0.5f),
+            Fab("SD_AntiqueSet", "AntiqueTableSet", 2.3f, 0f, 17.6f, 90f, 0f, true, false, 0f, 1.5f),
 
             // --- Mutfak
             F("KT_Chair_W", "dining_chair_02", 13.9f, 0f, 15f, 90f, 0.97f),
@@ -214,8 +216,15 @@ namespace TheLastGuest.EditorTools
                     go.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * go.transform.rotation;
                     b = WorldBounds(renderers);
                 }
+                if (it.fab) Debug.Log($"[Furniture] {it.name}: modelin kendi boyutu {b.size.x:F2} x {b.size.y:F2} x {b.size.z:F2} m");
                 if (it.height > 0f && b.size.y > 0.0001f) go.transform.localScale *= it.height / b.size.y;
                 b = WorldBounds(renderers);
+                float biggest = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+                if (it.maxDim > 0f && biggest > it.maxDim)
+                {
+                    go.transform.localScale *= it.maxDim / biggest;
+                    b = WorldBounds(renderers);
+                }
                 Vector3 target = it.pos;
                 if (it.offsetX != 0f) target.x += it.offsetX * b.size.x;
 
