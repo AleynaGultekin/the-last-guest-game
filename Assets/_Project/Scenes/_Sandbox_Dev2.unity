@@ -268,6 +268,7 @@ GameObject:
   - component: {fileID: 70289261}
   - component: {fileID: 70289260}
   - component: {fileID: 70289259}
+  - component: {fileID: 70289263}
   m_Layer: 0
   m_Name: RestrictedArea_Test
   m_TagString: Untagged
@@ -332,6 +333,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &70289263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70289258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4c20c8f2ba045f5a1256575454c31a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.MuratZone
+  zoneType: 1
+  playerCenterHeight: 0.9
 --- !u!1 &183238484
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,7 +407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61298758ebd1483784c025b0b06409c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Core.ChapterManager
-  startChapter: 3
+  startChapter: 4
 --- !u!4 &224404084
 Transform:
   m_ObjectHideFlags: 0
@@ -629,7 +644,7 @@ Transform:
   m_GameObject: {fileID: 336326309}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 1, z: -2}
+  m_LocalPosition: {x: 6, y: 1, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2863,6 +2878,8 @@ MonoBehaviour:
   - {fileID: 1601170334}
   - {fileID: 1382234923}
   muratCaughtOutcome: {fileID: 11400000, guid: 16631af29813451ca7150b90a5d122a6, type: 2}
+  dialogueNpc: {fileID: 0}
+  studyEncounter: {fileID: 11400000, guid: b8d3173987034489bd473b5a377de1e9, type: 2}
 --- !u!1 &8412747426258183929
 GameObject:
   m_ObjectHideFlags: 0

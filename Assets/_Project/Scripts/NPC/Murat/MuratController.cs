@@ -8,8 +8,8 @@ namespace TheLastGuest.NPC
     // muratWatching bayrağı varsa oyuncuyu uzaktan izler (Observe).
     // Oyuncu yasak alana girerse mesafeli takip eder ve personeli uyarır (Follow).
     // Oyuncuyu gizli geçitte görürse 3 sn içinde kaçmazsa yakalar (Confront).
+    // Oyuncuyu çalışma odasında görürse karşılaşmayı başlatır (ENC_MURAT_STUDY, bir kez).
     // Oyuncu onunla konuşurken durur ve oyuncuya döner (Talk).
-    // S7-3b'de çalışma odası karşılaşması eklenecek.
     public class MuratController : NPCController
     {
         private const float WarnCooldown = 10f;   // personeli en fazla 10 sn'de bir uyar
@@ -23,7 +23,15 @@ namespace TheLastGuest.NPC
         [Tooltip("Gizli geçitte yakalanınca gösterilecek kaybetme sonu (Data/Outcomes/FO_MuratCaught)")]
         [SerializeField] private FailOutcome muratCaughtOutcome;
 
+        [Header("Çalışma odası (S7-3b)")]
+        [Tooltip("Murat'ın DialogueNPC'si. Boşsa aynı objede aranır.")]
+        [SerializeField] private DialogueNPC dialogueNpc;
+        [Tooltip("Data/Dialogue/Encounters/ENC_MURAT_STUDY")]
+        [SerializeField] private DialogueEncounter studyEncounter;
+
         private float nextWarnTime;
+        private bool studyEncounterDone;    // oyun boyunca bir kez (completedFlag boş)
+        private bool studyWarningShown;     // eksik bileşen uyarısını bir kez göster
 
         public Transform[] SocializePoints => socializePoints;
         public Transform Player { get; private set; }
@@ -48,6 +56,8 @@ namespace TheLastGuest.NPC
             if (playerObject != null) Player = playerObject.transform;
             else Debug.LogWarning($"[{name}] 'Player' tag'li obje yok.", this);
 
+            if (dialogueNpc == null) dialogueNpc = GetComponent<DialogueNPC>();
+
             Socialize = new SocializeState(this);
             Watch = new MuratObserveState(this);
             Follow = new MuratFollowState(this);
@@ -69,7 +79,36 @@ namespace TheLastGuest.NPC
                 return true;
             }
 
-            return false;   // S7-3b: çalışma odası karşılaşması buraya eklenecek
+            if (MuratZone.PlayerInStudy && TryStartStudyEncounter())
+                return true;
+
+            return false;
+        }
+
+        // S7-3b: Çalışma odasında oyuncuyu gördü → "Burada ne arıyorsunuz?" (ENC_MURAT_STUDY).
+        // Şart (Bölüm 4+) sağlanmıyorsa false döner, Murat normal davranışına devam eder.
+        // Konuşma başlayınca bir sonraki karede IsTalkingToPlayer true olur → Talk.
+        private bool TryStartStudyEncounter()
+        {
+            if (studyEncounterDone || studyEncounter == null) return false;
+            if (!studyEncounter.startCondition.IsMet()) return false;
+
+            if (GameManager.Instance == null || DialogueManager.Instance == null || dialogueNpc == null)
+            {
+                if (!studyWarningShown)
+                {
+                    Debug.LogWarning($"[{name}] Çalışma odası karşılaşması başlatılamadı: GameManager, DialogueManager ya da DialogueNPC yok (sandbox'ta normal).", this);
+                    studyWarningShown = true;
+                }
+                return false;
+            }
+
+            if (DialogueManager.Instance.IsInConversation) return false;   // başka biriyle konuşuyor
+
+            studyEncounterDone = true;
+            Debug.Log($"[{name}] Oyuncuyu ÇALIŞMA ODASINDA buldu → {studyEncounter.encounterId}", this);
+            DialogueManager.Instance.StartEncounter(dialogueNpc, studyEncounter);
+            return true;
         }
 
         // Yakındaki NPC'lere "oyuncu burada" der. Çok sık tekrarlamasın diye bekleme süresi var.

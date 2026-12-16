@@ -51,7 +51,9 @@ namespace TheLastGuest.NPC
 
             playerInside = inside;
             ChangeCount(inside ? 1 : -1);
-            Debug.Log($"[{name}] Oyuncu {zoneType} alanına {(inside ? "girdi" : "çıktı")}", this);
+
+            if (inside) Debug.Log($"[{name}] Oyuncu {zoneType} alanına girdi", this);
+            else Debug.Log($"[{name}] Oyuncu {zoneType} alanından çıktı", this);
         }
 
         private void ChangeCount(int delta)
