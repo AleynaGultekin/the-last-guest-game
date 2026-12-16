@@ -1,0 +1,1 @@
+Fab'dan indirdigin GLB dosyasini bu klasore koy ve adini AntiqueTableSet.glb yap.

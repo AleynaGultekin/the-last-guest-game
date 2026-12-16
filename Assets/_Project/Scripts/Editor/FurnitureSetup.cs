@@ -26,10 +26,17 @@ namespace TheLastGuest.EditorTools
             public float height;     // hedef yükseklik (m)
             public Anchor anchor = Anchor.Floor;
             public bool collider = true;
+            public bool fab;          // Fab modeli: Art/Models/Fab/<model>/<model>.glb, kendi malzemeleriyle
+            public bool longAxisX;    // en uzun yatay kenarı X eksenine çevir
+            public float offsetX;     // uzun kenar boyunca kaydırma (kendi uzunluğu cinsinden, 0.5 = yarım boy)
         }
 
         private static Item F(string name, string model, float x, float y, float z, float rotY, float h, bool col = true) =>
             new Item { name = name, model = model, pos = new Vector3(x, y, z), rotY = rotY, height = h, collider = col };
+
+        // Fab GLB: h <= 0 ise modelin kendi (gerçek) boyu korunur.
+        private static Item Fab(string name, string model, float x, float y, float z, float rotY, float h, bool col = true, bool longX = false, float offX = 0f) =>
+            new Item { name = name, model = model, pos = new Vector3(x, y, z), rotY = rotY, height = h, collider = col, fab = true, longAxisX = longX, offsetX = offX };
 
         private static Item Hang(string name, string model, float x, float top, float z, float h) =>
             new Item { name = name, model = model, pos = new Vector3(x, top, z), height = h, anchor = Anchor.Ceiling, collider = false };
@@ -78,8 +85,9 @@ namespace TheLastGuest.EditorTools
             // --- Yemek odası (salonun kuzeyi)
             Hang("DN_Chandelier_1", "Chandelier_02", -15.5f, 3.95f, 16f, 0.9f),
             Hang("DN_Chandelier_2", "Chandelier_02", -12.5f, 3.95f, 16f, 0.9f),
-            F("DN_Table_1", "dining_table", -15.13f, 0f, 16f, 0f, 0.78f),
-            F("DN_Table_2", "dining_table", -12.87f, 0f, 16f, 0f, 0.78f),
+            // İki colonial masa uç uca, uzun kenar X boyunca (kendi gerçek boyunda)
+            Fab("DN_Table_1", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, -0.5f),
+            Fab("DN_Table_2", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, 0.5f),
             F("DN_Chair_S1", "dining_chair_02", -15.7f, 0f, 14.95f, 0f, 0.97f),
             F("DN_Chair_S2", "dining_chair_02", -14.6f, 0f, 14.95f, 0f, 0.97f),
             F("DN_Chair_S3", "dining_chair_02", -13.4f, 0f, 14.95f, 0f, 0.97f),
@@ -114,10 +122,29 @@ namespace TheLastGuest.EditorTools
             // --- Çalışma odası
             F("SD_Shelf", "wooden_bookshelf_worn", 8.56f, 0f, 15.5f, -90f, 2.06f),
             F("SD_Chair", "dining_chair_02", 5f, 0f, 18.3f, 180f, 0.97f),
+            Fab("SD_BankerLamp", "BankerLamp", 5.75f, 0.8f, 17.65f, 180f, 0f, false),
+            Fab("SD_AntiqueSet", "AntiqueTableSet", 2.3f, 0f, 17.6f, 90f, 0f),
+            Fab("SD_StudyAsset", "StudyAsset", 2.4f, 0f, 13f, 90f, 0f),
 
             // --- Mutfak
             F("KT_Chair_W", "dining_chair_02", 13.9f, 0f, 15f, 90f, 0.97f),
             F("KT_Chair_E", "dining_chair_02", 16.1f, 0f, 15f, -90f, 0.97f),
+
+            // --- Bahçe lambaları (giriş ve yürüme yolu)
+            Fab("EX_GardenLamp_Door_L", "GardenLamp", -2.6f, 0f, -1.3f, 0f, 2.4f),
+            Fab("EX_GardenLamp_Door_R", "GardenLamp", 2.6f, 0f, -1.3f, 0f, 2.4f),
+            Fab("EX_GardenLamp_01", "GardenLamp", -1.8f, 0f, -2.5f, 90f, 2.4f),
+            Fab("EX_GardenLamp_02", "GardenLamp", 1.8f, 0f, -2.5f, -90f, 2.4f),
+            Fab("EX_GardenLamp_03", "GardenLamp", -1.8f, 0f, -6f, 90f, 2.4f),
+            Fab("EX_GardenLamp_04", "GardenLamp", 1.8f, 0f, -6f, -90f, 2.4f),
+            Fab("EX_GardenLamp_05", "GardenLamp", -1.8f, 0f, -9.5f, 90f, 2.4f),
+            Fab("EX_GardenLamp_06", "GardenLamp", 1.8f, 0f, -9.5f, -90f, 2.4f),
+            Fab("EX_GardenLamp_07", "GardenLamp", -1.8f, 0f, -13f, 90f, 2.4f),
+            Fab("EX_GardenLamp_08", "GardenLamp", 1.8f, 0f, -13f, -90f, 2.4f),
+            Fab("EX_GardenLamp_09", "GardenLamp", -1.8f, 0f, -16.5f, 90f, 2.4f),
+            Fab("EX_GardenLamp_10", "GardenLamp", 1.8f, 0f, -16.5f, -90f, 2.4f),
+            Fab("EX_GardenLamp_11", "GardenLamp", -1.8f, 0f, -20f, 90f, 2.4f),
+            Fab("EX_GardenLamp_12", "GardenLamp", 1.8f, 0f, -20f, -90f, 2.4f),
 
             // --- Mahzen ve gizli oda
             F("BS_WineBarrel_1", "wine_barrel_01", 1f, -3f, 31f, 0f, 0.87f),
@@ -156,36 +183,46 @@ namespace TheLastGuest.EditorTools
             if (old != null) Object.DestroyImmediate(old);
             var root = new GameObject("Furniture");
 
-            int placed = 0;
+            int placed = 0, gardenLamps = 0;
             foreach (Item it in Items)
             {
-                string path = $"{ModelRoot}/{it.model}/{it.model}.fbx";
+                string path = it.fab ? $"{ModelRoot}/Fab/{it.model}/{it.model}.glb" : $"{ModelRoot}/{it.model}/{it.model}.fbx";
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (prefab == null) { Debug.LogWarning($"[Furniture] Model bulunamadı: {path}"); continue; }
 
-                if (!mats.ContainsKey(it.model)) mats[it.model] = null;
-                Dictionary<string, Material> modelMats = BuildMaterials(it.model);
-
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.transform);
+                if (go == null) go = Object.Instantiate(prefab, root.transform);
                 go.name = it.name;
                 go.transform.rotation = Quaternion.Euler(0f, it.rotY + extraRot, 0f) * prefab.transform.rotation;
 
                 var renderers = go.GetComponentsInChildren<Renderer>();
                 if (renderers.Length == 0) { Debug.LogWarning($"[Furniture] {it.model} içinde mesh yok."); continue; }
-                foreach (Renderer r in renderers)
+                if (!it.fab)
                 {
-                    Material[] src = r.sharedMaterials;
-                    var arr = new Material[src.Length];
-                    for (int i = 0; i < arr.Length; i++) arr[i] = PickMaterial(src[i], it.model, modelMats);
-                    r.sharedMaterials = arr;
+                    Dictionary<string, Material> modelMats = BuildMaterials(it.model);
+                    foreach (Renderer r in renderers)
+                    {
+                        Material[] src = r.sharedMaterials;
+                        var arr = new Material[src.Length];
+                        for (int i = 0; i < arr.Length; i++) arr[i] = PickMaterial(src[i], it.model, modelMats);
+                        r.sharedMaterials = arr;
+                    }
                 }
 
                 Bounds b = WorldBounds(renderers);
-                if (b.size.y > 0.0001f) go.transform.localScale *= it.height / b.size.y;
+                if (it.longAxisX && b.size.z > b.size.x)
+                {
+                    go.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * go.transform.rotation;
+                    b = WorldBounds(renderers);
+                }
+                if (it.height > 0f && b.size.y > 0.0001f) go.transform.localScale *= it.height / b.size.y;
                 b = WorldBounds(renderers);
+                Vector3 target = it.pos;
+                if (it.offsetX != 0f) target.x += it.offsetX * b.size.x;
 
-                float y = it.anchor == Anchor.Ceiling ? it.pos.y - b.max.y : it.pos.y - b.min.y;
-                go.transform.position += new Vector3(it.pos.x - b.center.x, y, it.pos.z - b.center.z);
+                float y = it.anchor == Anchor.Ceiling ? target.y - b.max.y : target.y - b.min.y;
+                go.transform.position += new Vector3(target.x - b.center.x, y, target.z - b.center.z);
+                if (it.model == "GardenLamp") gardenLamps++;
                 SetLayer(go, EnvironmentLayer);
 
                 if (it.collider)
@@ -205,6 +242,20 @@ namespace TheLastGuest.EditorTools
                 GameObject p = GameObject.Find(n);
                 if (p != null && p.TryGetComponent(out MeshRenderer mr)) mr.enabled = false;
             }
+
+            // Bahçe lambaları geldiyse eski alçak fenerlerin görüntüsünü kapat, ışıklarını lamba başı yüksekliğine al.
+            if (gardenLamps > 0)
+                for (int i = 1; i <= 12; i++)
+                {
+                    string n = $"EX_Bollard_{i:00}";
+                    foreach (string part in new[] { n, n + "_Glow" })
+                    {
+                        GameObject g = GameObject.Find(part);
+                        if (g != null && g.TryGetComponent(out MeshRenderer r)) r.enabled = false;
+                    }
+                    GameObject l = GameObject.Find(n + "_Light");
+                    if (l != null) l.transform.position = new Vector3(l.transform.position.x, 2.1f, l.transform.position.z);
+                }
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
