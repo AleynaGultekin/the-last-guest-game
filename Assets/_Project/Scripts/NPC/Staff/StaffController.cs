@@ -72,5 +72,16 @@ namespace TheLastGuest.NPC
             AlertSecurity = new AlertSecurityState(this);
             return Patrol;   // Personel devriyeyle başlar
         }
+
+        // S7-2: Başka bir NPC (ör. Murat) "oyuncu burada" derse: devriyedeysem gidip bakarım.
+        // Zaten bir şeyle meşgulsem (şüpheleniyor, uyarıyor...) işimi bırakmam.
+        public override void ReceiveAlert(Vector3 playerPosition, NPCController sender)
+        {
+            if (StateMachine.Current != Patrol) return;
+
+            Debug.Log($"[{name}] {sender.name} uyardı, bakmaya gidiyor", this);
+            Investigate.Target = playerPosition;
+            StateMachine.ChangeState(Investigate);
+        }
     }
 }
