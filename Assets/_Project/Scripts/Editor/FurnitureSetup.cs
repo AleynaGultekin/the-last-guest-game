@@ -124,7 +124,6 @@ namespace TheLastGuest.EditorTools
             F("SD_Chair", "dining_chair_02", 5f, 0f, 18.3f, 180f, 0.97f),
             Fab("SD_BankerLamp", "BankerLamp", 5.75f, 0.8f, 17.65f, 180f, 0f, false),
             Fab("SD_AntiqueSet", "AntiqueTableSet", 2.3f, 0f, 17.6f, 90f, 0f),
-            Fab("SD_StudyAsset", "StudyAsset", 2.4f, 0f, 13f, 90f, 0f),
 
             // --- Mutfak
             F("KT_Chair_W", "dining_chair_02", 13.9f, 0f, 15f, 90f, 0.97f),

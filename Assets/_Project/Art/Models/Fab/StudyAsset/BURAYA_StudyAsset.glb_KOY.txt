@@ -1,1 +1,0 @@
-Fab'dan indirdigin GLB dosyasini bu klasore koy ve adini StudyAsset.glb yap.
