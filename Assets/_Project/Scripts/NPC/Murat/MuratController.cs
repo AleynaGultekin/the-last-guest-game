@@ -7,8 +7,9 @@ namespace TheLastGuest.NPC
     // S7: Murat (GDD 6.4). Salonda konuk grupları arasında dolaşır (Socialize).
     // muratWatching bayrağı varsa oyuncuyu uzaktan izler (Observe).
     // Oyuncu yasak alana girerse mesafeli takip eder ve personeli uyarır (Follow).
+    // Oyuncuyu gizli geçitte görürse 3 sn içinde kaçmazsa yakalar (Confront).
     // Oyuncu onunla konuşurken durur ve oyuncuya döner (Talk).
-    // S7-3'te Confront ve çalışma odası eklenecek.
+    // S7-3b'de çalışma odası karşılaşması eklenecek.
     public class MuratController : NPCController
     {
         private const float WarnCooldown = 10f;   // personeli en fazla 10 sn'de bir uyar
@@ -18,6 +19,9 @@ namespace TheLastGuest.NPC
 
         [Tooltip("Salonda gezeceği noktalar (konuk gruplarının yanı). Boşsa yerinde durur.")]
         [SerializeField] private Transform[] socializePoints;
+
+        [Tooltip("Gizli geçitte yakalanınca gösterilecek kaybetme sonu (Data/Outcomes/FO_MuratCaught)")]
+        [SerializeField] private FailOutcome muratCaughtOutcome;
 
         private float nextWarnTime;
 
@@ -35,6 +39,7 @@ namespace TheLastGuest.NPC
         public SocializeState Socialize { get; private set; }
         public MuratObserveState Watch { get; private set; }
         public MuratFollowState Follow { get; private set; }
+        public MuratConfrontState Confront { get; private set; }
         public MuratTalkState Talk { get; private set; }
 
         protected override NPCState CreateStates()
@@ -46,8 +51,25 @@ namespace TheLastGuest.NPC
             Socialize = new SocializeState(this);
             Watch = new MuratObserveState(this);
             Follow = new MuratFollowState(this);
+            Confront = new MuratConfrontState(this);
             Talk = new MuratTalkState(this);
             return Socialize;   // Murat salonda dolaşarak başlar
+        }
+
+        // S7-3: Tehlikeli alanlar her durumdan önce kontrol edilir.
+        // Gizli geçit için bayrak gerekmez: orada görülmek zaten yeterince şüpheli.
+        // Bir tepki verdiyse true döner; çağıran durum o karede başka bir şey yapmaz.
+        public bool CheckDangerZones()
+        {
+            if (!CanSeePlayer) return false;
+
+            if (MuratZone.PlayerInSecretPassage)
+            {
+                StateMachine.ChangeState(Confront);
+                return true;
+            }
+
+            return false;   // S7-3b: çalışma odası karşılaşması buraya eklenecek
         }
 
         // Yakındaki NPC'lere "oyuncu burada" der. Çok sık tekrarlamasın diye bekleme süresi var.
@@ -58,6 +80,22 @@ namespace TheLastGuest.NPC
 
             Debug.Log($"[{name}] Oyuncu yasak alanda, personeli uyarıyor", this);
             NPCAlertBroadcaster.Broadcast(this, playerPosition);
+        }
+
+        // Confront 3 sn dolunca çağırır: Game Over (FO_MuratCaught)
+        public void CatchPlayer()
+        {
+            Debug.Log($"[{name}] OYUNCUYU YAKALADI (gizli geçit)", this);
+
+            if (muratCaughtOutcome == null)
+                Debug.LogWarning($"[{name}] Murat Caught Outcome boş! Varsayılan son gösterilecek.", this);
+
+            if (CaptureSystem.Instance == null)
+            {
+                Debug.LogWarning($"[{name}] Sahnede CaptureSystem yok, yakalama yapılamadı.", this);
+                return;
+            }
+            CaptureSystem.Instance.CatchPlayer(muratCaughtOutcome);
         }
 
         // Test için: Inspector'da bileşenin ⋮ menüsünden çalıştır (Play açıkken)

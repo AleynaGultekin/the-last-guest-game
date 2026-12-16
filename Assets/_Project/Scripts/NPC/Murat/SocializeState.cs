@@ -3,7 +3,8 @@ using UnityEngine;
 namespace TheLastGuest.NPC
 {
     // Murat: salondaki noktalar arasında rastgele yürür, her noktada biraz bekler.
-    // Konuşma başlarsa → Talk. Bayrak varsa ve oyuncuyu görürse → Observe.
+    // Konuşma başlarsa → Talk. Tehlikeli alan (gizli geçit) → Confront.
+    // Bayrak varsa ve oyuncuyu görürse → Observe.
     public class SocializeState : NPCState
     {
         private readonly MuratController murat;
@@ -31,6 +32,8 @@ namespace TheLastGuest.NPC
                 npc.StateMachine.ChangeState(murat.Talk);
                 return;
             }
+
+            if (murat.CheckDangerZones()) return;   // S7-3
 
             if (murat.IsWatching && npc.CanSeePlayer)
             {

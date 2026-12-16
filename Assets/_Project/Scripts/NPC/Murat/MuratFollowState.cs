@@ -4,8 +4,8 @@ namespace TheLastGuest.NPC
 {
     // S7-2: Murat oyuncuyu yasak alanda gördü. Girerken personeli uyarır,
     // sonra yürüyerek mesafeli takip eder (FollowDistance'ta durup bakar).
-    // Konuşma başlarsa → Talk. Oyuncu yasak alandan çıkarsa → Observe.
-    // Oyuncuyu loseSightTime boyunca göremezse → Socialize.
+    // Konuşma başlarsa → Talk. Tehlikeli alan (gizli geçit) → Confront.
+    // Oyuncu yasak alandan çıkarsa → Observe. Oyuncuyu loseSightTime boyunca göremezse → Socialize.
     public class MuratFollowState : NPCState
     {
         private const float FollowDistance = 4f;     // oyuncuya bundan fazla yaklaşma
@@ -37,6 +37,8 @@ namespace TheLastGuest.NPC
                 npc.StateMachine.ChangeState(murat.Talk);
                 return;
             }
+
+            if (murat.CheckDangerZones()) return;   // S7-3
 
             if (!RestrictedArea.PlayerInside)
             {
