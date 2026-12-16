@@ -36,23 +36,28 @@ namespace TheLastGuest.EditorTools
 
         private static readonly Item[] Items =
         {
-            // --- Hol
-            Hang("HL_Chandelier_Model", "Chandelier_01", 0f, 5.95f, 6f, 1.4f),
-            F("HL_CenterTable", "round_wooden_table_01", 0f, 0f, 4.6f, 0f, 0.85f),
-            F("HL_CenterVase", "antique_ceramic_vase_01", 0f, 0.85f, 4.6f, 0f, 0.6f, false),
-            F("HL_Console_L", "ClassicConsole_01", -4f, 0f, 0.45f, 0f, 0.95f),
-            F("HL_Console_R", "ClassicConsole_01", 4f, 0f, 0.45f, 0f, 0.95f),
-            F("HL_Bust", "marble_bust_01", -4f, 0.95f, 0.45f, 0f, 0.55f, false),
-            F("HL_ConsoleVase", "antique_ceramic_vase_01", 4f, 0.95f, 0.45f, 0f, 0.45f, false),
-            F("HL_Mirror_L", "ornate_mirror_01", -6.82f, 1.1f, 2.2f, 90f, 1.3f, false),
-            F("HL_Mirror_R", "ornate_mirror_01", 6.82f, 1.1f, 2.2f, -90f, 1.3f, false),
-
-            // Hol tabloları
-            F("HL_Painting_W", "fancy_picture_frame_02", -6.83f, 3.6f, 9.6f, 90f, 1.6f, false),
-            F("HL_Painting_E", "fancy_picture_frame_02", 6.83f, 3.6f, 9.6f, -90f, 1.6f, false),
-            F("HL_Painting_Front", "hanging_picture_frame_01", 0f, 3.0f, 0.17f, 0f, 1.4f, false),
-            F("HL_Painting_W2", "hanging_picture_frame_03", -6.83f, 3.4f, 6.5f, 90f, 1.0f, false),
-            F("HL_Painting_E2", "hanging_picture_frame_03", 6.83f, 3.4f, 6.5f, -90f, 1.0f, false),
+            // --- Hol (8 m tavan, ortadan çıkan merdiven, yan galeriler)
+            Hang("HL_Chandelier_Model", "Chandelier_01", 0f, 7.75f, 5.5f, 2.2f),
+            Hang("HL_Chandelier_Gallery_L", "Chandelier_02", -4.6f, 7.75f, 4.5f, 1.0f),
+            Hang("HL_Chandelier_Gallery_R", "Chandelier_02", 4.6f, 7.75f, 4.5f, 1.0f),
+            F("HL_CenterTable", "round_wooden_table_01", 0f, 0f, 2.3f, 0f, 0.85f),
+            F("HL_CenterVase", "antique_ceramic_vase_01", 0f, 0.85f, 2.3f, 0f, 0.6f, false),
+            F("HL_Console_L", "ClassicConsole_01", -3.5f, 0f, 0.45f, 0f, 0.9f),
+            F("HL_Console_R", "ClassicConsole_01", 3.5f, 0f, 0.45f, 0f, 0.9f),
+            F("HL_Bust", "marble_bust_01", -3.5f, 0.9f, 0.45f, 0f, 0.5f, false),
+            F("HL_ConsoleVase", "antique_ceramic_vase_01", 3.5f, 0.9f, 0.45f, 0f, 0.45f, false),
+            F("HL_Mirror_L", "ornate_mirror_01", -6.8f, 1.1f, 2.2f, 90f, 1.3f, false),
+            F("HL_Mirror_R", "ornate_mirror_01", 6.8f, 1.1f, 2.2f, -90f, 1.3f, false),
+            F("HL_Painting_W", "fancy_picture_frame_02", -6.8f, 2.9f, 7.4f, 90f, 1.7f, false),
+            F("HL_Painting_E", "fancy_picture_frame_02", 6.8f, 2.9f, 7.4f, -90f, 1.7f, false),
+            F("HL_Painting_W2", "hanging_picture_frame_03", -6.8f, 3.3f, 2.2f, 90f, 1.0f, false),
+            F("HL_Painting_E2", "hanging_picture_frame_03", 6.8f, 3.3f, 2.2f, -90f, 1.0f, false),
+            F("HL_Painting_Front", "hanging_picture_frame_01", 0f, 3.1f, 0.2f, 0f, 1.6f, false),
+            F("HL_Painting_Back_R", "fancy_picture_frame_02", 3.2f, 3.9f, 11.8f, 180f, 1.8f, false),
+            F("HL_Painting_GalleryW", "fancy_picture_frame_01", -6.8f, 6.0f, 5.0f, 90f, 1.1f, false),
+            F("HL_Painting_GalleryE", "fancy_picture_frame_01", 6.8f, 6.0f, 5.0f, -90f, 1.1f, false),
+            F("HL_GalleryBust_L", "marble_bust_01", -6.4f, 5.5f, 8.6f, 90f, 0.55f, false),
+            F("HL_GalleryBust_R", "marble_bust_01", 6.4f, 5.5f, 8.6f, -90f, 0.55f, false),
 
             // --- Salon
             Hang("LR_Chandelier_Model", "Chandelier_02", -14f, 3.95f, 6f, 1.0f),
