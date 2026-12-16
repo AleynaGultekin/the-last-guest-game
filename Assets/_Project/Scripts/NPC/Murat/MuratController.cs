@@ -6,15 +6,20 @@ namespace TheLastGuest.NPC
 {
     // S7: Murat (GDD 6.4). Salonda konuk grupları arasında dolaşır (Socialize).
     // muratWatching bayrağı varsa oyuncuyu uzaktan izler (Observe).
+    // Oyuncu yasak alana girerse mesafeli takip eder ve personeli uyarır (Follow).
     // Oyuncu onunla konuşurken durur ve oyuncuya döner (Talk).
-    // S7-2'de Follow, S7-3'te Confront ve çalışma odası eklenecek.
+    // S7-3'te Confront ve çalışma odası eklenecek.
     public class MuratController : NPCController
     {
+        private const float WarnCooldown = 10f;   // personeli en fazla 10 sn'de bir uyar
+
         [Tooltip("NPC_murat profilindeki npcId. DialogueManager konuşmayı bu kimlikle bildirir.")]
         [SerializeField] private string npcId = "murat";
 
         [Tooltip("Salonda gezeceği noktalar (konuk gruplarının yanı). Boşsa yerinde durur.")]
         [SerializeField] private Transform[] socializePoints;
+
+        private float nextWarnTime;
 
         public Transform[] SocializePoints => socializePoints;
         public Transform Player { get; private set; }
@@ -29,6 +34,7 @@ namespace TheLastGuest.NPC
 
         public SocializeState Socialize { get; private set; }
         public MuratObserveState Watch { get; private set; }
+        public MuratFollowState Follow { get; private set; }
         public MuratTalkState Talk { get; private set; }
 
         protected override NPCState CreateStates()
@@ -39,8 +45,19 @@ namespace TheLastGuest.NPC
 
             Socialize = new SocializeState(this);
             Watch = new MuratObserveState(this);
+            Follow = new MuratFollowState(this);
             Talk = new MuratTalkState(this);
             return Socialize;   // Murat salonda dolaşarak başlar
+        }
+
+        // Yakındaki NPC'lere "oyuncu burada" der. Çok sık tekrarlamasın diye bekleme süresi var.
+        public void WarnStaff(Vector3 playerPosition)
+        {
+            if (Time.time < nextWarnTime) return;
+            nextWarnTime = Time.time + WarnCooldown;
+
+            Debug.Log($"[{name}] Oyuncu yasak alanda, personeli uyarıyor", this);
+            NPCAlertBroadcaster.Broadcast(this, playerPosition);
         }
 
         // Test için: Inspector'da bileşenin ⋮ menüsünden çalıştır (Play açıkken)

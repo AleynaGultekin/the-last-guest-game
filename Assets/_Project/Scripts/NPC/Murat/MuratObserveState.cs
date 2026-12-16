@@ -3,7 +3,8 @@ using UnityEngine;
 namespace TheLastGuest.NPC
 {
     // Murat: durur ve oyuncuyu uzaktan izler (yüzünü ona döner).
-    // Konuşma başlarsa → Talk. Oyuncuyu loseSightTime boyunca göremezse → Socialize.
+    // Konuşma başlarsa → Talk. Oyuncu yasak alandaysa → Follow.
+    // Oyuncuyu loseSightTime boyunca göremezse → Socialize.
     public class MuratObserveState : NPCState
     {
         private readonly MuratController murat;
@@ -34,6 +35,14 @@ namespace TheLastGuest.NPC
             if (npc.CanSeePlayer)
             {
                 lostTimer = 0f;
+
+                // S7-2: Oyuncu yasak alana girdiyse artık sadece bakmak yetmez
+                if (RestrictedArea.PlayerInside)
+                {
+                    npc.StateMachine.ChangeState(murat.Follow);
+                    return;
+                }
+
                 npc.FaceTowards(npc.Vision.LastSeenPosition);
                 return;
             }
