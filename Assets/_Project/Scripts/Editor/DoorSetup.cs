@@ -267,6 +267,7 @@ namespace TheLastGuest.EditorTools
                 for (int i = 1; i < leaves.Count; i++) leaves[i].SetParent(r.transform, true);
             }
 
+            ClearWallDecor(container, leaves);
             Debug.Log($"[Doors] {s.door}: {s.model}, kanat {w:F2} x {h:F2} m");
             return true;
         }
@@ -569,6 +570,34 @@ namespace TheLastGuest.EditorTools
             }
             SetLayer(dress.gameObject, EnvironmentLayer);
             return count;
+        }
+
+        // Kapı kasasının üstüne binen hol süslerini düzeltir: pilastrlar gizlenir, lambri kasanın kenarında biter
+        private static void ClearWallDecor(Transform container, List<Transform> leaves)
+        {
+            var parts = new List<Transform> { container };
+            parts.AddRange(leaves);
+            Bounds door = BoundsOf(parts);
+            door.Expand(new Vector3(0.1f, 0f, 0.1f));
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                string n = r.gameObject.name;
+                bool pilaster = n.StartsWith("HL_Pilaster_"), dado = n.StartsWith("HL_Dado_");
+                if (!pilaster && !dado) continue;
+                Bounds b = r.bounds;
+                if (!b.Intersects(door)) continue;
+                if (pilaster) { r.gameObject.SetActive(false); continue; }
+                // Lambri duvar boyunca uzanır: kapının hangi tarafında kalıyorsa o tarafa kırp
+                bool alongZ = b.size.z > b.size.x;
+                float a = alongZ ? b.min.z : b.min.x, c = alongZ ? b.max.z : b.max.x;
+                float f0 = alongZ ? door.min.z : door.min.x, f1 = alongZ ? door.max.z : door.max.x;
+                float na = a, nc = c;
+                if (a < f0 && f0 - a >= c - f1) nc = f0; else na = f1;
+                if (nc - na < 0.05f) { r.gameObject.SetActive(false); continue; }
+                Vector3 min = b.min, max = b.max;
+                if (alongZ) { min.z = na; max.z = nc; } else { min.x = na; max.x = nc; }
+                SetBox(n, min, max);
+            }
         }
 
         private static void SetWorldScale(Transform t, Vector3 world)
