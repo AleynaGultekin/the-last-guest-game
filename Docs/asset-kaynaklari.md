@@ -20,7 +20,7 @@ bahçe kapısının poligon sayısı 377 binden 43 bine indirildi. Aslanlı kap�
 |---|---|---|---|---|
 | `Windows/GreatHallWindow` | great-hall-window-free.zip | Sketchfab – link eklenecek | kontrol edilecek | dokular 1K, iki yüzlü cam |
 | `Kitchen/KitchenSet` | kitchen.glb | Sketchfab – link eklenecek | kontrol edilecek | sadece adalar ve arabalar alındı, mutfağa göre yeniden dizildi |
-| (henüz kullanılmadı) | red-carpet-stairs.zip | Sketchfab – link eklenecek | kontrol edilecek | |
+| `Textures/stair_carpet`, `stair_whitewood`, `stair_darkwood` | red-carpet-stairs.zip | Sketchfab – link eklenecek | kontrol edilecek | doku atlasından kesildi, halıya altın şerit eklendi |
 
 ## Diğer
 

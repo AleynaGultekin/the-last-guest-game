@@ -157,10 +157,11 @@ namespace TheLastGuest.EditorTools
             bool gate = PlaceGate(root.transform);
             int windows = PlaceWindows(root.transform);
             bool kitchen = PlaceKitchen(root.transform);
+            int stairs = DressStairs(root.transform);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log($"[Doors] {done}/{specs.Length} kapı yerleştirildi, bahçe kapısı: {(gate ? "tamam" : "YOK")}, pencere: {windows}/3, mutfak: {(kitchen ? "tamam" : "YOK")}. " +
+            Debug.Log($"[Doors] {done}/{specs.Length} kapı yerleştirildi, bahçe kapısı: {(gate ? "tamam" : "YOK")}, pencere: {windows}/3, mutfak: {(kitchen ? "tamam" : "YOK")}, merdiven halısı: {stairs} basamak. " +
                       "Şimdi MaterialAutoTiling'de 'Yeniden uygula' ve NavMesh Bake yap.");
         }
 
@@ -172,7 +173,7 @@ namespace TheLastGuest.EditorTools
                 Debug.LogWarning($"[Doors] Sahnede {s.door} (Door bileşeniyle) bulunamadı.");
                 return false;
             }
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelRoot}/{s.model}/{s.model}.fbx");
+            var prefab = LoadModel($"{ModelRoot}/{s.model}/{s.model}.fbx");
             if (prefab == null)
             {
                 Debug.LogWarning($"[Doors] Model bulunamadı: {ModelRoot}/{s.model}/{s.model}.fbx");
@@ -214,6 +215,10 @@ namespace TheLastGuest.EditorTools
             else
                 foreach (Transform f in frames)
                 {
+                    // Ön yüz, kanattan daha çok taşan taraftır (taş kemer, kasa pervazı). Unity'de tersse çevir.
+                    Bounds fb0 = BoundsOf(new[] { f });
+                    if (-fb0.min.z > fb0.max.z + 0.01f) f.RotateAround(Vector3.zero, Vector3.up, 180f);
+
                     // Kasa duvarın içinde kalmasın: arka yüzü duvar yüzeyine otursun, aynısı duvarın öbür yüzüne
                     Bounds fb = BoundsOf(new[] { f });
                     f.position += new Vector3(0, 0, WallHalf - fb.min.z + 0.003f);
@@ -268,7 +273,7 @@ namespace TheLastGuest.EditorTools
 
         private static bool PlaceGate(Transform root)
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelRoot}/Mansion_Gate/Mansion_Gate.fbx");
+            var prefab = LoadModel($"{ModelRoot}/Mansion_Gate/Mansion_Gate.fbx");
             if (prefab == null) { Debug.LogWarning("[Doors] Mansion_Gate modeli bulunamadı."); return false; }
 
             var container = new GameObject("Visual_GardenGate").transform;
@@ -311,7 +316,7 @@ namespace TheLastGuest.EditorTools
 
         private static int PlaceWindows(Transform root)
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelDir("GreatHallWindow")}/GreatHallWindow.fbx");
+            var prefab = LoadModel($"{ModelDir("GreatHallWindow")}/GreatHallWindow.fbx");
             if (prefab == null) { Debug.LogWarning("[Doors] GreatHallWindow modeli bulunamadı."); return 0; }
             float fz = Z(0), bz = Z(12);
             int n = 0;
@@ -400,7 +405,7 @@ namespace TheLastGuest.EditorTools
         // Model mutfağın ortası (0,0) zeminde olacak şekilde hazırlandı; KC_East doğuda 4,9 m, KC_North kuzeyde 3,9 m.
         private static bool PlaceKitchen(Transform root)
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelDir("KitchenSet")}/KitchenSet.fbx");
+            var prefab = LoadModel($"{ModelDir("KitchenSet")}/KitchenSet.fbx");
             if (prefab == null) { Debug.LogWarning("[Doors] KitchenSet modeli bulunamadı."); return false; }
 
             var container = new GameObject("Visual_Kitchen").transform;
@@ -462,6 +467,142 @@ namespace TheLastGuest.EditorTools
             return null;
         }
 
+        // ---------------------------------------------------------------- Hol merdiveni: kırmızı halı ve korkuluk (Red Carpet Stairs dokuları)
+        private const string StairTexRoot = "Assets/_Project/Art/Textures";
+
+        private static int DressStairs(Transform root)
+        {
+            Material carpet = TexMaterial("stair_carpet", 0.15f);
+            Material white = TexMaterial("stair_whitewood", 0.3f);
+            Material dark = TexMaterial("stair_darkwood", 0.45f);
+            if (carpet == null || white == null || dark == null) { Debug.LogWarning("[Doors] Merdiven dokuları bulunamadı."); return 0; }
+
+            var dress = new GameObject("Visual_StairDressing").transform;
+            dress.SetParent(root, false);
+            int count = 0;
+
+            // Basamak halıları: her basamağın üstüne ve önüne (C: orta kol, L/R: kıvrımlı kollar)
+            foreach (string side in new[] { "C", "L", "R" })
+            {
+                var steps = new List<Transform>();
+                for (int i = 1; i <= 40; i++)
+                {
+                    GameObject st = GameObject.Find($"HL_Step_{side}_{i:00}");
+                    if (st == null) break;
+                    steps.Add(st.transform);
+                }
+                for (int i = 0; i < steps.Count; i++)
+                {
+                    Transform st = steps[i];
+                    Vector3 sc = st.lossyScale;
+                    float top = st.position.y + sc.y / 2f;
+                    float width = sc.x * 0.72f, depth = sc.z;
+                    GameObject tread = GameObject.Find($"HL_Carpet_{side}_{i + 1:00}");
+                    if (tread == null) { tread = GameObject.CreatePrimitive(PrimitiveType.Cube); tread.name = $"HL_Carpet_{side}_{i + 1:00}"; tread.transform.SetParent(dress, true); }
+                    tread.transform.SetPositionAndRotation(new Vector3(st.position.x, top + 0.01f, st.position.z), st.rotation);
+                    SetWorldScale(tread.transform, new Vector3(width, 0.02f, depth + 0.004f));
+                    Restyle(tread, carpet);
+
+                    // Önü: bir alttaki basamağa bakan yüz; yükseklik iki basamak arası
+                    Transform lower = i > 0 ? steps[i - 1] : null, upper = i + 1 < steps.Count ? steps[i + 1] : null;
+                    Vector3 front = lower != null ? lower.position - st.position : (upper != null ? st.position - upper.position : -st.forward);
+                    front.y = 0f;
+                    float rise = lower != null ? top - (lower.position.y + lower.lossyScale.y / 2f)
+                               : upper != null ? (upper.position.y + upper.lossyScale.y / 2f) - top : 0.15f;
+                    float sign = Mathf.Sign(Vector3.Dot(front, st.forward));
+                    var riser = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    riser.name = $"HL_CarpetRiser_{side}_{i + 1:00}";
+                    Object.DestroyImmediate(riser.GetComponent<Collider>());
+                    riser.transform.SetParent(dress, false);
+                    riser.transform.SetPositionAndRotation(
+                        new Vector3(st.position.x, top - rise / 2f + 0.01f, st.position.z) + st.forward * sign * (depth / 2f + 0.011f), st.rotation);
+                    SetWorldScale(riser.transform, new Vector3(width, Mathf.Max(0.02f, rise), 0.02f));
+                    Restyle(riser, carpet);
+                    count++;
+                }
+            }
+
+            // Diğer halılar: giriş halısı, sahanlık, galeriler
+            foreach (string n in new[] { "HL_EntryCarpet", "HL_Landing_Carpet", "HL_SideGallery_L_Carpet", "HL_SideGallery_R_Carpet" })
+            {
+                GameObject g = GameObject.Find(n);
+                if (g != null) Restyle(g, carpet);
+            }
+
+            // Direkler beyaz ahşap; küpeşteler koyu ahşap
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                string n = r.gameObject.name;
+                if (n.StartsWith("HL_Baluster_") || n.StartsWith("HL_Newel_")) Restyle(r.gameObject, white);
+                else if (n.StartsWith("HL_Handrail_")) Restyle(r.gameObject, dark);
+            }
+
+            // Basamak başına küpeşteleri direk tepelerinden yeniden çek (büyütmede eğim ve aralıklar bozulur)
+            foreach (string side in new[] { "CL", "CR", "L", "R" })
+            {
+                var tops = new List<Vector3>();
+                GameObject newel = GameObject.Find($"HL_Newel_{side}");
+                if (newel != null) tops.Add(newel.transform.position + Vector3.up * newel.transform.lossyScale.y / 2f);
+                for (int i = 1; i <= 40; i++)
+                {
+                    GameObject b = GameObject.Find($"HL_Baluster_{side}_{i:00}");
+                    if (b == null) break;
+                    tops.Add(b.transform.position + Vector3.up * (b.transform.lossyScale.y / 2f + 0.03f));
+                }
+                if (tops.Count < 2) continue;
+                for (int i = 1; i <= 40; i++)
+                {
+                    GameObject old = GameObject.Find($"HL_Handrail_{side}_{i:00}");
+                    if (old == null) break;
+                    old.SetActive(false);
+                }
+                for (int i = 0; i + 1 < tops.Count; i++)
+                {
+                    Vector3 a = tops[i], b = tops[i + 1], d = b - a;
+                    var rail = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    rail.name = $"HL_Rail_{side}_{i + 1:00}";
+                    rail.transform.SetParent(dress, false);
+                    rail.transform.SetPositionAndRotation((a + b) / 2f, Quaternion.LookRotation(d.normalized, Vector3.up));
+                    SetWorldScale(rail.transform, new Vector3(0.09f, 0.07f, d.magnitude + 0.06f));
+                    Restyle(rail, dark);
+                }
+            }
+            SetLayer(dress.gameObject, EnvironmentLayer);
+            return count;
+        }
+
+        private static void SetWorldScale(Transform t, Vector3 world)
+        {
+            Vector3 ps = t.parent != null ? t.parent.lossyScale : Vector3.one;
+            t.localScale = new Vector3(world.x / ps.x, world.y / ps.y, world.z / ps.z);
+        }
+
+        private static void Restyle(GameObject g, Material m)
+        {
+            if (!g.TryGetComponent(out MeshRenderer r)) return;
+            r.sharedMaterial = m;
+            r.SetPropertyBlock(null);   // MaterialAutoTiling'in eski tekrar ayarı kalmasın
+        }
+
+        private static Material TexMaterial(string key, float smooth)
+        {
+            if (matCache.TryGetValue(key, out Material cached)) return cached;
+            string diff = FindTex($"{StairTexRoot}/{key}", key + "_diff_");
+            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (diff == null || lit == null) return null;
+            Directory.CreateDirectory(MaterialRoot);
+            string matPath = $"{MaterialRoot}/M_{key}.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null) { mat = new Material(lit); AssetDatabase.CreateAsset(mat, matPath); }
+            mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(diff));
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Metallic", 0f);
+            mat.SetFloat("_Smoothness", smooth);
+            EditorUtility.SetDirty(mat);
+            matCache[key] = mat;
+            return mat;
+        }
+
         // Modeli bir "Wrap" altında kurar: ince ekseni Z'ye çevirir, kanat yüksekliği targetH olacak şekilde ölçekler,
         // kanadı ortalar (x, z = 0, taban y = 0). leafW > 0 ise genişlik ayrıca bu değere getirilir.
         // Ölçek FBX'in birimine bakılmadan ölçülen boydan hesaplanır (cm/m farkı sorun olmaz).
@@ -487,6 +628,22 @@ namespace TheLastGuest.EditorTools
             lb = BoundsOf(leaves.Length > 0 ? leaves : wrap.GetComponentsInChildren<Renderer>());
             wrap.position -= new Vector3(lb.center.x, lb.min.y, lb.center.z);
             return wrap;
+        }
+
+        // Unity FBX malzemelerini varsayılan olarak doku dosyasının adıyla adlandırır; bizim araç malzeme adına bakar.
+        // Bu yüzden modeli "malzeme adına göre" içe aktarılacak şekilde ayarlar (bir kez, sonra yeniden içe aktarır).
+        private static GameObject LoadModel(string path)
+        {
+            if (AssetImporter.GetAtPath(path) is ModelImporter mi &&
+                (mi.materialName != ModelImporterMaterialName.BasedOnMaterialName ||
+                 mi.materialImportMode == ModelImporterMaterialImportMode.None))
+            {
+                mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+                mi.materialName = ModelImporterMaterialName.BasedOnMaterialName;
+                mi.materialSearch = ModelImporterMaterialSearch.Local;
+                mi.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<GameObject>(path);
         }
 
         private static Renderer[] LeavesIn(Transform t)
@@ -604,7 +761,20 @@ namespace TheLastGuest.EditorTools
             string texDir = $"{ModelDir(model)}/textures";
             string diff = FindTex(texDir, diffKey + "_diff_");
             string nor = FindTex(texDir, key + "_nor_gl_");
-            if (diff == null) { Debug.LogWarning($"[Doors] Doku yok: {texDir}/{diffKey}_diff_*"); return null; }
+            if (diff == null)
+            {
+                // Ad tutmadı (örn. .001 eki ya da doku adıyla adlandırma): klasördeki anahtarlardan en uygununu seç
+                string guess = GuessKey(texDir, key);
+                if (guess != null)
+                {
+                    key = guess;
+                    diffKey = (s != null && !string.IsNullOrEmpty(s.texFrom) && key.StartsWith(s.texFrom)) ? s.texTo + key.Substring(s.texFrom.Length) : key;
+                    if (matCache.TryGetValue(diffKey, out Material c2)) return c2;
+                    diff = FindTex(texDir, diffKey + "_diff_");
+                    nor = FindTex(texDir, key + "_nor_gl_");
+                }
+            }
+            if (diff == null) { Debug.LogWarning($"[Doors] Doku yok: {texDir}/{diffKey}_diff_* (malzeme: {original.name})"); return null; }
 
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
             if (lit == null) return null;
@@ -632,6 +802,33 @@ namespace TheLastGuest.EditorTools
             AssetDatabase.SaveAssets();
             matCache[diffKey] = mat;
             return mat;
+        }
+
+        // Malzeme adı ile klasördeki doku anahtarlarını karşılaştırır. Tek doku varsa onu, yoksa adı içeren anahtarı döner.
+        private static string GuessKey(string dir, string matName)
+        {
+            if (!AssetDatabase.IsValidFolder(dir)) return null;
+            var keys = new List<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
+            {
+                string f = Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(guid));
+                int i = f.IndexOf("_diff_", StringComparison.OrdinalIgnoreCase);
+                if (i > 0 && !keys.Contains(f.Substring(0, i))) keys.Add(f.Substring(0, i));
+            }
+            string m = matName.ToLowerInvariant();
+            int dot = m.IndexOf('.');
+            if (dot > 0) m = m.Substring(0, dot);
+            string best = null;
+            foreach (string k in keys)
+            {
+                string kl = k.ToLowerInvariant();
+                if (kl == m) return k;
+                if ((m.Contains(kl) || kl.Contains(m)) && (best == null || k.Length > best.Length)) best = k;
+            }
+            if (best != null) return best;
+            // beyaz/ceviz varyantı olmayan tek anahtar
+            var plain = keys.FindAll(k => !k.StartsWith("lionwhite_"));
+            return plain.Count == 1 ? plain[0] : null;
         }
 
         private static string FindTex(string dir, string prefix)
