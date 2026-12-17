@@ -57,11 +57,11 @@ namespace TheLastGuest.EditorTools
             F("HL_ConsoleVase", "antique_ceramic_vase_01", 3.5f, 0.9f, 0.45f, 0f, 0.45f, false),
             F("HL_Mirror_L", "ornate_mirror_01", -6.8f, 1.1f, 2.2f, 90f, 1.3f, false),
             F("HL_Mirror_R", "ornate_mirror_01", 6.8f, 1.1f, 2.2f, -90f, 1.3f, false),
-            F("HL_Painting_W", "fancy_picture_frame_02", -6.8f, 2.9f, 7.4f, 90f, 1.7f, false),
+            F("HL_Painting_W", "fancy_picture_frame_02", -6.8f, 2.9f, 8.4f, 90f, 1.7f, false),   // salon kapısının kasasından uzak
             F("HL_Painting_E", "fancy_picture_frame_02", 6.8f, 2.9f, 7.4f, -90f, 1.7f, false),
             F("HL_Painting_W2", "hanging_picture_frame_03", -6.8f, 3.3f, 2.2f, 90f, 1.0f, false),
             F("HL_Painting_E2", "hanging_picture_frame_03", 6.8f, 3.3f, 2.2f, -90f, 1.0f, false),
-            F("HL_Painting_Front", "hanging_picture_frame_01", 0f, 3.1f, 0.2f, 0f, 1.6f, false),
+            F("HL_Painting_Front", "hanging_picture_frame_01", 0f, 4.9f, 0.2f, 0f, 1.6f, false),   // kemerli giriş kapısının üstünde
             F("HL_Painting_Back_R", "fancy_picture_frame_02", 3.2f, 3.9f, 11.8f, 180f, 1.8f, false),
             F("HL_Painting_GalleryW", "fancy_picture_frame_01", -6.8f, 6.0f, 5.0f, 90f, 1.1f, false),
             F("HL_Painting_GalleryE", "fancy_picture_frame_01", 6.8f, 6.0f, 5.0f, -90f, 1.1f, false),
