@@ -14,6 +14,14 @@ bahçe kapısının poligon sayısı 377 binden 43 bine indirildi. Aslanlı kap�
 | `Door_Classic02/09/17/18/19` | classic-doors.zip | Sketchfab – link eklenecek | kontrol edilecek |
 | `Mansion_Gate` (bahçe kapısı ve çit) | the-mansion-gate.zip | Sketchfab – link eklenecek | kontrol edilecek |
 
+## Hol pencereleri ve mutfak
+
+| Oyundaki model | İndirilen dosya | Kaynak / link | Lisans | Değişiklik |
+|---|---|---|---|---|
+| `Windows/GreatHallWindow` | great-hall-window-free.zip | Sketchfab – link eklenecek | kontrol edilecek | dokular 1K, iki yüzlü cam |
+| `Kitchen/KitchenSet` | kitchen.glb | Sketchfab – link eklenecek | kontrol edilecek | sadece adalar ve arabalar alındı, mutfağa göre yeniden dizildi |
+| (henüz kullanılmadı) | red-carpet-stairs.zip | Sketchfab – link eklenecek | kontrol edilecek | |
+
 ## Diğer
 
 - Poly Haven dokuları ve modelleri (`Art/Textures`, `Art/Models/*`): CC0, kredi zorunlu değil ama listelenebilir.

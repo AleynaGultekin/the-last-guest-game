@@ -128,8 +128,6 @@ namespace TheLastGuest.EditorTools
             Fab("SD_AntiqueSet", "AntiqueTableSet", 2.3f, 0f, 17.6f, 90f, 1.45f, true, false, 0f, 2.5f),
 
             // --- Mutfak
-            F("KT_Chair_W", "dining_chair_02", 13.9f, 0f, 15f, 90f, 0.97f),
-            F("KT_Chair_E", "dining_chair_02", 16.1f, 0f, 15f, -90f, 0.97f),
 
             // --- Bahçe lambaları (giriş ve yürüme yolu)
             Fab("EX_GardenLamp_Door_L", "GardenLamp", -2.6f, 0f, -1.3f, 0f, 2.4f),
@@ -225,7 +223,7 @@ namespace TheLastGuest.EditorTools
                     go.transform.localScale *= it.maxDim / biggest;
                     b = WorldBounds(renderers);
                 }
-                Vector3 target = it.pos;
+                Vector3 target = MansionLayout.Map(it.pos);   // malikane büyütüldüyse yeni yerine
                 if (it.offsetX != 0f) target.x += it.offsetX * b.size.x;
 
                 float y = it.anchor == Anchor.Ceiling ? target.y - b.max.y : target.y - b.min.y;
