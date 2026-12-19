@@ -53,7 +53,7 @@ namespace TheLastGuest.NPC
             animator.SetBool(IsSuspiciousHash, suspicious);
 
             // Point bir kez oynar: duruma girildiği anda tetiklenir
-            if (stateName == "AlertSecurity" || stateName == "Escort")
+            if (stateName == "AlertSecurity" || stateName == "Escort" || stateName == "Confront")
                 animator.SetTrigger(PointHash);
         }
     }

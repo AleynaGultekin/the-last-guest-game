@@ -229,6 +229,7 @@ GameObject:
   - component: {fileID: 8865300854369200218}
   - component: {fileID: 7894638993203671429}
   - component: {fileID: 8617797824194544039}
+  - component: {fileID: 7196979220728735651}
   m_Layer: 7
   m_Name: NPC_Murat_AI
   m_TagString: Untagged
@@ -406,6 +407,20 @@ MonoBehaviour:
   muratCaughtOutcome: {fileID: 11400000, guid: 16631af29813451ca7150b90a5d122a6, type: 2}
   dialogueNpc: {fileID: 0}
   studyEncounter: {fileID: 11400000, guid: b8d3173987034489bd473b5a377de1e9, type: 2}
+--- !u!114 &7196979220728735651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6211906953506120464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4858bfae7722a42338db0875ce29f1ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.NPCAnimatorBridge
+  animator: {fileID: 0}
+  dampTime: 0.1
 --- !u!1 &6916245956582126958
 GameObject:
   m_ObjectHideFlags: 0
