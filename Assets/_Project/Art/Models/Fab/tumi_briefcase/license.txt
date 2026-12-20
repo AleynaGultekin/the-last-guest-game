@@ -1,0 +1,11 @@
+Model Information:
+* title:	Tumi Briefcase
+* source:	https://sketchfab.com/3d-models/tumi-briefcase-37e422065a294d21b0d2643bf3b56446
+* author:	ninox3D (https://sketchfab.com/ninox3D)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Tumi Briefcase" (https://sketchfab.com/3d-models/tumi-briefcase-37e422065a294d21b0d2643bf3b56446) by ninox3D (https://sketchfab.com/ninox3D) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
