@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7657e0486f23e49d5a380bec9f3a155d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.HearingSensor
-  logNoises: 1
+  logNoises: 0
   showGizmo: 1
 --- !u!114 &-8261468802495079274
 MonoBehaviour:
@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.NPC.SecurityController
   settings: {fileID: 11400000, guid: 2d2252a6281084422a06a2dd768c8d8e, type: 2}
-  logStateChanges: 1
+  logStateChanges: 0
   currentStateName: 
   testAlarmPosition: {x: 2, y: 1, z: -8}
 --- !u!114 &3030943876263813477
