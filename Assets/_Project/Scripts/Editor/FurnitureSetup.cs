@@ -95,8 +95,7 @@ namespace TheLastGuest.EditorTools
             Hang("DN_Chandelier_1", "Chandelier_02", -15.5f, 3.95f, 16f, 0.9f),
             Hang("DN_Chandelier_2", "Chandelier_02", -12.5f, 3.95f, 16f, 0.9f),
             // İki colonial masa uç uca, uzun kenar X boyunca (kendi gerçek boyunda)
-            Fab("DN_Table_1", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, -0.5f, 2.6f),
-            Fab("DN_Table_2", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, 0.5f, 2.6f),
+            Fab("DN_Table", "VictorianTable", -14f, 0f, 16f, 0f, 0.78f),
             Fab("DN_Chair_S1", "victorian_chair", -15.7f, 0f, 14.95f, 0f, 1.05f),
             Fab("DN_Chair_S2", "victorian_chair", -14.85f, 0f, 14.95f, 0f, 1.05f),
             Fab("DN_Chair_S3", "victorian_chair", -14.0f, 0f, 14.95f, 0f, 1.05f),
