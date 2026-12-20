@@ -10,6 +10,9 @@ namespace TheLastGuest.NPC
         [SerializeField] private NPCBehaviourSettings settings;
         [SerializeField] private bool logStateChanges = true;
         [SerializeField] private string currentStateName;   // Inspector'da görmek için
+        [Tooltip("Checkpoint'e dönünce NPC'nin oyuncuyu kaç saniye görmezden geleceği")]
+        [SerializeField] private float resetGracePeriod = 3f;
+        private float ignorePlayerUntil;   // bu zamana kadar oyuncu "görünmez"
 
         public NavMeshAgent Agent { get; private set; }
         public VisionSensor Vision { get; private set; }
@@ -18,7 +21,7 @@ namespace TheLastGuest.NPC
         public Vector3 HomePosition { get; private set; }
         public NPCStateMachine StateMachine { get; private set; }
 
-        public bool CanSeePlayer => Vision != null && Vision.CanSeeTarget;
+        public bool CanSeePlayer => Vision != null && Vision.CanSeeTarget && Time.time >= ignorePlayerUntil;
 
         // Konuk durumları (sadece konuk NPC'de dolu, personelde null)
         public IdleState Idle { get; private set; }
@@ -114,6 +117,7 @@ namespace TheLastGuest.NPC
             transform.rotation = homeRotation;
             Agent.ResetPath();
             if (Hearing != null) Hearing.ClearNoise();
+            ignorePlayerUntil = Time.time + resetGracePeriod;   // koruma süresi
             StateMachine.Restart(initialState);
         }
 
