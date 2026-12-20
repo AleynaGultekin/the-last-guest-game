@@ -49,16 +49,14 @@ namespace TheLastGuest.EditorTools
             Hang("HL_Chandelier_Model", "Chandelier_01", 0f, 7.75f, 5.5f, 2.2f),
             Hang("HL_Chandelier_Gallery_L", "Chandelier_02", -4.6f, 7.75f, 4.5f, 1.0f),
             Hang("HL_Chandelier_Gallery_R", "Chandelier_02", 4.6f, 7.75f, 4.5f, 1.0f),
-            F("HL_CenterTable", "round_wooden_table_01", 0f, 0f, 2.3f, 0f, 0.85f),
-            F("HL_CenterVase", "antique_ceramic_vase_01", 0f, 0.85f, 2.3f, 0f, 0.6f, false),
             F("HL_Console_L", "ClassicConsole_01", -3.5f, 0f, 0.45f, 0f, 0.9f),
             F("HL_Console_R", "ClassicConsole_01", 3.5f, 0f, 0.45f, 0f, 0.9f),
             F("HL_Bust", "marble_bust_01", -3.5f, 0.9f, 0.45f, 0f, 0.5f, false),
             F("HL_ConsoleVase", "antique_ceramic_vase_01", 3.5f, 0.9f, 0.45f, 0f, 0.45f, false),
-            F("HL_Mirror_L", "ornate_mirror_01", -6.8f, 1.1f, 2.2f, 90f, 1.3f, false),
-            F("HL_Mirror_R", "ornate_mirror_01", 6.8f, 1.1f, 2.2f, -90f, 1.3f, false),
-            F("HL_Painting_W", "fancy_picture_frame_02", -6.8f, 2.9f, 8.4f, 90f, 1.7f, false),   // salon kapısının kasasından uzak
-            F("HL_Painting_E", "fancy_picture_frame_02", 6.8f, 2.9f, 7.4f, -90f, 1.7f, false),
+            F("HL_Mirror_L", "ornate_mirror_01", -6.8f, 1.5f, 2.2f, 90f, 1.3f, false),
+            F("HL_Mirror_R", "ornate_mirror_01", 6.8f, 1.5f, 2.2f, -90f, 1.3f, false),
+            F("HL_Painting_W", "fancy_picture_frame_01", -6.8f, 1.3f, 7.6f, 90f, 3.3f, false),
+            F("HL_Painting_E", "fancy_picture_frame_01", 6.8f, 1.3f, 7.4f, -90f, 3.3f, false),
             F("HL_Painting_W2", "hanging_picture_frame_03", -6.8f, 3.3f, 2.2f, 90f, 1.0f, false),
             F("HL_Painting_E2", "hanging_picture_frame_03", 6.8f, 3.3f, 2.2f, -90f, 1.0f, false),
             F("HL_Painting_Front", "hanging_picture_frame_01", 0f, 4.9f, 0.2f, 0f, 1.6f, false),   // kemerli giriş kapısının üstünde
@@ -67,10 +65,18 @@ namespace TheLastGuest.EditorTools
             F("HL_Painting_GalleryE", "fancy_picture_frame_01", 6.8f, 6.0f, 5.0f, -90f, 1.1f, false),
             F("HL_GalleryBust_L", "marble_bust_01", -6.4f, 5.5f, 8.6f, 90f, 0.55f, false),
             F("HL_GalleryBust_R", "marble_bust_01", 6.4f, 5.5f, 8.6f, -90f, 0.55f, false),
+            F("HL_Armchair_W", "ArmChair_01", -6.4f, 0f, 1.4f, 45f, 1.0f),
+            F("HL_Armchair_W", "ArmChair_01", -6.4f, 0f, 1.4f, 45f, 1.0f),
+            F("HL_SideTable_W", "round_wooden_table_01", -6.2f, 0f, 2.5f, 0f, 0.6f),
+            F("HL_Armchair_E", "ArmChair_01", 6.4f, 0f, 1.4f, -45f, 1.0f),
+            F("HL_SideTable_E", "round_wooden_table_01", 6.2f, 0f, 2.5f, 0f, 0.6f),
+            F("HL_Painting_W3", "hanging_picture_frame_01", -6.8f, 3.0f, 10.4f, 90f, 1.2f, false),
+            F("HL_Painting_E3", "hanging_picture_frame_01", 6.8f, 3.0f, 10.4f, -90f, 1.2f, false),
+            F("HL_Painting_Landing", "fancy_picture_frame_01", -2.5f, 4.6f, 11.8f, 180f, 1.4f, false),
 
             // --- Salon
             Hang("LR_Chandelier_Model", "Chandelier_02", -14f, 3.95f, 6f, 1.0f),
-            F("LR_Fireplace", "scandinavian_masonry_heater", -14f, 0f, 0.85f, 0f, 2.2f),
+            Fab("LR_Fireplace", "Fireplace", -14f, 0f, 0.6f, 0f, 1.4f),
             F("LR_Sofa", "Sofa_01", -14f, 0f, 3.7f, 180f, 0.75f),
             F("LR_Armchair_W", "ArmChair_01", -16.3f, 0f, 2.3f, 90f, 1.0f),
             F("LR_Armchair_E", "ArmChair_01", -11.7f, 0f, 2.3f, -90f, 1.0f),
@@ -83,6 +89,7 @@ namespace TheLastGuest.EditorTools
             F("LR_Corner_Armchair", "ArmChair_01", -16.5f, 0f, 9.4f, -90f, 1.0f),
             F("LR_Corner_Painting", "fancy_picture_frame_01", -18.6f, 1.55f, 11.83f, 180f, 0.9f, false),
             F("LR_Painting_S", "fancy_picture_frame_02", -18f, 1.3f, 0.17f, 0f, 1.3f, false),
+            Fab("LR_Piano", "Piano", -19.9f, 0f, 1.3f, 90f, 1.3f),
 
             // --- Yemek odası (salonun kuzeyi)
             Hang("DN_Chandelier_1", "Chandelier_02", -15.5f, 3.95f, 16f, 0.9f),
@@ -90,16 +97,18 @@ namespace TheLastGuest.EditorTools
             // İki colonial masa uç uca, uzun kenar X boyunca (kendi gerçek boyunda)
             Fab("DN_Table_1", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, -0.5f, 2.6f),
             Fab("DN_Table_2", "ColonialTable", -14f, 0f, 16f, 0f, 0f, true, true, 0.5f, 2.6f),
-            F("DN_Chair_S1", "dining_chair_02", -15.7f, 0f, 14.95f, 0f, 0.97f),
-            F("DN_Chair_S2", "dining_chair_02", -14.6f, 0f, 14.95f, 0f, 0.97f),
-            F("DN_Chair_S3", "dining_chair_02", -13.4f, 0f, 14.95f, 0f, 0.97f),
-            F("DN_Chair_S4", "dining_chair_02", -12.3f, 0f, 14.95f, 0f, 0.97f),
-            F("DN_Chair_N1", "dining_chair_02", -15.7f, 0f, 17.05f, 180f, 0.97f),
-            F("DN_Chair_N2", "dining_chair_02", -14.6f, 0f, 17.05f, 180f, 0.97f),
-            F("DN_Chair_N3", "dining_chair_02", -13.4f, 0f, 17.05f, 180f, 0.97f),
-            F("DN_Chair_N4", "dining_chair_02", -12.3f, 0f, 17.05f, 180f, 0.97f),
-            F("DN_Chair_W", "dining_chair_02", -16.85f, 0f, 16f, 90f, 0.97f),
-            F("DN_Chair_E", "dining_chair_02", -11.15f, 0f, 16f, -90f, 0.97f),
+            Fab("DN_Chair_S1", "victorian_chair", -15.7f, 0f, 14.95f, 0f, 1.05f),
+            Fab("DN_Chair_S2", "victorian_chair", -14.85f, 0f, 14.95f, 0f, 1.05f),
+            Fab("DN_Chair_S3", "victorian_chair", -14.0f, 0f, 14.95f, 0f, 1.05f),
+            Fab("DN_Chair_S4", "victorian_chair", -13.15f, 0f, 14.95f, 0f, 1.05f),
+            Fab("DN_Chair_S5", "victorian_chair", -12.3f, 0f, 14.95f, 0f, 1.05f),
+            Fab("DN_Chair_N1", "victorian_chair", -15.7f, 0f, 17.05f, 180f, 1.05f),
+            Fab("DN_Chair_N2", "victorian_chair", -14.85f, 0f, 17.05f, 180f, 1.05f),
+            Fab("DN_Chair_N3", "victorian_chair", -14.0f, 0f, 17.05f, 180f, 1.05f),
+            Fab("DN_Chair_N4", "victorian_chair", -13.15f, 0f, 17.05f, 180f, 1.05f),
+            Fab("DN_Chair_N5", "victorian_chair", -12.3f, 0f, 17.05f, 180f, 1.05f),
+            Fab("DN_Chair_W", "victorian_chair", -16.85f, 0f, 16f, 90f, 1.05f),
+            Fab("DN_Chair_E", "victorian_chair", -11.15f, 0f, 16f, -90f, 1.05f),
             F("DN_Sideboard", "ClassicConsole_01", -14f, 0f, 19.55f, 180f, 0.95f),
             F("DN_SideboardVase", "antique_ceramic_vase_01", -14f, 0.95f, 19.55f, 0f, 0.45f, false),
             F("DN_Painting_1", "hanging_picture_frame_03", -17.5f, 1.4f, 19.83f, 180f, 1.0f, false),
@@ -144,6 +153,10 @@ namespace TheLastGuest.EditorTools
             Fab("EX_GardenLamp_10", "GardenLamp", 1.8f, 0f, -16.5f, -90f, 2.4f),
             Fab("EX_GardenLamp_11", "GardenLamp", -1.8f, 0f, -20f, 90f, 2.4f),
             Fab("EX_GardenLamp_12", "GardenLamp", 1.8f, 0f, -20f, -90f, 2.4f),
+            Fab("EX_GardenLamp_Service_L", "GardenLamp", 19.9f, 0f, 15.4f, -90f, 2.4f),
+            Fab("EX_GardenLamp_Service_R", "GardenLamp", 19.9f, 0f, 17.8f, -90f, 2.4f),
+            Fab("EX_GardenLamp_WG_L", "GardenLamp", -21.6f, 0f, 5.6f, 90f, 2.4f),
+            Fab("EX_GardenLamp_WG_R", "GardenLamp", -21.6f, 0f, 7.6f, 90f, 2.4f),
 
             // --- Mahzen ve gizli oda
             F("BS_WineBarrel_1", "wine_barrel_01", 1f, -3f, 31f, 0f, 0.87f),
@@ -187,6 +200,9 @@ namespace TheLastGuest.EditorTools
             {
                 string path = it.fab ? $"{ModelRoot}/Fab/{it.model}/{it.model}.glb" : $"{ModelRoot}/{it.model}/{it.model}.fbx";
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (prefab == null && it.fab)
+                    foreach (string g in AssetDatabase.FindAssets("t:GameObject", new[] { $"{ModelRoot}/Fab/{it.model}" }))
+                    { prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)); if (prefab != null) break; }
                 if (prefab == null) { Debug.LogWarning($"[Furniture] Model bulunamadı: {path}"); continue; }
 
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.transform);

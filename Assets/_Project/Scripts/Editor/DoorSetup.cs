@@ -67,7 +67,7 @@ namespace TheLastGuest.EditorTools
         private static Spec[] Specs()
         {
             float mainZ = Z(0), lrX = X(-7), lrZ = Z(5), stX = X(1), stZ = Z(15), lbX = X(7), lbZ = Z(5);
-            float wgX = X(-21), wgZ = Z(6.6f), crZ = Z(12), svX = X(19), svZ = Z(16.6f), bsZ = Z(18);
+            float wgX = X(-21), wgZ = Z(6.6f), crZ = Z(12), svX = X(19), svZ = Z(16.6f), bsZ = Z(18), bdX = X(-0.5f);
             return new[]
             {
                 // Ana giriş: kemerli camlı çift kanat, açıklık kanat genişliğine (~1,6 m) çıkar
@@ -114,11 +114,12 @@ namespace TheLastGuest.EditorTools
                                         B("KT_Wall_E_Top", V(svX - 0.15f, h, svZ - 0.6f), V(svX + 0.15f, 3.5f, svZ + 0.6f))) },
 
                 // Bodrum: iki kanatlı #19, kasasız. Koridor genişlediyse iki yanı dolgu duvarla kapanır.
-                new Spec { door = "Door_Basement", model = "Door_Classic19", center = V(0, 0, bsZ), yaw = 0, height = 2.30f,
-                    leafWidth = 0.95f, frame = false, doubleLeaf = true,
-                    walls = (w, h) => W(B("+CR_BasementJamb_L", V(X(-1), 0, bsZ - 0.15f), V(-w / 2, 3, bsZ + 0.15f)),
-                                        B("+CR_BasementJamb_R", V(w / 2, 0, bsZ - 0.15f), V(X(1), 3, bsZ + 0.15f)),
-                                        B("+CR_BasementTop", V(-w / 2, h, bsZ - 0.15f), V(w / 2, 3, bsZ + 0.15f))) },
+                // Mahzen: koridor sonu duvarının sol yarısında, tek kanat
+                new Spec { door = "Door_Basement", model = "Door_Medieval", center = V(bdX, 0, bsZ), yaw = 0, height = 2.30f,
+                    leafWidth = 1.0f, frame = false,
+                    walls = (w, h) => W(B("+CR_BasementJamb_L", V(X(-1), 0, bsZ - 0.15f), V(bdX - w / 2, 3, bsZ + 0.15f)),
+                                        B("+CR_BasementJamb_R", V(bdX + w / 2, 0, bsZ - 0.15f), V(X(1), 3, bsZ + 0.15f)),
+                                        B("+CR_BasementTop", V(bdX - w / 2, h, bsZ - 0.15f), V(bdX + w / 2, 3, bsZ + 0.15f))) },
             };
         }
 
@@ -158,10 +159,11 @@ namespace TheLastGuest.EditorTools
             int windows = PlaceWindows(root.transform);
             bool kitchen = PlaceKitchen(root.transform);
             int stairs = DressStairs(root.transform);
+            int dado = RebuildDado(root);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log($"[Doors] {done}/{specs.Length} kapı yerleştirildi, bahçe kapısı: {(gate ? "tamam" : "YOK")}, pencere: {windows}/3, mutfak: {(kitchen ? "tamam" : "YOK")}, merdiven halısı: {stairs} basamak. " +
+            Debug.Log($"[Doors] {done}/{specs.Length} kapı yerleştirildi, bahçe kapısı: {(gate ? "tamam" : "YOK")}, pencere: {windows}/3, mutfak: {(kitchen ? "tamam" : "YOK")}, merdiven halısı: {stairs} basamak, lambri: {dado} parça. " +
                       "Şimdi MaterialAutoTiling'de 'Yeniden uygula' ve NavMesh Bake yap.");
         }
 
@@ -568,8 +570,123 @@ namespace TheLastGuest.EditorTools
                     Restyle(rail, dark);
                 }
             }
+            GuardStairs(dress, white, dark);
             SetLayer(dress.gameObject, EnvironmentLayer);
             return count;
+        }
+
+        // Düşmeyi önler: kıvrımlı kolların duvar tarafına korkuluk, tüm korkuluk hatlarına görünmez duvar,
+        // birbirine yakın korkuluk uçlarını (sahanlık/galeri/kol birleşimleri) birleştirir.
+        private static void GuardStairs(Transform dress, Material white, Material dark)
+        {
+            var lines = new Dictionary<string, List<Vector3>>();
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                string n = r.gameObject.name;
+                if (!n.StartsWith("HL_Baluster_")) continue;
+                int us = n.LastIndexOf('_');
+                string grp = n.Substring(12, us - 12);
+                if (!int.TryParse(n.Substring(us + 1), out int idx)) continue;
+                if (!lines.ContainsKey(grp)) lines[grp] = new List<Vector3>();
+                Transform t = r.transform;
+                Vector3 top = t.position + Vector3.up * (t.lossyScale.y / 2f + 0.03f);
+                while (lines[grp].Count < idx) lines[grp].Add(Vector3.zero);
+                lines[grp][idx - 1] = top;
+            }
+            foreach (var k in new List<string>(lines.Keys)) lines[k].RemoveAll(v => v == Vector3.zero);
+
+            // Kolların dış (duvar) tarafı: direği basamağın merkezine göre aynala
+            foreach (string side in new[] { "L", "R" })
+            {
+                if (!lines.TryGetValue(side, out var inner)) continue;
+                var outer = new List<Vector3>();
+                for (int i = 0; i < inner.Count; i++)
+                {
+                    GameObject st = GameObject.Find($"HL_Step_{side}_{i + 1:00}");
+                    if (st == null) continue;
+                    Vector3 c = st.transform.position, b = inner[i];
+                    Vector3 m = new Vector3(2f * c.x - b.x, b.y, 2f * c.z - b.z);
+                    outer.Add(m);
+                    var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    post.name = $"HL_OuterBaluster_{side}_{i + 1:00}";
+                    post.transform.SetParent(dress, false);
+                    post.transform.position = m - Vector3.up * 0.48f;
+                    SetWorldScale(post.transform, new Vector3(0.06f, 0.9f, 0.06f));
+                    Restyle(post, white);
+                }
+                if (outer.Count > 1) lines[side + "Out"] = outer;
+                for (int i = 0; i + 1 < outer.Count; i++) Rail(dress, $"HL_OuterRail_{side}_{i + 1:00}", outer[i], outer[i + 1], dark);
+            }
+
+            // Görünmez duvarlar: direkler arasından ve altından geçilmesin
+            foreach (var kv in lines)
+                for (int i = 0; i + 1 < kv.Value.Count; i++) Blocker(dress, $"HL_Guard_{kv.Key}_{i + 1:00}", kv.Value[i], kv.Value[i + 1]);
+
+            // Hat uçlarını birleştir (aynı hattın kendi uçları ve 1,2 m'den uzak olanlar hariç)
+            var endG = new List<string>(); var endP = new List<Vector3>();
+            foreach (var kv in lines)
+                if (kv.Value.Count > 0)
+                {
+                    endG.Add(kv.Key); endP.Add(kv.Value[0]);
+                    endG.Add(kv.Key); endP.Add(kv.Value[kv.Value.Count - 1]);
+                }
+            int j = 0;
+            for (int a = 0; a < endP.Count; a++)
+                for (int b = a + 1; b < endP.Count; b++)
+                {
+                    if (endG[a] == endG[b]) continue;
+                    // Sahanlık korkuluğu (LandL/LandR) büyütmede kısa kalır: merdiven korkuluğuna 3 m'ye kadar bağla.
+                    // İki sahanlık hattı birbirine bağlanmaz (aradaki merdiven ağzı kapanmasın).
+                    bool landA = endG[a].StartsWith("Land"), landB = endG[b].StartsWith("Land");
+                    if (landA && landB) continue;
+                    float max = landA || landB ? 3f : 1.2f;
+                    float d = Vector3.Distance(endP[a], endP[b]);
+                    if (d < 0.05f || d > max) continue;
+                    Rail(dress, $"HL_JoinRail_{++j:00}", endP[a], endP[b], dark);
+                    Blocker(dress, $"HL_JoinGuard_{j:00}", endP[a], endP[b]);
+                    Posts(dress, $"HL_JoinBaluster_{j:00}", endP[a], endP[b], white);
+                }
+        }
+
+        // İki direk tepesi arasına ~0,45 m arayla beyaz dikey direkler (uçlar hariç, uçlarda zaten direk var)
+        private static void Posts(Transform parent, string name, Vector3 a, Vector3 b, Material m)
+        {
+            int n = Mathf.FloorToInt(Vector3.Distance(a, b) / 0.45f);
+            for (int i = 1; i <= n; i++)
+            {
+                Vector3 top = Vector3.Lerp(a, b, i / (float)(n + 1));
+                var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                post.name = $"{name}_{i:00}";
+                post.transform.SetParent(parent, false);
+                post.transform.position = top - Vector3.up * 0.48f;
+                SetWorldScale(post.transform, new Vector3(0.06f, 0.9f, 0.06f));
+                Restyle(post, m);
+            }
+        }
+
+        private static void Rail(Transform parent, string name, Vector3 a, Vector3 b, Material m)
+        {
+            Vector3 d = b - a;
+            if (d.magnitude < 0.01f) return;
+            var rail = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            rail.name = name;
+            rail.transform.SetParent(parent, false);
+            rail.transform.SetPositionAndRotation((a + b) / 2f, Quaternion.LookRotation(d.normalized, Vector3.up));
+            SetWorldScale(rail.transform, new Vector3(0.09f, 0.07f, d.magnitude + 0.06f));
+            Restyle(rail, m);
+        }
+
+        // Korkuluk tepesinden 1,2 m aşağı inen, görünmeyen ince duvar
+        private static void Blocker(Transform parent, string name, Vector3 a, Vector3 b)
+        {
+            Vector3 flat = new Vector3(b.x - a.x, 0f, b.z - a.z);
+            if (flat.magnitude < 0.01f) return;
+            var g = new GameObject(name);
+            g.transform.SetParent(parent, false);
+            float dy = Mathf.Abs(b.y - a.y);
+            g.transform.SetPositionAndRotation(new Vector3((a.x + b.x) / 2f, (a.y + b.y) / 2f - 0.6f, (a.z + b.z) / 2f),
+                Quaternion.LookRotation(flat.normalized, Vector3.up));
+            g.AddComponent<BoxCollider>().size = new Vector3(0.12f, 1.2f + dy, flat.magnitude + 0.1f);
         }
 
         // Kapı kasasının üstüne binen hol süslerini düzeltir: pilastrlar gizlenir, lambri kasanın kenarında biter
@@ -582,21 +699,8 @@ namespace TheLastGuest.EditorTools
             foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 string n = r.gameObject.name;
-                bool pilaster = n.StartsWith("HL_Pilaster_"), dado = n.StartsWith("HL_Dado_");
-                if (!pilaster && !dado) continue;
-                Bounds b = r.bounds;
-                if (!b.Intersects(door)) continue;
-                if (pilaster) { r.gameObject.SetActive(false); continue; }
-                // Lambri duvar boyunca uzanır: kapının hangi tarafında kalıyorsa o tarafa kırp
-                bool alongZ = b.size.z > b.size.x;
-                float a = alongZ ? b.min.z : b.min.x, c = alongZ ? b.max.z : b.max.x;
-                float f0 = alongZ ? door.min.z : door.min.x, f1 = alongZ ? door.max.z : door.max.x;
-                float na = a, nc = c;
-                if (a < f0 && f0 - a >= c - f1) nc = f0; else na = f1;
-                if (nc - na < 0.05f) { r.gameObject.SetActive(false); continue; }
-                Vector3 min = b.min, max = b.max;
-                if (alongZ) { min.z = na; max.z = nc; } else { min.x = na; max.x = nc; }
-                SetBox(n, min, max);
+                if (!n.StartsWith("HL_Pilaster_")) continue;
+                if (r.bounds.Intersects(door)) r.gameObject.SetActive(false);
             }
         }
 
@@ -630,6 +734,98 @@ namespace TheLastGuest.EditorTools
             EditorUtility.SetDirty(mat);
             matCache[key] = mat;
             return mat;
+        }
+
+        // ---------------------------------------------------------------- Hol lambrisi: her duvarda köşeden köşeye, kapı/pencere kasalarında biter
+        private static int RebuildDado(GameObject root)
+        {
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (r != null && r.gameObject.name.StartsWith("HL_DadoSeg_")) Object.DestroyImmediate(r.gameObject);
+
+            // (yön, duvar iç yüzü, boyuna eksen z mi, başlangıç, bitiş)
+            float w = X(-7) + 0.15f, e = X(7) - 0.15f, f = Z(0) + 0.15f, b = Z(12) - 0.15f;
+            var walls = new[] { new DadoWall("W", w, true, f, b), new DadoWall("E", e, true, f, b), new DadoWall("F", f, false, w, e), new DadoWall("B", b, false, w, e) };
+            var openings = new List<Bounds>();
+            foreach (Renderer r in root.GetComponentsInChildren<Renderer>()) openings.Add(r.bounds);
+            int made = 0;
+
+            foreach (DadoWall dw in walls)
+            {
+                string side = dw.side; float face = dw.face, start = dw.start, end = dw.end; bool alongZ = dw.alongZ;
+                GameObject piece = null, cap = null;
+                foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    string n = r.gameObject.name;
+                    if (!n.StartsWith("HL_Dado_" + side)) continue;
+                    if (n.EndsWith("_Cap")) { if (cap == null) cap = r.gameObject; }
+                    else if (piece == null) piece = r.gameObject;
+                }
+                if (piece == null) continue;
+                Bounds pb = Box(piece), cb = cap != null ? Box(cap) : default;
+
+                // Bu duvarı kesen kasalar (lambri yüksekliğinde, duvara 0,4 m yakın)
+                var cuts = new List<Vector2>();
+                foreach (Bounds o in openings)
+                {
+                    float near = alongZ ? Mathf.Abs(Mathf.Clamp(face, o.min.x, o.max.x) - face) : Mathf.Abs(Mathf.Clamp(face, o.min.z, o.max.z) - face);
+                    if (near > 0.4f || o.min.y > pb.max.y + 0.1f) continue;
+                    cuts.Add(alongZ ? new Vector2(o.min.z, o.max.z) : new Vector2(o.min.x, o.max.x));
+                }
+                cuts.Sort((p, q) => p.x.CompareTo(q.x));
+                var free = new List<Vector2>();
+                float cur = start;
+                foreach (Vector2 c in cuts)
+                {
+                    if (c.y <= cur) continue;
+                    if (c.x > cur) free.Add(new Vector2(cur, Mathf.Min(c.x, end)));
+                    cur = Mathf.Max(cur, c.y);
+                    if (cur >= end) break;
+                }
+                if (cur < end) free.Add(new Vector2(cur, end));
+
+                int i = 0;
+                foreach (Vector2 seg in free)
+                {
+                    if (seg.y - seg.x < 0.05f) continue;
+                    i++;
+                    MakeSeg(piece, $"HL_DadoSeg_{side}_{i}", pb, alongZ, seg);
+                    if (cap != null) MakeSeg(cap, $"HL_DadoSeg_{side}_{i}_Cap", cb, alongZ, seg);
+                    made++;
+                }
+                piece.SetActive(false);
+                if (cap != null) cap.SetActive(false);
+                foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (r.gameObject.name.StartsWith("HL_Dado_" + side)) r.gameObject.SetActive(false);
+            }
+            return made;
+        }
+
+        private struct DadoWall
+        {
+            public string side; public float face, start, end; public bool alongZ;
+            public DadoWall(string s, float f, bool z, float a, float b) { side = s; face = f; alongZ = z; start = a; end = b; }
+        }
+
+        private static Bounds Box(GameObject g)
+        {
+            // kapalı objede renderer sınırı sıfır gelir: ölçekten hesapla (lambri parçaları dönüşsüz küptür)
+            Transform t = g.transform;
+            return new Bounds(t.position, new Vector3(Mathf.Abs(t.lossyScale.x), Mathf.Abs(t.lossyScale.y), Mathf.Abs(t.lossyScale.z)));
+        }
+
+        private static void MakeSeg(GameObject template, string name, Bounds tb, bool alongZ, Vector2 seg)
+        {
+            GameObject g = Object.Instantiate(template, template.transform.parent);
+            g.name = name;
+            g.SetActive(true);
+            Vector3 min = tb.min, max = tb.max;
+            if (alongZ) { min.z = seg.x; max.z = seg.y; } else { min.x = seg.x; max.x = seg.y; }
+            Transform t = g.transform;
+            Vector3 ps = t.parent != null ? t.parent.lossyScale : Vector3.one;
+            Vector3 size = max - min;
+            t.position = (min + max) / 2f;
+            t.rotation = Quaternion.identity;
+            t.localScale = new Vector3(size.x / ps.x, size.y / ps.y, size.z / ps.z);
         }
 
         // Modeli bir "Wrap" altında kurar: ince ekseni Z'ye çevirir, kanat yüksekliği targetH olacak şekilde ölçekler,
@@ -781,6 +977,7 @@ namespace TheLastGuest.EditorTools
             string key = original.name.Replace(" (Instance)", "").Trim();
             if (key.ToLowerInvariant().Contains("glass"))
                 return AssetDatabase.LoadAssetAtPath<Material>(GlassMaterial);
+            if (key.ToLowerInvariant().Contains("iron")) return null;   // demir aksam: modeldeki koyu rengi kalsın
 
             string diffKey = key;
             if (s != null && !string.IsNullOrEmpty(s.texFrom) && key.StartsWith(s.texFrom))
