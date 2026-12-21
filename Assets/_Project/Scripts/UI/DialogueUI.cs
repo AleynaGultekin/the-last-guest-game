@@ -27,6 +27,8 @@ namespace TheLastGuest.UI
 
         [Header("Daktilo")]
         [SerializeField] private float charactersPerSecond = 45f;
+        [SerializeField] private bool waitAfterLine = true;   // satır bitince oyuncu basana kadar bekle
+        [SerializeField] private string continueHint = "  <size=70%><color=#BBBBBB>[Boşluk / F / Tık] devam</color></size>";
 
         private readonly List<DialogueOptionButton> spawnedOptions = new List<DialogueOptionButton>();
         private Action<int> onOptionChosen;
@@ -84,6 +86,13 @@ namespace TheLastGuest.UI
                 yield return null;
             }
             lineLabel.maxVisibleCharacters = total;
+
+            if (!waitAfterLine) yield break;
+            yield return null;   // metni tamamlatan basış bekleme adımını geçmesin
+            lineLabel.text = text + continueHint;
+            lineLabel.maxVisibleCharacters = 99999;
+            while (!SkipPressed()) yield return null;
+            lineLabel.text = text;
         }
 
         public void ShowOptions(List<string> labels, Action<int> onChosen)
@@ -141,7 +150,8 @@ namespace TheLastGuest.UI
         {
             bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
             bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-            return space || click;
+            bool f = Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame;
+            return space || click || f;
         }
     }
 }

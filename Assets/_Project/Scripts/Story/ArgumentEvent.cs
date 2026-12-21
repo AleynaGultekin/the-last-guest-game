@@ -59,7 +59,7 @@ namespace TheLastGuest.Story
             foreach (SpokenLine line in argumentLines)
             {
                 SubtitleUI.Instance?.Show(line.speaker, line.text, line.seconds);
-                yield return new WaitForSeconds(line.seconds + 0.3f);
+                yield return new WaitUntil(() => SubtitleUI.Instance == null || !SubtitleUI.Instance.IsBusy);
             }
             if (voices != null) voices.Stop();
             if (thud != null) thud.Play();
