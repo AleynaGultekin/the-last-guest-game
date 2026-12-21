@@ -1486,6 +1486,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 48095015}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &49923101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49923102}
+  m_Layer: 0
+  m_Name: MusicianSpot_Piano
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &49923102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49923101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -27.774, y: 0, z: 2.224}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &50632675
 GameObject:
   m_ObjectHideFlags: 0
@@ -4224,6 +4255,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &116422370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 116422371}
+  m_Layer: 0
+  m_Name: MusicianSpot_Violin_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &116422371
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116422370}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -28.58, y: 0, z: 3.91}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &116527301
 GameObject:
   m_ObjectHideFlags: 0
@@ -8239,6 +8301,75 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.12, y: 1.45, z: 0.73639643}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &217249424
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6689036041284674117, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_Name
+      value: Violin (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -28.099
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000010801783
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.078
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6532815
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6532815
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.27059805
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27059805
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -5645937942226959685, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
 --- !u!1 &228505590
 GameObject:
   m_ObjectHideFlags: 0
@@ -36394,6 +36525,75 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.12, y: 1.45, z: 0.39237064}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &921229448
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6689036041284674117, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_Name
+      value: Violin
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.565
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000010801783
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.696
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -5645937942226959685, guid: 0abe1a4cd76ae4e7f98d7fc8da59236e, type: 3}
 --- !u!1 &921431781
 GameObject:
   m_ObjectHideFlags: 0
@@ -48161,7 +48361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8678709339140728301, guid: 6b946571d8cae469d8f539b299967896, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.65
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8678709339140728301, guid: 6b946571d8cae469d8f539b299967896, type: 3}
       propertyPath: m_LocalPosition.z
@@ -92327,6 +92527,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1525099599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1525099600}
+  m_Layer: 0
+  m_Name: MusicianSpot_Violin_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1525099600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525099599}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -26.031, y: 0, z: 2.568}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1525101371
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -146832,3 +147063,8 @@ SceneRoots:
   - {fileID: 1149819344}
   - {fileID: 1365683253}
   - {fileID: 750506081}
+  - {fileID: 921229448}
+  - {fileID: 217249424}
+  - {fileID: 49923102}
+  - {fileID: 1525099600}
+  - {fileID: 116422371}
