@@ -65,7 +65,7 @@ namespace TheLastGuest.Story
             foreach (SpokenLine line in lines)
             {
                 SubtitleUI.Instance?.Show(line.speaker, line.text, line.seconds);
-                yield return new WaitForSecondsRealtime(line.seconds + 0.5f);
+                yield return new WaitUntil(() => SubtitleUI.Instance == null || !SubtitleUI.Instance.IsBusy);
             }
             if (voice != null) voice.Stop();
             foreach (string flag in setFlagsWhenDone) StoryFlags.Instance.Set(flag);
