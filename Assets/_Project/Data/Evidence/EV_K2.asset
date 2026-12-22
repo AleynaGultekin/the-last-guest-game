@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: EV_K2
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K2
-  displayName: "Randevu Defteri"
-  description: "Selim'in randevu defteri: \"21:30 \u2013 Murat\". Aras\u0131nda k\u00FC\u00E7\u00FCk bir \u00E7ekmece anahtar\u0131 var."
-  location: "\u00C7al\u0131\u015Fma odas\u0131, yan masa"
+  displayName: Randevu Defteri
+  description: "Selim'in randevu defteri: \"21:30 \u2013 Murat\". Aras\u0131nda k\xFC\xE7\xFCk
+    bir \xE7ekmece anahtar\u0131 var."
+  image: {fileID: 5475777308789051237, guid: 010fbb836980f44c9ad1c5923e184798, type: 3}
+  location: "\xC7al\u0131\u015Fma odas\u0131, yan masa"
   storyRelevance: 10
   relatedNpcIds:
-  - "murat"
+  - murat

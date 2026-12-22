@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K9
   displayName: "Eski Malikane Plan\u0131"
-  description: "Planda \u00E7al\u0131\u015Fma odas\u0131 duvar\u0131 bug\u00FCnk\u00FCnden 1,5 m geride. Alt katta isimsiz bir dikd\u00F6rtgen var."
-  location: "K\u00FCt\u00FCphane, ar\u015Fiv dolab\u0131"
+  description: "Planda \xE7al\u0131\u015Fma odas\u0131 duvar\u0131 bug\xFCnk\xFCnden
+    1,5 m geride. Alt katta isimsiz bir dikd\xF6rtgen var."
+  image: {fileID: 1187744924661502806, guid: 28a4a083f98cd4be5b27a0038f06a984, type: 3}
+  location: "K\xFCt\xFCphane, ar\u015Fiv dolab\u0131"
   storyRelevance: 7
   relatedNpcIds: []

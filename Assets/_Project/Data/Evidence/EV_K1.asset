@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: EV_K1
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K1
-  displayName: "Eski Vasiyet"
-  description: "Selim'in eski vasiyeti. Vakf\u0131n y\u00F6netimi ve vasiyet y\u00FCr\u00FCt\u00FCc\u00FCl\u00FC\u011F\u00FC Murat'ta."
-  location: "\u00C7al\u0131\u015Fma odas\u0131, kilitli \u00E7ekmece"
+  displayName: Eski Vasiyet
+  description: "Selim'in eski vasiyeti. Vakf\u0131n y\xF6netimi ve vasiyet y\xFCr\xFCt\xFCc\xFCl\xFC\u011F\xFC
+    Murat'ta."
+  image: {fileID: -446047689358405574, guid: 6553bfcb340954082bac9548751d12ba, type: 3}
+  location: "\xC7al\u0131\u015Fma odas\u0131, kilitli \xE7ekmece"
   storyRelevance: 9
   relatedNpcIds:
-  - "murat"
-  - "leyla"
+  - murat
+  - leyla

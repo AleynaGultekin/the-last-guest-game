@@ -20,11 +20,13 @@ MonoBehaviour:
     requiredFlags: []
     requiredAnyFlags: []
     forbiddenFlags: []
-    requiredEvidence: []
+    requiredEvidence:
+    - K3
     requiredAnyEvidence: []
   priority: 0
   hideAfterAsked: 1
-  answerText: "B\u00F6yle bir d\u00FC\u015F\u00FCncesi vard\u0131, kesinle\u015Fmemi\u015Fti. Son zamanlarda olduk\u00E7a de\u011Fi\u015Fkendi."
+  answerText: "B\xF6yle bir d\xFC\u015F\xFCncesi vard\u0131, kesinle\u015Fmemi\u015Fti.
+    Son zamanlarda olduk\xE7a de\u011Fi\u015Fkendi."
   llmMode: 1
   requiredKeywords: []
   grantsEvidence: {fileID: 0}
@@ -40,6 +42,6 @@ MonoBehaviour:
     requiredEvidence: []
     requiredAnyEvidence: []
   alwaysFails: 0
-  failAnswerText: ""
+  failAnswerText: 
   failMode: 0
   failOutcome: {fileID: 0}

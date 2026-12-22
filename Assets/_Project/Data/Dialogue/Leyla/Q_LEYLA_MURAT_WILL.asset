@@ -13,21 +13,24 @@ MonoBehaviour:
   m_Name: Q_LEYLA_MURAT_WILL
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
   questionId: Q_LEYLA_MURAT_WILL
-  questionText: "Murat Bey'in yeni vasiyete neden kar\u015F\u0131 \u00E7\u0131kt\u0131\u011F\u0131n\u0131 biliyor musunuz?"
+  questionText: "Murat Bey'in yeni vasiyete neden kar\u015F\u0131 \xE7\u0131kt\u0131\u011F\u0131n\u0131
+    biliyor musunuz?"
   showCondition:
     minChapter: 0
     maxChapter: 0
     requiredFlags: []
     requiredAnyFlags: []
     forbiddenFlags: []
-    requiredEvidence: []
+    requiredEvidence:
+    - K3
     requiredAnyEvidence: []
   priority: 0
   hideAfterAsked: 1
-  answerText: "Murat y\u0131llard\u0131r babam\u0131n avukat\u0131. Bu kez neden bu kadar \u0131srarc\u0131 oldu\u011Funu ben de anlayamad\u0131m."
+  answerText: "Murat y\u0131llard\u0131r babam\u0131n avukat\u0131. Bu kez neden
+    bu kadar \u0131srarc\u0131 oldu\u011Funu ben de anlayamad\u0131m."
   llmMode: 1
   requiredKeywords:
-  - "Murat"
+  - Murat
   grantsEvidence: {fileID: 0}
   setsFlags: []
   advanceToChapter: 0
@@ -41,6 +44,6 @@ MonoBehaviour:
     requiredEvidence: []
     requiredAnyEvidence: []
   alwaysFails: 0
-  failAnswerText: ""
+  failAnswerText: 
   failMode: 0
   failOutcome: {fileID: 0}

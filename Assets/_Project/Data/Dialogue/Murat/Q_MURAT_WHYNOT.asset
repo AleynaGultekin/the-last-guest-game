@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: Q_MURAT_WHYNOT
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueQuestion
   questionId: Q_MURAT_WHYNOT
-  questionText: "Yeni vasiyeti neden istemediniz?"
+  questionText: Yeni vasiyeti neden istemediniz?
   showCondition:
     minChapter: 0
     maxChapter: 0
     requiredFlags:
-    - "motiveChainCompleted"
+    - motiveChainCompleted
     requiredAnyFlags: []
     forbiddenFlags: []
-    requiredEvidence: []
+    requiredEvidence:
+    - K3
     requiredAnyEvidence: []
   priority: 8
   hideAfterAsked: 1
-  answerText: "Selim Bey'in aceleci kararlar vermesini engellemek benim g\u00F6revim."
+  answerText: "Selim Bey'in aceleci kararlar vermesini engellemek benim g\xF6revim."
   llmMode: 1
   requiredKeywords: []
   grantsEvidence: {fileID: 0}
@@ -41,6 +42,6 @@ MonoBehaviour:
     requiredEvidence: []
     requiredAnyEvidence: []
   alwaysFails: 0
-  failAnswerText: ""
+  failAnswerText: 
   failMode: 0
   failOutcome: {fileID: 0}

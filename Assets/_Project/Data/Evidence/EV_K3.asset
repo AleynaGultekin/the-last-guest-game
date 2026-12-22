@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K3
   displayName: "Yeni Vasiyet Tasla\u011F\u0131"
-  description: "Vak\u0131f ba\u011F\u0131ms\u0131z denetime giriyor, y\u00FCr\u00FCt\u00FCc\u00FC de\u011Fi\u015Fiyor. Leyla'n\u0131n pay\u0131 azal\u0131yor, Necdet Tun\u00E7'un ailesine hisse ayr\u0131l\u0131yor."
-  location: "\u00C7al\u0131\u015Fma odas\u0131, kitaplar\u0131n aras\u0131ndaki dosya"
+  description: "Vak\u0131f ba\u011F\u0131ms\u0131z denetime giriyor, y\xFCr\xFCt\xFCc\xFC
+    de\u011Fi\u015Fiyor. Leyla'n\u0131n pay\u0131 azal\u0131yor, Necdet Tun\xE7'un
+    ailesine hisse ayr\u0131l\u0131yor."
+  image: {fileID: 3403880114697100896, guid: 2a0847bc7b4b243a481516f2f76a2876, type: 3}
+  location: "\xC7al\u0131\u015Fma odas\u0131, kitaplar\u0131n aras\u0131ndaki dosya"
   storyRelevance: 10
   relatedNpcIds:
-  - "murat"
-  - "leyla"
-  - "kemal"
+  - murat
+  - leyla
+  - kemal

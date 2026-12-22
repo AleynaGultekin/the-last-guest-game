@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K5
   displayName: "Eski \u015Eirket Raporu"
-  description: "Baran'\u0131n arad\u0131\u011F\u0131 rapor. Selim'in y\u0131llar \u00F6nce haz\u0131rlatt\u0131\u011F\u0131 \u015Firket raporu."
-  location: "\u00C7al\u0131\u015Fma odas\u0131"
+  description: "Baran'\u0131n arad\u0131\u011F\u0131 rapor. Selim'in y\u0131llar
+    \xF6nce haz\u0131rlatt\u0131\u011F\u0131 \u015Firket raporu."
+  image: {fileID: 1973733341162399087, guid: 5b676767ec5404015b01606e2ab40753, type: 3}
+  location: "\xC7al\u0131\u015Fma odas\u0131"
   storyRelevance: 5
   relatedNpcIds:
-  - "baran"
+  - baran

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: EV_K7
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K7
-  displayName: "Kemal'in Eski Mektubu"
-  description: "Kemal'in y\u0131llar \u00F6nce Selim'e yazd\u0131\u011F\u0131 bir mektup."
-  location: "K\u00FCt\u00FCphane, eski kitaplar\u0131n aras\u0131"
+  displayName: Kemal'in Eski Mektubu
+  description: "Kemal'in y\u0131llar \xF6nce Selim'e yazd\u0131\u011F\u0131 bir mektup."
+  image: {fileID: -744741700255046630, guid: de353185b573a4e01828730e97d784cd, type: 3}
+  location: "K\xFCt\xFCphane, eski kitaplar\u0131n aras\u0131"
   storyRelevance: 4
   relatedNpcIds:
-  - "kemal"
+  - kemal

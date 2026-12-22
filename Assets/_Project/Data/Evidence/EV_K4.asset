@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: EV_K4
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Evidence.EvidenceData
   evidenceId: K4
-  displayName: "Vak\u0131f Hesap \u00D6zeti"
-  description: "Murat'\u0131n imzas\u0131yla yap\u0131lm\u0131\u015F, tutars\u0131z para \u00E7ekimleri."
-  location: "Murat'\u0131n evrak \u00E7antas\u0131, salon"
+  displayName: "Vak\u0131f Hesap \xD6zeti"
+  description: "Murat'\u0131n imzas\u0131yla yap\u0131lm\u0131\u015F, tutars\u0131z
+    para \xE7ekimleri."
+  image: {fileID: 242522408215904502, guid: 7daf7f3e641f34e328683d3b03ceced5, type: 3}
+  location: "Murat'\u0131n evrak \xE7antas\u0131, salon"
   storyRelevance: 7
   relatedNpcIds:
-  - "murat"
+  - murat
