@@ -32090,7 +32090,7 @@ MonoBehaviour:
   - "Malikaneye gir. Kemal'in neden \xE7a\u011Fr\u0131ld\u0131\u011F\u0131n\u0131
     \xF6\u011Fren."
   - Kemal'i ve Selim'i bul.
-  - "Selim'in nerede oldu\u011Funu \xF6\u011Fren. Konuklarla konu\u015F."
+  - "Selim ortadan kayboldu. Konuklarla konu\u015F, onu en son kim g\xF6rd\xFC \xF6\u011Fren."
   - "\xC7al\u0131\u015Fma odas\u0131n\u0131 ve k\xFCt\xFCphaneyi ara\u015Ft\u0131r.
     \u0130ki kan\u0131t zincirini tamamla."
   - "Su\xE7luyu belirle. Salondaki sarka\xE7l\u0131 saatin \xF6n\xFCne git."
@@ -32154,6 +32154,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: afeab9b634ba463d947e1c1e5d0ffa20, type: 2}
   - {fileID: 11400000, guid: caccfc01e191476abce69a4f69bc8ffe, type: 2}
   - {fileID: 11400000, guid: 312de7cd28d4434dbb9a276538eaca21, type: 2}
+  introQuestion: {fileID: 0}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -39684,6 +39685,7 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: fce57e4d9e6d42ad8bc163496f52bb63, type: 2}
   - {fileID: 11400000, guid: 3c6ed176474d4d89b0de25ab77b4949f, type: 2}
+  introQuestion: {fileID: 0}
   encounters:
   - {fileID: 11400000, guid: 07e897a77d7f44b29c491384eb59ec06, type: 2}
   talkCondition:
@@ -40302,6 +40304,7 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: 4648d845625d4c62b4bc4a0b66ffa742, type: 2}
   - {fileID: 11400000, guid: 4f43c078e4c147fb850961f4e52feb27, type: 2}
+  introQuestion: {fileID: 0}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -46913,6 +46916,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueNPC
   profile: {fileID: 11400000, guid: a4b2bc6a059a49d890ac70abdb660a65, type: 2}
   questions: []
+  introQuestion: {fileID: 0}
   encounters:
   - {fileID: 11400000, guid: c5287073199741c88d4c01b1a192f2c5, type: 2}
   talkCondition:
@@ -51968,6 +51972,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: afeab9b634ba463d947e1c1e5d0ffa20, type: 2}
   - {fileID: 11400000, guid: caccfc01e191476abce69a4f69bc8ffe, type: 2}
   - {fileID: 11400000, guid: 312de7cd28d4434dbb9a276538eaca21, type: 2}
+  introQuestion: {fileID: 11400000, guid: 5608ffaab37bb43a098b2b5982a9cb61, type: 2}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -55456,6 +55461,8 @@ MonoBehaviour:
   chains:
   - {fileID: 11400000, guid: d733023289db4c0f9d9d88fb2b4c1a60, type: 2}
   - {fileID: 11400000, guid: f1c3823bc3fd4884b955e475240fb436, type: 2}
+  chapterWhenAllComplete: 5
+  minChapterToAdvance: 4
 --- !u!114 &1113626926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61335,6 +61342,7 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: af3e4967ee0f42a69375919ba63aeb23, type: 2}
   - {fileID: 11400000, guid: 1df34866fd1c41c0af4ddf0ab3558d2a, type: 2}
+  introQuestion: {fileID: 0}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -97244,6 +97252,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c6df599c366346ecab9751ccfbd9ef65, type: 2}
   - {fileID: 11400000, guid: cb7c2b53dd90414897cb8b7f1b863409, type: 2}
   - {fileID: 11400000, guid: 3c9fe972937748acb9423059c1652944, type: 2}
+  introQuestion: {fileID: 0}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -111576,6 +111585,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Accusation.AccusationPoint
   promptText: "E \u2013 Su\xE7luyu belirle"
   chapterOnUse: 5
+  requiredChapter: 5
+  notReadyPrompt: "Hen\xFCz haz\u0131r de\u011Filim\u2026 \xD6nce iki kan\u0131t
+    zincirini tamamlamal\u0131y\u0131m."
 --- !u!65 &1689600460
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -119137,6 +119149,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9a85033f227d44dbac91424ab2652db8, type: 2}
   - {fileID: 11400000, guid: e6d8ef0434174cbb91b84a56ae1bc7f5, type: 2}
   - {fileID: 11400000, guid: 2c935f1352b14d8b8136a129cd73a919, type: 2}
+  introQuestion: {fileID: 11400000, guid: 6b7fa9d65e1a04174bb47158799c5e25, type: 2}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -140821,6 +140834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.DialogueNPC
   profile: {fileID: 11400000, guid: 2e923c07437c4caea6d95024f7ec171b, type: 2}
   questions: []
+  introQuestion: {fileID: 0}
   encounters: []
   talkCondition:
     minChapter: 0

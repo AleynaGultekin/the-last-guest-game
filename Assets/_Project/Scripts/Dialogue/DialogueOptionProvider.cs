@@ -10,6 +10,15 @@ namespace TheLastGuest.Dialogue
         public static List<DialogueQuestion> GetAvailableQuestions(DialogueNPC npc, int maxCount)
         {
             List<DialogueQuestion> result = new List<DialogueQuestion>();
+
+            // Tanışma sorusu (örn. "Kimsiniz?") sorulmadan diğer sorular çıkmaz
+            DialogueQuestion intro = npc.IntroQuestion;
+            if (intro != null && !StoryFlags.Instance.Has(StoryFlagIds.Asked(intro.questionId)))
+            {
+                result.Add(intro);
+                return result;
+            }
+
             foreach (DialogueQuestion q in npc.Questions)
             {
                 if (q == null) continue;

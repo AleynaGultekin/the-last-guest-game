@@ -12,6 +12,8 @@ namespace TheLastGuest.Dialogue
     {
         [SerializeField] private NPCProfile profile;
         [SerializeField] private List<DialogueQuestion> questions = new List<DialogueQuestion>();
+        [Tooltip("Doluysa ilk konuşmada sadece bu soru çıkar (örn. 'Kimsiniz?'); sorulunca diğer sorular açılır")]
+        [SerializeField] private DialogueQuestion introQuestion;
         [Tooltip("Şartı sağlanan ilk karşılaşma, normal sorulardan önce başlar")]
         [SerializeField] private List<DialogueEncounter> encounters = new List<DialogueEncounter>();
         [Tooltip("Bu şart sağlanmazsa NPC konuşmaz, sadece kısa bir söz (bark) söyler")]
@@ -19,6 +21,7 @@ namespace TheLastGuest.Dialogue
 
         public NPCProfile Profile => profile;
         public IReadOnlyList<DialogueQuestion> Questions => questions;
+        public DialogueQuestion IntroQuestion => introQuestion;
         public bool CanTalk => talkCondition.IsMet();
 
         // DialogueManager doldurur: 2 soru sonrası bekleme (GDD 4.6)

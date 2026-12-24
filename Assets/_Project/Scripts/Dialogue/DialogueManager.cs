@@ -144,8 +144,10 @@ namespace TheLastGuest.Dialogue
                     yield break;
                 }
 
+                bool askedIntro = false;
                 if (chosenIndex < pool.Count)
                 {
+                    askedIntro = pool[chosenIndex] == currentNpc.IntroQuestion;
                     yield return AskQuestion(pool[chosenIndex]);
                 }
                 else
@@ -155,7 +157,7 @@ namespace TheLastGuest.Dialogue
 
                 if (conversationOver) yield break;
 
-                questionsThisTalk++;
+                if (!askedIntro) questionsThisTalk++;   // "Kimsiniz?" soru sınırına sayılmaz
                 if (questionsThisTalk >= maxQuestionsPerTalk)
                 {
                     yield return Say(currentNpc.Profile.closingLine, "calm");
