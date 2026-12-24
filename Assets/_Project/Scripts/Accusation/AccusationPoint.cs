@@ -9,11 +9,17 @@ namespace TheLastGuest.Accusation
     {
         [SerializeField] private string promptText = "E – Suçluyu belirle";
         [SerializeField, Range(1, 5)] private int chapterOnUse = 5;
+        [Tooltip("Bu bölümden önce saat kilitli")]
+        [SerializeField, Range(1, 5)] private int requiredChapter = 5;
+        [SerializeField] private string notReadyPrompt = "Henüz hazır değilim… Önce iki kanıt zincirini tamamlamalıyım.";
 
-        public string GetPromptText() => promptText;
+        private bool Ready => ChapterManager.Instance == null || ChapterManager.Instance.CurrentChapter >= requiredChapter;
+
+        public string GetPromptText() => Ready ? promptText : notReadyPrompt;
 
         public void Interact(GameObject interactor)
         {
+            if (!Ready) return;
             if (ChapterManager.Instance != null) ChapterManager.Instance.SetChapter(chapterOnUse);
             AccusationController.Instance.Begin();
         }

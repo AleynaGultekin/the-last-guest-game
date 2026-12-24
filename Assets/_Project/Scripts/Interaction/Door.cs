@@ -21,6 +21,14 @@ namespace TheLastGuest.Interaction
         [SerializeField] private string requiredFlag = "";
         [SerializeField] private string lockedMessage = "Kilitli";
 
+        [Header("Kilitliyken özel yazı (boşsa hep Kilitli yazar)")]
+        [Tooltip("Şart sağlanınca ve olay bitmeden gösterilir, örn. 'İçeriden sesler geliyor…'")]
+        [SerializeField] private string eventMessage = "";
+        [Tooltip("Özel yazının çıkması için şart (tartışma olayının şartıyla aynı yap)")]
+        [SerializeField] private StoryCondition eventCondition = new StoryCondition();
+        [Tooltip("Bu bayrak gelince olay bitmiş sayılır ve tekrar Kilitli yazar (örn. heardStudyArgument)")]
+        [SerializeField] private string eventDoneFlag = "";
+
         private bool isOpen;
         private bool isMoving;
         private Quaternion closedRotation;
@@ -35,6 +43,11 @@ namespace TheLastGuest.Interaction
             !string.IsNullOrEmpty(requiredFlag) &&
             (StoryFlags.Instance == null || !StoryFlags.Instance.Has(requiredFlag));
 
+        private bool ShowEventMessage =>
+            !string.IsNullOrEmpty(eventMessage) &&
+            eventCondition.IsMet() &&
+            (string.IsNullOrEmpty(eventDoneFlag) || StoryFlags.Instance == null || !StoryFlags.Instance.Has(eventDoneFlag));
+
         private void Awake()
         {
             closedRotation = transform.localRotation;
@@ -42,7 +55,7 @@ namespace TheLastGuest.Interaction
 
         public string GetPromptText()
         {
-            if (IsLocked) return lockedMessage;
+            if (IsLocked) return ShowEventMessage ? eventMessage : lockedMessage;
             return isOpen ? "E – Kapat" : "E – Aç";
         }
 

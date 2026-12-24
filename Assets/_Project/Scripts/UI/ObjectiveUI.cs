@@ -23,6 +23,11 @@ namespace TheLastGuest.UI
             "Suçluyu belirle. Salondaki sarkaçlı saatin önüne git.",
         };
 
+        /// <summary>Bölüm yazısı gösterilirken ya da sırada beklerken true (iç ses bunu bekler).</summary>
+        public static bool BannerBusy { get; private set; }
+
+        private void OnDestroy() { BannerBusy = false; }
+
         private void Start()
         {
             bannerGroup.alpha = 0f;
@@ -37,18 +42,24 @@ namespace TheLastGuest.UI
             if (showBanner)
             {
                 StopAllCoroutines();
+                BannerBusy = true;
                 StartCoroutine(Banner($"Bölüm {chapter}\n<size=70%>{objectives[i]}</size>"));
             }
         }
 
         private IEnumerator Banner(string text)
         {
+            bannerGroup.alpha = 0f;
+            // Davetiye / kanıt paneli açıkken bekle, kapanınca göster
+            yield return null;
+            while (IntroLetterUI.IsBlocking || EvidenceViewerUI.IsBlocking) yield return null;
             bannerLabel.text = text;
             for (float t = 0; t < 0.4f; t += Time.unscaledDeltaTime) { bannerGroup.alpha = t / 0.4f; yield return null; }
             bannerGroup.alpha = 1f;
             yield return new WaitForSecondsRealtime(bannerSeconds);
             for (float t = 0; t < 0.6f; t += Time.unscaledDeltaTime) { bannerGroup.alpha = 1f - t / 0.6f; yield return null; }
             bannerGroup.alpha = 0f;
+            BannerBusy = false;
         }
     }
 }

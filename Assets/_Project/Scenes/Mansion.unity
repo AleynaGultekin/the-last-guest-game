@@ -16434,6 +16434,16 @@ MonoBehaviour:
   requiredEvidenceId: 
   requiredFlag: enteredMansion
   lockedMessage: "G\xF6revli kap\u0131y\u0131 tutuyor"
+  eventMessage: 
+  eventCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  eventDoneFlag: 
 --- !u!4 &398569393
 Transform:
   m_ObjectHideFlags: 0
@@ -44190,7 +44200,18 @@ MonoBehaviour:
   noiseRadius: 4
   requiredEvidenceId: 
   requiredFlag: hasStudyKey
-  lockedMessage: "\u0130\xE7eriden sesler geliyor..."
+  lockedMessage: Kilitli
+  eventMessage: "\u0130\xE7eriden ses geliyor\u2026"
+  eventCondition:
+    minChapter: 2
+    maxChapter: 2
+    requiredFlags:
+    - heardMuratName
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  eventDoneFlag: heardStudyArguments
 --- !u!4 &1005955583
 Transform:
   m_ObjectHideFlags: 0
@@ -91676,6 +91697,16 @@ MonoBehaviour:
   requiredEvidenceId: 
   requiredFlag: 
   lockedMessage: Kilitli
+  eventMessage: 
+  eventCondition:
+    minChapter: 0
+    maxChapter: 0
+    requiredFlags: []
+    requiredAnyFlags: []
+    forbiddenFlags: []
+    requiredEvidence: []
+    requiredAnyEvidence: []
+  eventDoneFlag: 
 --- !u!4 &1478896623
 Transform:
   m_ObjectHideFlags: 0
@@ -110897,8 +110928,12 @@ MonoBehaviour:
     requiredAnyEvidence: []
   lines:
   - speaker: "\u0130\xE7 ses"
-    text: "Buraya girmem gerekiyor. Kemal'in neden \xE7a\u011Fr\u0131ld\u0131\u011F\u0131n\u0131
-      \xF6\u011Frenmeliyim. Ama davetli de\u011Filim."
+    text: "Kemal Amca\u2026 Onu \xE7ocuklu\u011Fumdan beri tan\u0131r\u0131m; Selim
+      Bey'in eski i\u015F orta\u011F\u0131, ailenin en eski dostu."
+    seconds: 5
+  - speaker: "\u0130\xE7 ses"
+    text: "Ben davetli de\u011Filim; g\xF6revlilere yakalanmadan i\xE7eri girip onu
+      bulmal\u0131y\u0131m."
     seconds: 5
   setFlagsWhenDone: []
   mustStayInZone: 0
@@ -148604,12 +148639,36 @@ PrefabInstance:
       value: Door_Study
       objectReference: {fileID: 0}
     - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: eventMessage
+      value: "\u0130\xE7eriden ses geliyor\u2026"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: requiredFlag
       value: hasStudyKey
       objectReference: {fileID: 0}
     - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: eventDoneFlag
+      value: heardStudyArgument
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: lockedMessage
-      value: "\u0130\xE7eriden sesler geliyor..."
+      value: Kilitli
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: eventCondition.maxChapter
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: eventCondition.minChapter
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: eventCondition.requiredFlags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: 'eventCondition.requiredFlags.Array.data[0]'
+      value: heardMuratName
       objectReference: {fileID: 0}
     - target: {fileID: 6754889666088886025, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: m_LocalScale.x
