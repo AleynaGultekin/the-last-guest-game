@@ -25,8 +25,13 @@ namespace TheLastGuest.UI
         private TMP_Text title;
         private TMP_Text body;
         private bool open;
+        private static EvidenceViewerUI inst;
+        /// <summary>Kanıt paneli açıkken ya da açılmayı beklerken true (iç ses bunu bekler).</summary>
+        public static bool IsBlocking => inst != null && (inst.open || inst.queue.Count > 0);
         private bool subscribed;
         private float openedAt;
+
+        private void Awake() { inst = this; }
 
         private void Start()
         {
@@ -36,6 +41,7 @@ namespace TheLastGuest.UI
 
         private void OnDestroy()
         {
+            if (inst == this) inst = null;
             if (subscribed && EvidenceManager.Instance != null)
                 EvidenceManager.Instance.OnEvidenceCollected -= HandleEvidence;
         }

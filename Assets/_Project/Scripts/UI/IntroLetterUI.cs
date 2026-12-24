@@ -28,6 +28,8 @@ namespace TheLastGuest.UI
         [SerializeField] private Color inkColor = new Color(0.18f, 0.12f, 0.08f, 1f);
 
         private static bool shownThisSession;
+        /// <summary>Davetiye henüz gösterilmediyse ya da açıksa true (iç ses bunu bekler).</summary>
+        public static bool IsBlocking { get; private set; }
         private GameObject root;
         private bool open;
         private float openedAt;
@@ -36,6 +38,7 @@ namespace TheLastGuest.UI
         private void Start()
         {
             startedAt = Time.unscaledTime;
+            IsBlocking = !shownThisSession;
             Build();
         }
 
@@ -68,9 +71,12 @@ namespace TheLastGuest.UI
             if (GameManager.Instance != null) GameManager.Instance.SetState(GameState.Dialogue);
         }
 
+        private void OnDestroy() { IsBlocking = false; }
+
         private void Hide()
         {
             open = false;
+            IsBlocking = false;
             root.SetActive(false);
             if (GameManager.Instance != null && GameManager.Instance.State == GameState.Dialogue)
                 GameManager.Instance.SetState(GameState.Playing);

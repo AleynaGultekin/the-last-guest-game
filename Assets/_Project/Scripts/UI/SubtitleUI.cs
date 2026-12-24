@@ -52,6 +52,9 @@ namespace TheLastGuest.UI
         {
             while (queue.Count > 0)
             {
+                // Kanıt paneli / davetiye açıkken iç sesi beklet; kapanınca göster
+                yield return null;
+                while (EvidenceViewerUI.IsBlocking || IntroLetterUI.IsBlocking) yield return null;
                 var (speaker, text, seconds) = queue.Dequeue();
                 string line = string.IsNullOrEmpty(speaker) ? text : $"<color=#E8C46A>{speaker}:</color> {text}";
                 label.text = waitForKey ? line + continueHint : line;
