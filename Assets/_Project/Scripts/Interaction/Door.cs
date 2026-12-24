@@ -15,6 +15,13 @@ namespace TheLastGuest.Interaction
         [Tooltip("Kapı açılıp kapanırken kaç metreden duyulur (0 = sessiz)")]
         [SerializeField] private float noiseRadius = 4f;
 
+        [Header("Ses (isteğe bağlı)")]
+        [SerializeField] private AudioClip openSound;
+        [SerializeField] private AudioClip closeSound;
+        [Tooltip("Kilitliyken E'ye basınca (kapı kolu sesi)")]
+        [SerializeField] private AudioClip lockedSound;
+        [SerializeField, Range(0f, 1f)] private float soundVolume = 0.8f;
+
         [Header("Kilit (boş bırakılırsa kilitsiz)")]
         [SerializeField] private string requiredEvidenceId = "";
         [Tooltip("Doluysa bu hikâye bayrağı olana kadar kilitli (örn. hasStudyKey)")]
@@ -61,9 +68,20 @@ namespace TheLastGuest.Interaction
 
         public void Interact(GameObject interactor)
         {
-            if (isMoving || IsLocked) return;
+            if (isMoving) return;
+            if (IsLocked)
+            {
+                PlaySound(lockedSound);
+                return;
+            }
+            PlaySound(isOpen ? closeSound : openSound);
             NoiseSystem.Emit(transform.position, noiseRadius);   // Yakındaki NPC'ler kapı sesini duyar
             StartCoroutine(Rotate(!isOpen));
+        }
+
+        private void PlaySound(AudioClip clip)
+        {
+            if (clip != null) AudioSource.PlayClipAtPoint(clip, transform.position, soundVolume);
         }
 
         private IEnumerator Rotate(bool open)

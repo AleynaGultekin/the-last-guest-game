@@ -3151,6 +3151,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Service
       objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
     - target: {fileID: 6754889666088886025, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9746184
@@ -10995,6 +11007,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7905017531879916389, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
       insertIndex: -1
       addedObject: {fileID: 286570670}
+    - targetCorrespondingSourceObject: {fileID: 7905017531879916389, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 286570673}
+    - targetCorrespondingSourceObject: {fileID: 7905017531879916389, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 286570672}
   m_SourcePrefab: {fileID: 100100000, guid: b070d45e668144ba29bd1df5d3020740, type: 3}
 --- !u!114 &286570663 stripped
 MonoBehaviour:
@@ -11069,6 +11087,122 @@ MonoBehaviour:
   sprintNoiseRadius: 6
   emitInterval: 0.5
   minSpeed: 1
+--- !u!114 &286570672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286570666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f99201ac5143b4dfcbac0895c536a5c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Player.Footsteps
+  movement: {fileID: 0}
+  stepSounds:
+  - {fileID: 8300000, guid: d725d962a24554c3197ec6e69f8b2c72, type: 3}
+  walkInterval: 0.5
+  sprintInterval: 0.32
+  minSpeed: 0.5
+  volume: 0.5
+--- !u!82 &286570673
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286570666}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &286722847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15931,6 +16065,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Corridor
       objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
     - target: {fileID: 6754889666088886025, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.93401134
@@ -16431,6 +16577,10 @@ MonoBehaviour:
   openAngle: -95
   openDuration: 0.6
   noiseRadius: 4
+  openSound: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+  closeSound: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+  lockedSound: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
+  soundVolume: 0.8
   requiredEvidenceId: 
   requiredFlag: enteredMansion
   lockedMessage: "G\xF6revli kap\u0131y\u0131 tutuyor"
@@ -44201,6 +44351,10 @@ MonoBehaviour:
   openAngle: -95
   openDuration: 0.6
   noiseRadius: 4
+  openSound: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+  closeSound: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+  lockedSound: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
+  soundVolume: 0.8
   requiredEvidenceId: 
   requiredFlag: hasStudyKey
   lockedMessage: Kilitli
@@ -44551,6 +44705,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_LivingRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
     - target: {fileID: 6754889666088886025, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5085043
@@ -51531,6 +51697,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Library
       objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
     - target: {fileID: 6754889666088886025, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9746181
@@ -55359,6 +55537,8 @@ GameObject:
   - component: {fileID: 1113626932}
   - component: {fileID: 1113626933}
   - component: {fileID: 1113626934}
+  - component: {fileID: 1113626936}
+  - component: {fileID: 1113626935}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -55708,6 +55888,118 @@ MonoBehaviour:
   paperColor: {r: 0.93, g: 0.89, b: 0.8, a: 1}
   inkColor: {r: 0.16, g: 0.12, b: 0.09, a: 1}
   inputDelay: 0.3
+--- !u!114 &1113626935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113626919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b9b7482586242ea89d7f7544e984c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Environment.BackgroundMusic
+  music: {fileID: 0}
+  volume: 0.25
+  fadeInSeconds: 3
+--- !u!82 &1113626936
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113626919}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!65 &1113965039
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -91702,6 +91994,10 @@ MonoBehaviour:
   openAngle: -95
   openDuration: 0.6
   noiseRadius: 4
+  openSound: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+  closeSound: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+  lockedSound: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
+  soundVolume: 0.8
   requiredEvidenceId: 
   requiredFlag: 
   lockedMessage: Kilitli
@@ -104721,6 +105017,18 @@ PrefabInstance:
       value: Door_Basement
       objectReference: {fileID: 0}
     - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: requiredFlag
       value: 
       objectReference: {fileID: 0}
@@ -113616,6 +113924,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1710186168}
+  - component: {fileID: 1710186169}
+  - component: {fileID: 1710186170}
   m_Layer: 0
   m_Name: Crowd
   m_TagString: Untagged
@@ -113658,6 +113968,118 @@ Transform:
   - {fileID: 1754038367}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1710186169
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1710186167}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: adc480f32632d44d5a53e9efcdfe6561, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.4
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 5
+  MaxDistance: 25
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1710186170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1710186167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d395690bd7414692badce91218681dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Environment.ChapterAudio
+  startChapter: 2
+  volume: 0.2
+  fadeInSeconds: 3
 --- !u!1 &1710568290
 GameObject:
   m_ObjectHideFlags: 0
@@ -148652,6 +149074,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Study
       objectReference: {fileID: 0}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 9ba05ad810fc6455bbdc61aae357d46a, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: closeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91576ed66a43a4a0e8082666c651e1d3, type: 3}
+    - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
+      propertyPath: lockedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b37d3b9035bb0415db5fc65948dbaf10, type: 3}
     - target: {fileID: 3976393959347592334, guid: ecbe4c3032dca415cbbf8d626b17e659, type: 3}
       propertyPath: eventMessage
       value: "\u0130\xE7eriden ses geliyor\u2026"
