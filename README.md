@@ -49,6 +49,7 @@ All third-party assets used in this project are listed below. License abbreviati
 | Wine Barrels with Shelf | jellystuff | CC BY-SA | https://sketchfab.com/3d-models/0269ed15af394684977a1f9f45484077 |
 | Wine cabinet x3 | Tom Bombadil (recursivedude) | CC BY | https://sketchfab.com/3d-models/59cac981d741429f92642343c1594806 |
 | Wooden Barrels of Wine and TNT Gunpowder | Incg5764 | CC BY | https://sketchfab.com/3d-models/1c0e496624dc4c6986f309ca9aadffa7 |
+| bush | name213478 | CC BY | https://sketchfab.com/3d-models/2689132ccb5847c786e179f2d0d2452d |
 
 ### Characters and Animations
 
@@ -63,6 +64,7 @@ All third-party assets used in this project are listed below. License abbreviati
 | Door open | Pixabay | Pixabay Content License | https://pixabay.com/sound-effects/open-door-stock-sfx-454246/ |
 | Footsteps | Pixabay | Pixabay Content License | https://pixabay.com/sound-effects/household-indoor-footsteps-6385/ |
 | Crowd murmur ("Posh dinner party") | 7by7 (Freesound) | CC0 | https://freesound.org/people/7by7/sounds/72848/ |
+| Bush rustle ("Footsteps on the leaves, autumn, city, park") | SSPsurvival (Pixabay) | Pixabay Content License | https://pixabay.com/sound-effects/nature-footsteps-on-the-leaves-autumn-city-park-248352/ |
 
 ### Music
 
