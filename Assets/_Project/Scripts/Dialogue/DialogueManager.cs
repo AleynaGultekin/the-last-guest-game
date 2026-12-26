@@ -52,6 +52,7 @@ namespace TheLastGuest.Dialogue
         private bool conversationOver;
         private bool endChosenByPlayer;
         private int chosenIndex;
+        private string freeQuestion;   // S21: oyuncunun kendi yazdığı soru (yoksa null)
 
         private ILLMService Llm => llmService;
         private bool LlmReady => llmService != null && Llm.IsAvailable;
@@ -136,16 +137,20 @@ namespace TheLastGuest.Dialogue
                 if (hasFollowUp) labels.Add(pendingFollowUp);
                 labels.Add(endConversationText);
 
-                yield return Choose(labels);
+                yield return ChooseOrType(labels);
 
-                if (chosenIndex == labels.Count - 1)
+                if (freeQuestion == null && chosenIndex == labels.Count - 1)
                 {
                     endChosenByPlayer = true;
                     yield break;
                 }
 
                 bool askedIntro = false;
-                if (chosenIndex < pool.Count)
+                if (freeQuestion != null)
+                {
+                    yield return AskFollowUp(freeQuestion);   // S21: yazılan soru yapay zekâya gider
+                }
+                else if (chosenIndex < pool.Count)
                 {
                     askedIntro = pool[chosenIndex] == currentNpc.IntroQuestion;
                     yield return AskQuestion(pool[chosenIndex]);
@@ -334,6 +339,17 @@ namespace TheLastGuest.Dialogue
         {
             OnNpcLine?.Invoke(currentNpc.Profile.npcId, emotion);
             yield return ui.TypeLine(text);
+        }
+
+        // S21: Seçenekleri gösterir ve altına yazı kutusu ekler. Oyuncu ya bir seçenek seçer ya da kendi sorusunu yazar.
+        private IEnumerator ChooseOrType(List<string> labels)
+        {
+            chosenIndex = -1;
+            freeQuestion = null;
+            ui.ShowOptions(labels, index => chosenIndex = index);
+            ui.ShowFreeInput(text => freeQuestion = text);
+            while (chosenIndex < 0 && freeQuestion == null) yield return null;
+            ui.ClearOptions();
         }
 
         private IEnumerator Choose(List<string> labels)
