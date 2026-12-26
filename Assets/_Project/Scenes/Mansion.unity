@@ -43239,6 +43239,8 @@ MonoBehaviour:
   volume: 0.7
   walkInterval: 0.6
   playerCenterHeight: 0.9
+  maxSeconds: 0.8
+  randomStart: 1
 --- !u!114 &990096430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61682,6 +61684,8 @@ MonoBehaviour:
   volume: 0.7
   walkInterval: 0.6
   playerCenterHeight: 0.9
+  maxSeconds: 0.8
+  randomStart: 1
 --- !u!114 &1153070471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64095,6 +64099,8 @@ MonoBehaviour:
   volume: 0.7
   walkInterval: 0.6
   playerCenterHeight: 0.9
+  maxSeconds: 0.8
+  randomStart: 1
 --- !u!65 &1178533996
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -103869,6 +103875,8 @@ MonoBehaviour:
   volume: 0.7
   walkInterval: 0.6
   playerCenterHeight: 0.9
+  maxSeconds: 0.8
+  randomStart: 1
 --- !u!33 &1597195092
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -121657,6 +121665,8 @@ MonoBehaviour:
   volume: 0.7
   walkInterval: 0.6
   playerCenterHeight: 0.9
+  maxSeconds: 0.3
+  randomStart: 1
 --- !u!65 &1764279936
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -148781,6 +148791,65 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.001177, y: 3.0040889, z: 0.49843714}
   m_Center: {x: 0.000000059604666, y: 1.5020444, z: -5.5197524e-22}
+--- !u!1 &2064300201
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2064300203}
+  - component: {fileID: 2064300202}
+  m_Layer: 0
+  m_Name: Hint_NerminKey
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2064300202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064300201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a3e30f45a49a426d9810b10de6fab37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TheLastGuest.Dialogue.EncounterHint
+  triggerFlags:
+  - asked:Q_NERMIN_KEY
+  - asked:OPT_NERMIN_LEAVE
+  - asked:OPT_NERMIN_SUSPECT
+  - asked:OPT_NERMIN_THREAT
+  requiredEvidence: D2
+  skipIfFlag: hasStudyKey
+  speaker: "\u0130\xE7 ses"
+  lines:
+  - "Nermin anahtar\u0131 \xF6ylece vermeyecek\u2026 Onu ikna edecek bir \u015Feye
+    ihtiyac\u0131m var."
+  - "Acaba bu gece \xE7al\u0131\u015Fma odas\u0131n\u0131n yak\u0131nlar\u0131nda
+    birini g\xF6ren oldu mu?"
+  secondsPerLine: 4.5
+  showOnlyOnce: 1
+--- !u!4 &2064300203
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064300201}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 28.1279, y: 0.7234, z: 4.22913}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2070012051
 GameObject:
   m_ObjectHideFlags: 0
@@ -153258,3 +153327,4 @@ SceneRoots:
   - {fileID: 1868288830}
   - {fileID: 812351188}
   - {fileID: 1710186168}
+  - {fileID: 2064300203}
