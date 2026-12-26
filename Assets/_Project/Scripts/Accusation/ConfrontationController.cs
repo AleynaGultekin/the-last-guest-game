@@ -13,8 +13,22 @@ namespace TheLastGuest.Accusation
     {
         public string speaker;
         [TextArea(2, 4)] public string text;
+        [Tooltip("Doluysa bu satır sadece bu kanıt (örn. K6) toplandıysa söylenir")]
+        public string onlyIfHas;
+        [Tooltip("Doluysa bu satır sadece bu kanıt toplanmadıysa söylenir")]
+        public string onlyIfMissing;
         public ConfrontationLine() { }
         public ConfrontationLine(string speaker, string text) { this.speaker = speaker; this.text = text; }
+        public ConfrontationLine(string speaker, string text, string onlyIfHas, string onlyIfMissing)
+        { this.speaker = speaker; this.text = text; this.onlyIfHas = onlyIfHas; this.onlyIfMissing = onlyIfMissing; }
+
+        public bool ShouldPlay()
+        {
+            EvidenceManager em = EvidenceManager.Instance;
+            if (!string.IsNullOrEmpty(onlyIfHas) && (em == null || !em.HasEvidence(onlyIfHas))) return false;
+            if (!string.IsNullOrEmpty(onlyIfMissing) && em != null && em.HasEvidence(onlyIfMissing)) return false;
+            return true;
+        }
     }
 
     [Serializable]
@@ -114,6 +128,54 @@ namespace TheLastGuest.Accusation
         };
         [SerializeField, TextArea(2, 4)] private string epilogueB = "Selim Varol'un cesedi üç gün sonra bulundu.";
 
+        [Header("Sonda Kemal'le konuşma (final ekranından önce)")]
+        [SerializeField] private ConfrontationLine[] kemalMotive =
+        {
+            new ConfrontationLine("Kemal", "Demek Murat... Yıllarca Selim'in sağ kolu oldu. Vakfın her kuruşu onun elinden geçiyordu."),
+            new ConfrontationLine("Sen", "Yeni vasiyet bağımsız denetim istiyordu. Denetim gelseydi vakıftan çektiği paralar ortaya çıkacaktı."),
+        };
+
+        // Kemal'in açıkladıkları toplanan isteğe bağlı kanıtlara göre değişir:
+        // K3 yeni vasiyet, K6 yangın fotoğrafı (Kemal itiraf eder ve tutuklanır), K7 Kemal'in mektubu.
+        // Her satırın "Only If Has / Only If Missing" alanı var.
+        [SerializeField] private ConfrontationLine[] kemalReveal =
+        {
+            new ConfrontationLine("Sen", "Necdet Tunç'u tanıyordunuz. Yeni vasiyette onun ailesine bir pay ayrılmış. Kim bu aile?", "K3", ""),
+            new ConfrontationLine("Kemal", "Sensin, evlat.", "K3", ""),
+            new ConfrontationLine("Sen", "Kütüphanedeki o yangın fotoğrafı... O gece üçünüz de oradaydınız.", "K6", ""),
+            new ConfrontationLine("Kemal", "Evet. 1998'deki o yangında baban Necdet hayatını kaybetti. Şirketi Selim aldı. Olanları hep birlikte örtbas ettik: Selim, Murat ve ben.", "K6", ""),
+            new ConfrontationLine("Kemal", "Baban Necdet'ti. Selim'in eski ortağıydı. Gerisini bana sorma, evlat.", "K3", "K6"),
+            new ConfrontationLine("Kemal", "Sen o zaman çok küçüktün. Annen seni alıp şehirden gitti. Ben de yıllarca uzaktan göz kulak oldum.", "K3", ""),
+            new ConfrontationLine("Sen", "Selim'in size yazdığı mektubu gördüm. O yüzden geldim. Davetli bile değildim."),
+            new ConfrontationLine("Kemal", "Biliyorum. Seni çağırmadım ama geleceğini tahmin etmeliydim. Selim o mektupta sonunda gerçeği anlatacağını yazıyordu. Murat ondan önce davrandı."),
+            new ConfrontationLine("Sen", "Bu evde sizin bir mektubunuzu da buldum. Mart 1999. Selim'e yazmışsınız.", "K7", ""),
+            new ConfrontationLine("Kemal", "O mektubu Selim'e gönderdim. Hiç cevap gelmedi. Önemsemediğini düşündüm... Demek yıllarca saklamış.", "K7", ""),
+            new ConfrontationLine("Kemal", "Bu sefer susmayacağım. Polise o geceyi de anlatacağım. Beni de götürsünler.", "K6", ""),
+            new ConfrontationLine("Sen", "Babam...", "K3", ""),
+            new ConfrontationLine("Kemal", "Neyi anlatacağını artık hiç öğrenemeyeceğiz. Bazı şeyler geçmişte kalsa daha iyi.", "", "K3"),
+        };
+
+        [SerializeField] private ConfrontationLine[] kemalEndA =
+        {
+            new ConfrontationLine("Kemal", "Selim'i buldun, katilini de buldun. Şimdi sıra bende.", "K6", ""),
+            new ConfrontationLine("Kemal", "Selim'i buldun, katilini de buldun. Gerisini polise bırak.", "", "K6"),
+        };
+        [SerializeField] private ConfrontationLine[] kemalEndB =
+        {
+            new ConfrontationLine("Kemal", "Murat'ı yakalattın... ama Selim hâlâ ortada yok."),
+            new ConfrontationLine("Sen", "Bu evde bir yerde olmalı."),
+            new ConfrontationLine("Kemal", "Bazı sırlar bu evle birlikte gömülmek ister. Ama sen pes edecek biri değilsin; çocukken de değildin."),
+        };
+
+        [Header("Kemal itiraf ederse (K6)")]
+        [SerializeField] private ConfrontationLine[] kemalArrest =
+        {
+            new ConfrontationLine("", "Polis, Murat'la birlikte Kemal'i de gözaltına aldı.", "K6", ""),
+        };
+        [SerializeField, TextArea(1, 3)] private string kemalArrestEpilogue = "Kemal, 1998 yangınının örtbas edildiğini itiraf etti ve gözaltına alındı.";
+        [SerializeField] private string kemalArrestEvidence = "K6";
+        public const string KemalArrestedFlag = "kemalArrested";
+
         public const string EndingAFlag = "endingA";
         public const string EndingBFlag = "endingB";
 
@@ -183,15 +245,22 @@ namespace TheLastGuest.Accusation
 
             StoryFlags.Instance.Set(foundBody ? EndingAFlag : EndingBFlag);
             if (sirenSound != null) sirenSound.Play();
+            foreach (ConfrontationLine line in kemalMotive) yield return Say(line);
+            foreach (ConfrontationLine line in kemalReveal) yield return Say(line);
+            foreach (ConfrontationLine line in foundBody ? kemalEndA : kemalEndB) yield return Say(line);
+            foreach (ConfrontationLine line in kemalArrest) yield return Say(line);
+            bool kemalConfessed = EvidenceManager.Instance != null && EvidenceManager.Instance.HasEvidence(kemalArrestEvidence);
+            if (kemalConfessed) StoryFlags.Instance.Set(KemalArrestedFlag);
             ui.Close();
             GameManager.Instance.SetState(GameState.Ending);
             endingUI.Show(foundBody ? "Final A – Gerçek" : "Final B – Eksik Parça",
-                          foundBody ? epilogueA : epilogueB,
+                          (foundBody ? epilogueA : epilogueB) + (kemalConfessed ? "\n\n" + kemalArrestEpilogue : ""),
                           foundBody ? "Başarım: Selim'i buldun." : "");
         }
 
         private IEnumerator Say(ConfrontationLine line)
         {
+            if (line == null || !line.ShouldPlay()) yield break;
             waiting = true;
             ui.ShowLine(line.speaker, line.text);
             yield return new WaitWhile(() => waiting);

@@ -1308,6 +1308,9 @@ MonoBehaviour:
   continueButton: {fileID: 487268991}
   optionsContainer: {fileID: 1980949933}
   optionPrefab: {fileID: 8670176629065161567, guid: d92f09bc3bd5f492399ada12f6c5766a, type: 3}
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  kicker: "Y\xDCZLE\u015EME"
 --- !u!114 &40484412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9226,6 +9229,14 @@ MonoBehaviour:
   charactersPerSecond: 45
   waitAfterLine: 1
   continueHint: "  <size=70%><color=#BBBBBB>[Bo\u015Fluk / F / T\u0131k] devam</color></size>"
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  bgMain: {r: 0.12941177, g: 0.09019608, b: 0.07450981, a: 1}
+  bgSecond: {r: 0.1882353, g: 0.13333334, b: 0.105882354, a: 1}
+  cardBg: {r: 0.22745098, g: 0.16470589, b: 0.1254902, a: 1}
+  gold: {r: 0.7019608, g: 0.5803922, b: 0.3647059, a: 1}
+  cream: {r: 0.89411765, g: 0.8352941, b: 0.72156864, a: 1}
+  textSecond: {r: 0.6627451, g: 0.6039216, b: 0.5137255, a: 1}
 --- !u!1 &251626890
 GameObject:
   m_ObjectHideFlags: 0
@@ -12695,6 +12706,14 @@ MonoBehaviour:
   optionsContainer: {fileID: 1451413549}
   optionPrefab: {fileID: 8670176629065161567, guid: d92f09bc3bd5f492399ada12f6c5766a, type: 3}
   backButton: {fileID: 394450498}
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  bgMain: {r: 0.12941177, g: 0.09019608, b: 0.07450981, a: 1}
+  bgSecond: {r: 0.1882353, g: 0.13333334, b: 0.105882354, a: 1}
+  cardBg: {r: 0.22745098, g: 0.16470589, b: 0.1254902, a: 1}
+  gold: {r: 0.7019608, g: 0.5803922, b: 0.3647059, a: 1}
+  cream: {r: 0.89411765, g: 0.8352941, b: 0.72156864, a: 1}
+  textSecond: {r: 0.6627451, g: 0.6039216, b: 0.5137255, a: 1}
 --- !u!114 &319223290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32220,6 +32239,11 @@ MonoBehaviour:
   showSeconds: 2.5
   fadeSeconds: 0.3
   paperSound: {fileID: 0}
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  bgMain: {r: 0.12941177, g: 0.09019608, b: 0.07450981, a: 1}
+  gold: {r: 0.7019608, g: 0.5803922, b: 0.3647059, a: 1}
+  cream: {r: 0.89411765, g: 0.8352941, b: 0.72156864, a: 1}
 --- !u!114 &766072366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32263,6 +32287,12 @@ MonoBehaviour:
   maxWaitSeconds: 25
   secondsPerChar: 0.06
   continueHint: '  <size=70%><color=#BBBBBB>[F] devam</color></size>'
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  bgMain: {r: 0.12941177, g: 0.09019608, b: 0.07450981, a: 1}
+  gold: {r: 0.7019608, g: 0.5803922, b: 0.3647059, a: 1}
+  cream: {r: 0.89411765, g: 0.8352941, b: 0.72156864, a: 1}
+  textSecond: {r: 0.6627451, g: 0.6039216, b: 0.5137255, a: 1}
 --- !u!1 &769600758
 GameObject:
   m_ObjectHideFlags: 0
@@ -40455,7 +40485,7 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: 4648d845625d4c62b4bc4a0b66ffa742, type: 2}
   - {fileID: 11400000, guid: 4f43c078e4c147fb850961f4e52feb27, type: 2}
-  introQuestion: {fileID: 0}
+  introQuestion: {fileID: 11400000, guid: 26415a1df9f324341acbf3671e8ddcb2, type: 2}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -52050,6 +52080,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 998837634119311209, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 998837634119311209, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 998837634119311209, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 2475680142326601151, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -52057,6 +52099,10 @@ PrefabInstance:
     - target: {fileID: 4849557975855786619, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
       propertyPath: m_text
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5874251738861455323, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6211906953506120464, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
       propertyPath: m_Name
@@ -52112,6 +52158,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8889542416301205709, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8939357542623043916, guid: 3666b340d4b0a43de825693fa7b8424c, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -55767,6 +55817,8 @@ MonoBehaviour:
   - speaker: Murat
     text: "San\u0131r\u0131m bu gece boyunca olduk\xE7a fazla soru sordunuz. Bir
       sonuca ula\u015Ft\u0131\u011F\u0131n\u0131z\u0131 d\xFC\u015F\xFCn\xFCyorum."
+    onlyIfHas: 
+    onlyIfMissing: 
   objections:
   - objection: "Vasiyetle ne ilgim olabilir? Ben sadece avukat\u0131m."
     acceptedIds:
@@ -55783,9 +55835,13 @@ MonoBehaviour:
     - speaker: Sen
       text: "Yeni vasiyet vakf\u0131 denetime a\xE7acakt\u0131. Y\u0131llard\u0131r
         vak\u0131ftan ald\u0131klar\u0131n\u0131z ortaya \xE7\u0131kacakt\u0131."
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Murat
       text: "Ben yaln\u0131zca Selim Bey'in yanl\u0131\u015F kararlar vermesini engellemeye
         \xE7al\u0131\u015F\u0131yordum."
+      onlyIfHas: 
+      onlyIfMissing: 
   - objection: "21:15'ten beri salondayd\u0131m, herkes g\xF6rd\xFC."
     acceptedIds:
     - K2
@@ -55800,6 +55856,8 @@ MonoBehaviour:
       text: "21:15'ten beri salonda oldu\u011Funuzu s\xF6ylediniz. Ama defterde 21:30'da
         Selim'le randevunuz var. Ay\u015Fe, Selim'in sizinle tart\u0131\u015Ft\u0131ktan
         sonra odaya gitti\u011Fini g\xF6rd\xFC."
+      onlyIfHas: 
+      onlyIfMissing: 
   - objection: "\xC7al\u0131\u015Fma odas\u0131n\u0131n yak\u0131n\u0131na bile gitmedim."
     acceptedIds:
     - D3
@@ -55810,41 +55868,174 @@ MonoBehaviour:
     afterCorrect:
     - speaker: Sen
       text: "Nermin sizi 21:55'te o odadan \xE7\u0131karken g\xF6rd\xFC."
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Murat
       text: "Bu insanlar\u0131n s\xF6ylediklerine dayanarak beni su\xE7layamazs\u0131n\u0131z."
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Sen
       text: "Ben de o kap\u0131n\u0131n \xF6n\xFCndeydim. Sesinizi duydum."
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: 
       text: "(Murat'\u0131n y\xFCz ifadesi de\u011Fi\u015Fir.)"
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Murat
       text: "Y\u0131llarca onun yan\u0131nda \xE7al\u0131\u015Ft\u0131m. Her \u015Feyi
         onun i\xE7in yapt\u0131m. Ama o, b\xFCt\xFCn d\xFCzeni bir gecede de\u011Fi\u015Ftirmeye
         karar verdi."
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Sen
       text: "Bu y\xFCzden mi onu \xF6ld\xFCrd\xFCn\xFCz?"
+      onlyIfHas: 
+      onlyIfMissing: 
     - speaker: Murat
       text: "(uzun sessizlik) B\xF6yle bitmesini istememi\u015Ftim. Beni dinlemiyordu.
         Bir anl\u0131k \xF6fke... sonra her \u015Fey \xE7ok h\u0131zl\u0131 oldu."
+      onlyIfHas: 
+      onlyIfMissing: 
   finalA:
   - speaker: Sen
     text: "Selim'in nerede oldu\u011Funu da biliyorum. \xC7al\u0131\u015Fma odas\u0131ndaki
       panelin arkas\u0131nda."
+    onlyIfHas: 
+    onlyIfMissing: 
   - speaker: Murat
     text: Demek oraya kadar gittiniz...
+    onlyIfHas: 
+    onlyIfMissing: 
   - speaker: Sen
     text: "Art\u0131k saklayacak hi\xE7bir \u015Feyiniz kalmad\u0131."
+    onlyIfHas: 
+    onlyIfMissing: 
   epilogueA: "Selim Varol'un yeni vasiyeti, \xF6l\xFCm\xFCnden sonra y\xFCr\xFCrl\xFC\u011Fe
     girdi."
   finalB:
   - speaker: Sen
     text: "Selim'e ne yapt\u0131\u011F\u0131n\u0131z\u0131 biliyorum. Nerede oldu\u011Funu
       bilmiyorum ama bu gece kaybolmas\u0131n\u0131n arkas\u0131nda siz vars\u0131n\u0131z."
+    onlyIfHas: 
+    onlyIfMissing: 
   - speaker: Murat
     text: "Her \u015Feyi bildi\u011Finizi san\u0131yorsunuz. Ama bilmedi\u011Finiz
       \xE7ok \u015Fey var."
+    onlyIfHas: 
+    onlyIfMissing: 
   - speaker: Sen
     text: "Yeterince \u015Fey biliyorum."
+    onlyIfHas: 
+    onlyIfMissing: 
   epilogueB: "Selim Varol'un cesedi \xFC\xE7 g\xFCn sonra bulundu."
+  kemalMotive:
+  - speaker: Kemal
+    text: "Demek Murat... Y\u0131llarca Selim'in sa\u011F kolu oldu. Vakf\u0131n
+      her kuru\u015Fu onun elinden ge\xE7iyordu."
+    onlyIfHas: 
+    onlyIfMissing: 
+  - speaker: Sen
+    text: "Yeni vasiyet ba\u011F\u0131ms\u0131z denetim istiyordu. Denetim gelseydi
+      vak\u0131ftan \xE7ekti\u011Fi paralar ortaya \xE7\u0131kacakt\u0131."
+    onlyIfHas: 
+    onlyIfMissing: 
+  kemalReveal:
+  - speaker: Sen
+    text: "Necdet Tun\xE7'u tan\u0131yordunuz. Yeni vasiyette onun ailesine bir pay
+      ayr\u0131lm\u0131\u015F. Kim bu aile?"
+    onlyIfHas: K3
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: Sensin, evlat.
+    onlyIfHas: K3
+    onlyIfMissing: 
+  - speaker: Sen
+    text: "K\xFCt\xFCphanedeki o yang\u0131n foto\u011Fraf\u0131... O gece \xFC\xE7\xFCn\xFCz
+      de oradayd\u0131n\u0131z."
+    onlyIfHas: K6
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Evet. 1998'deki o yang\u0131nda baban Necdet hayat\u0131n\u0131 kaybetti.
+      \u015Eirketi Selim ald\u0131. Olanlar\u0131 hep birlikte \xF6rtbas ettik: Selim,
+      Murat ve ben."
+    onlyIfHas: K6
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Baban Necdet'ti. Selim'in eski orta\u011F\u0131yd\u0131. Gerisini bana
+      sorma, evlat."
+    onlyIfHas: K3
+    onlyIfMissing: K6
+  - speaker: Kemal
+    text: "Sen o zaman \xE7ok k\xFC\xE7\xFCkt\xFCn. Annen seni al\u0131p \u015Fehirden
+      gitti. Ben de y\u0131llarca uzaktan g\xF6z kulak oldum."
+    onlyIfHas: K3
+    onlyIfMissing: 
+  - speaker: Sen
+    text: "Selim'in size yazd\u0131\u011F\u0131 mektubu g\xF6rd\xFCm. O y\xFCzden
+      geldim. Davetli bile de\u011Fildim."
+    onlyIfHas: 
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Biliyorum. Seni \xE7a\u011F\u0131rmad\u0131m ama gelece\u011Fini tahmin
+      etmeliydim. Selim o mektupta sonunda ger\xE7e\u011Fi anlataca\u011F\u0131n\u0131
+      yaz\u0131yordu. Murat ondan \xF6nce davrand\u0131."
+    onlyIfHas: 
+    onlyIfMissing: 
+  - speaker: Sen
+    text: "Bu evde sizin bir mektubunuzu da buldum. Mart 1999. Selim'e yazm\u0131\u015Fs\u0131n\u0131z."
+    onlyIfHas: K7
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "O mektubu Selim'e g\xF6nderdim. Hi\xE7 cevap gelmedi. \xD6nemsemedi\u011Fini
+      d\xFC\u015F\xFCnd\xFCm... Demek y\u0131llarca saklam\u0131\u015F."
+    onlyIfHas: K7
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Bu sefer susmayaca\u011F\u0131m. Polise o geceyi de anlataca\u011F\u0131m.
+      Beni de g\xF6t\xFCrs\xFCnler."
+    onlyIfHas: K6
+    onlyIfMissing: 
+  - speaker: Sen
+    text: Babam...
+    onlyIfHas: K3
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Neyi anlataca\u011F\u0131n\u0131 art\u0131k hi\xE7 \xF6\u011Frenemeyece\u011Fiz.
+      Baz\u0131 \u015Feyler ge\xE7mi\u015Fte kalsa daha iyi."
+    onlyIfHas: 
+    onlyIfMissing: K3
+  kemalEndA:
+  - speaker: Kemal
+    text: "Selim'i buldun, katilini de buldun. \u015Eimdi s\u0131ra bende."
+    onlyIfHas: K6
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Selim'i buldun, katilini de buldun. Gerisini polise b\u0131rak."
+    onlyIfHas: 
+    onlyIfMissing: K6
+  kemalEndB:
+  - speaker: Kemal
+    text: "Murat'\u0131 yakalatt\u0131n... ama Selim h\xE2l\xE2 ortada yok."
+    onlyIfHas: 
+    onlyIfMissing: 
+  - speaker: Sen
+    text: "Bu evde bir yerde olmal\u0131."
+    onlyIfHas: 
+    onlyIfMissing: 
+  - speaker: Kemal
+    text: "Baz\u0131 s\u0131rlar bu evle birlikte g\xF6m\xFClmek ister. Ama sen pes
+      edecek biri de\u011Filsin; \xE7ocukken de de\u011Fildin."
+    onlyIfHas: 
+    onlyIfMissing: 
+  kemalArrest:
+  - speaker: 
+    text: "Polis, Murat'la birlikte Kemal'i de g\xF6zalt\u0131na ald\u0131."
+    onlyIfHas: K6
+    onlyIfMissing: 
+  kemalArrestEpilogue: "Kemal, 1998 yang\u0131n\u0131n\u0131n \xF6rtbas edildi\u011Fini
+    itiraf etti ve g\xF6zalt\u0131na al\u0131nd\u0131."
+  kemalArrestEvidence: K6
 --- !u!114 &1113626933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61635,7 +61826,7 @@ MonoBehaviour:
   questions:
   - {fileID: 11400000, guid: af3e4967ee0f42a69375919ba63aeb23, type: 2}
   - {fileID: 11400000, guid: 1df34866fd1c41c0af4ddf0ab3558d2a, type: 2}
-  introQuestion: {fileID: 0}
+  introQuestion: {fileID: 11400000, guid: 7c1589c11418c481d96cb08e66a062b5, type: 2}
   encounters: []
   talkCondition:
     minChapter: 3
@@ -117149,6 +117340,14 @@ MonoBehaviour:
   retryButton: {fileID: 700251245}
   mainMenuButton: {fileID: 972640603}
   fadeSeconds: 1.2
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  kickerText: DOSYA KAPANDI
+  bgMain: {r: 0.12941177, g: 0.09019608, b: 0.07450981, a: 1}
+  bgSecond: {r: 0.1882353, g: 0.13333334, b: 0.105882354, a: 1}
+  gold: {r: 0.7019608, g: 0.5803922, b: 0.3647059, a: 1}
+  cream: {r: 0.89411765, g: 0.8352941, b: 0.72156864, a: 1}
+  textSecond: {r: 0.6627451, g: 0.6039216, b: 0.5137255, a: 1}
 --- !u!114 &1736702303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130660,7 +130859,10 @@ MonoBehaviour:
   achievementLabel: {fileID: 2039469708}
   mainMenuButton: {fileID: 807099365}
   mainMenuScene: MainMenu
-  fadeSeconds: 1.5
+  gameName: THE LAST GUEST
+  gold: {r: 0.91, g: 0.77, b: 0.42, a: 1}
+  textColor: {r: 0.88, g: 0.85, b: 0.8, a: 1}
+  stepSeconds: 0.9
 --- !u!114 &1865055838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148038,6 +148240,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d733023289db4c0f9d9d88fb2b4c1a60, type: 2}
   - {fileID: 11400000, guid: f1c3823bc3fd4884b955e475240fb436, type: 2}
   unknownText: ???
+  headingFont: {fileID: 0}
+  bodyFont: {fileID: 0}
 --- !u!114 &2073235370
 MonoBehaviour:
   m_ObjectHideFlags: 0

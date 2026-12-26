@@ -19,11 +19,23 @@ namespace TheLastGuest.UI
         [SerializeField] private string mainMenuScene = "MainMenu";
 
         private bool isOpen;
+        private ControlsPanel controls;
         private int stateChangedFrame = -1;
 
         private void Start()
         {
             panel.SetActive(false);
+            // Kontroller butonu ve paneli (Ayarlar'ın altına)
+            controls = ControlsPanel.Create(gameObject);
+            Button controlsButton = ControlsPanel.AddMenuButton(settingsButton, settingsButton, new[] { mainMenuButton }, "Kontroller");
+            controlsButton.onClick.AddListener(() => { mainButtons.SetActive(false); controls.Open(); });
+            controls.OnClosed += () => mainButtons.SetActive(true);
+            ArchiveButtonStyle.Apply(controlsButton);
+
+            ArchiveButtonStyle.Apply(resumeButton, true);
+            ArchiveButtonStyle.Apply(settingsButton);
+            ArchiveButtonStyle.Apply(mainMenuButton);
+
             resumeButton.onClick.AddListener(Close);
             settingsButton.onClick.AddListener(() => { mainButtons.SetActive(false); settings.Open(); });
             mainMenuButton.onClick.AddListener(GoToMainMenu);
@@ -39,6 +51,7 @@ namespace TheLastGuest.UI
             if (isOpen)
             {
                 if (settings.IsOpen) settings.Close();
+                else if (controls != null && controls.IsOpen) controls.Close();
                 else Close();
             }
             else if (GameManager.Instance.State == GameState.Playing)
@@ -59,6 +72,7 @@ namespace TheLastGuest.UI
         {
             isOpen = false;
             settings.Close();
+            if (controls != null) controls.Close();
             panel.SetActive(false);
             if (GameManager.Instance.State == GameState.Paused)
                 GameManager.Instance.SetState(GameState.Playing);
