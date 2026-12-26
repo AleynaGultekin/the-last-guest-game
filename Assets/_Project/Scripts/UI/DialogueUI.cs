@@ -48,6 +48,11 @@ namespace TheLastGuest.UI
         private readonly List<GameObject> spawnedOptions = new List<GameObject>();
         private Action<int> onOptionChosen;
 
+        // Serbest soru kutusu (Sinem, S21)
+        private Action<string> onFreeText;
+        private GameObject freeCard;
+        private TMP_InputField freeInput;
+
         // Yeni arayüz
         private GameObject root;
         private Image portraitImg;
@@ -140,6 +145,10 @@ namespace TheLastGuest.UI
             }
             spawnedOptions.Clear();
             onOptionChosen = null;
+            onFreeText = null;
+            if (freeCard != null) Destroy(freeCard);
+            freeCard = null;
+            freeInput = null;
             if (optionsBox != null)
             {
                 optionsBox.gameObject.SetActive(false);
@@ -156,6 +165,7 @@ namespace TheLastGuest.UI
                 if (go == null) continue;
                 optionsHeight += go.GetComponent<LayoutElement>().minHeight + CardSpacing;
             }
+            if (freeCard != null) optionsHeight += freeCard.GetComponent<LayoutElement>().minHeight + CardSpacing;
             bool hasOptions = optionsHeight > 0f;
             // Soru solda, cevaplar sağda: panel yalnızca cevaplar sığmazsa büyür
             float height = hasOptions ? Mathf.Max(BasePanelHeight, optionsHeight + 26f + 26f + 4f) : BasePanelHeight;
@@ -166,6 +176,7 @@ namespace TheLastGuest.UI
 
         private void Update()
         {
+            if (freeInput != null && freeInput.isFocused) return;   // S21: yazı yazılırken kısayollar kapalı
             if (onOptionChosen == null || Keyboard.current == null) return;
 
             // 1–9 tuşları seçenekleri seçer
@@ -184,6 +195,60 @@ namespace TheLastGuest.UI
             Action<int> callback = onOptionChosen;
             onOptionChosen = null;   // Aynı anda iki seçim olmasın
             callback?.Invoke(index);
+        }
+
+        // ---------- Serbest soru kutusu (Sinem, S21) ----------
+
+        // Seçenek kartlarının altına yazı kutusu ekler. Oyuncu yazıp Enter'a basınca metin onSubmit ile geri döner.
+        public void ShowFreeInput(Action<string> onSubmit)
+        {
+            onFreeText = onSubmit;
+
+            freeCard = new GameObject("FreeQuestion", typeof(RectTransform));
+            freeCard.SetActive(false);   // InputField'ın alanları dolmadan çalışmasın
+            freeCard.transform.SetParent(optionsBox, false);
+            freeCard.AddComponent<LayoutElement>().minHeight = 52f;
+
+            Image bg = NewImage("Bg", freeCard.transform, cardBg);
+            bg.raycastTarget = true;
+            Stretch(bg.rectTransform);
+
+            var area = new GameObject("TextArea", typeof(RectTransform), typeof(RectMask2D));
+            area.transform.SetParent(freeCard.transform, false);
+            var ar = (RectTransform)area.transform;
+            Stretch(ar);
+            ar.offsetMin = new Vector2(16, 6); ar.offsetMax = new Vector2(-16, -6);
+
+            TMP_Text placeholder = NewText("Placeholder", area.transform, 22, FontStyles.Italic, textSecond, bodyFont);
+            placeholder.text = "Kendi sorunu yaz ve Enter'a bas...";
+            placeholder.alignment = TextAlignmentOptions.MidlineLeft;
+            Stretch(placeholder.rectTransform);
+
+            TMP_Text typed = NewText("Text", area.transform, 22, FontStyles.Normal, cream, bodyFont);
+            typed.alignment = TextAlignmentOptions.MidlineLeft;
+            Stretch(typed.rectTransform);
+
+            freeInput = freeCard.AddComponent<TMP_InputField>();
+            freeInput.textViewport = ar;
+            freeInput.textComponent = typed;
+            freeInput.placeholder = placeholder;
+            freeInput.targetGraphic = bg;
+            freeInput.lineType = TMP_InputField.LineType.SingleLine;   // Enter = gönder
+            freeInput.characterLimit = 120;
+            freeInput.onSubmit.AddListener(SubmitFree);
+
+            freeCard.SetActive(true);
+            FitPanel();
+        }
+
+        private void SubmitFree(string text)
+        {
+            text = text.Trim();
+            if (text.Length == 0) return;   // boş soru gönderilmez
+            Action<string> callback = onFreeText;
+            onFreeText = null;
+            onOptionChosen = null;          // aynı anda hem seçenek hem yazı olmasın
+            callback?.Invoke(text);
         }
 
         private static bool SkipPressed()
